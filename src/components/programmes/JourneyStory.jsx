@@ -46,13 +46,34 @@ const fieldMask = { WebkitMaskImage: FIELD_EDGE, maskImage: FIELD_EDGE };
 const DASH = "repeating-conic-gradient(from var(--a) at 50% 137.04%, #000 0deg 7deg, transparent 7deg 10deg)";
 const stripeMask = { WebkitMaskImage: DASH, maskImage: DASH };
 
-const LAYERS = [
+/* The hill, road line, milestone, bus, sky and clouds are the same in every version. A version only changes the four pictures
+   behind and in front of the two figures: the land on the left, the land on the right, the left figure and the right figure. */
+const SCENES = {
+  livelihood: {
+    left: "/journey/06-field.webp", //          wheat field
+    right: "/journey/08-shop.webp", //          the spice shop
+    leftFigure: "/journey/05-woman-before.webp",
+    rightFigure: "/journey/07-woman-after.webp",
+    label:
+      "A journey from labour to livelihood: a bus drives up a hill road to a milestone that reads Taking a million from childhood to livelihood; behind the hill, a woman carrying a metal bowl on her head stands in a wheat field, and beside her a woman shows packets of spices in front of her own spice and general store.",
+  },
+  adolescent: {
+    left: "/journey/adolescent-village.webp", //  village with a hut, a haystack and a big tree
+    right: "/journey/adolescent-school.webp", //  the school
+    leftFigure: "/journey/adolescent-girl-grass.webp",
+    rightFigure: "/journey/adolescent-girl-uniform.webp",
+    label:
+      "A journey from childhood to livelihood: a bus drives up a hill road to a milestone that reads Taking a million from childhood to livelihood; behind the hill, a girl carrying a bundle of dry grass on her head stands in front of her village, and beside her a girl in a school uniform stands in front of her high school.",
+  },
+};
+
+const layersFor = (scene) => [
   { id: "sky", src: "/journey/03-sky.webp" },
   { id: "clouds", src: "/journey/04-clouds.webp" },
-  { id: "field", src: "/journey/06-field.webp", style: fieldMask },
-  { id: "shop", src: "/journey/08-shop.webp" },
-  { id: "before", src: "/journey/05-woman-before.webp", origin: "41% 90%" },
-  { id: "after", src: "/journey/07-woman-after.webp", origin: "58.6% 85%" },
+  { id: "field", src: scene.left, style: fieldMask },
+  { id: "shop", src: scene.right },
+  { id: "before", src: scene.leftFigure, origin: "41% 90%" },
+  { id: "after", src: scene.rightFigure, origin: "58.6% 85%" },
   { id: "road", src: "/journey/01-road.webp" },
   { id: "stripe", src: "/journey/01b-road-stripe.webp", style: stripeMask },
   { id: "bus", src: "/journey/02-bus.webp" },
@@ -71,7 +92,12 @@ T.arrive = T.go + T.drive;
 T.end = T.arrive + 2.4;
 
 /* title / text: shown on the hill once the bus has parked. Nothing is shown until wording is passed in. */
-export default function JourneyStory({ title, text, heading }) {
+/* Chaining journeys (see JourneySequence): `onSeen` is called when the scene is first on screen (to get the next one ready),
+   `onDone` when it has finished playing, `onReplay` replaces what the Replay button does (e.g. start the whole sequence again),
+   `hideReplay` removes the button (for a journey that is followed by another one). */
+export default function JourneyStory({ title, text, heading, scene = "livelihood", onDone, onSeen, onReplay, hideReplay = false, className = "" }) {
+  const sc = SCENES[scene] || SCENES.livelihood;
+  const LAYERS = layersFor(sc);
   const reduce = useReducedMotion();
   const wrapRef = useRef(null);
   const stageRef = useRef(null);
@@ -80,6 +106,13 @@ export default function JourneyStory({ title, text, heading }) {
   const [ready, setReady] = useState(false);
   const [done, setDone] = useState(false);
   const [round, setRound] = useState(0); // bumping this starts the scene again
+  const doneRef = useRef(onDone);
+  doneRef.current = onDone;
+  const canPlay = seen;
+
+  useEffect(() => {
+    if (seen && onSeen) onSeen();
+  }, [seen, onSeen]);
 
   /* wait until every layer is downloaded and decoded, so nothing pops in half way */
   useEffect(() => {
@@ -93,7 +126,7 @@ export default function JourneyStory({ title, text, heading }) {
   }, [near, ready]);
 
   useEffect(() => {
-    if (reduce || !ready || !seen) return;
+    if (reduce || !ready || !canPlay) return;
     const root = stageRef.current;
     if (!root) return;
     const el = (id) => root.querySelector(`[data-layer="${id}"]`);
@@ -126,17 +159,24 @@ export default function JourneyStory({ title, text, heading }) {
     const cap = el("caption");
     if (cap) go(cap, { opacity: [0, 1] }, { delay: T.arrive + 1.4, duration: 0.8, ease: "easeOut" });
 
-    const timer = setTimeout(() => setDone(true), T.end * 1000);
+    const timer = setTimeout(() => {
+      setDone(true);
+      if (doneRef.current) doneRef.current();
+    }, T.end * 1000);
     return () => {
       clearTimeout(timer);
       run.forEach((c) => c.stop());
     };
-  }, [ready, seen, reduce, round]);
+  }, [ready, canPlay, reduce, round]);
 
   const replay = useCallback(() => {
+    if (onReplay) {
+      onReplay();
+      return;
+    }
     setDone(false);
     setRound((r) => r + 1);
-  }, []);
+  }, [onReplay]);
 
   /* where every layer starts (the finished scene is shown straight away for reduced motion) */
   const start = (id) => {
@@ -150,7 +190,7 @@ export default function JourneyStory({ title, text, heading }) {
   };
 
   return (
-    <section className="overflow-hidden bg-[#FDFBF7] py-10 sm:py-16">
+    <section className={`overflow-hidden bg-[#FDFBF7] py-10 sm:py-16 ${className}`}>
       <div className="mx-auto max-w-6xl px-6 lg:px-12">
         {heading && <div className="mb-8 text-center md:mb-10">{heading}</div>}
         <div ref={wrapRef}>
@@ -158,7 +198,7 @@ export default function JourneyStory({ title, text, heading }) {
             key={round}
             ref={stageRef}
             role="img"
-            aria-label="A journey from labour to livelihood: a bus drives up a hill road to a milestone that reads Taking a million from childhood to livelihood; behind the hill, a woman carrying a metal bowl on her head stands in a wheat field, and beside her a woman shows packets of spices in front of her own spice and general store."
+            aria-label={sc.label}
             className="relative aspect-[1366/768] w-full overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-black/5"
             style={{ containerType: "inline-size" }}
           >
@@ -195,7 +235,7 @@ export default function JourneyStory({ title, text, heading }) {
           )}
         </div>
 
-        {!reduce && (
+        {!reduce && !hideReplay && (
           <div className="mt-5 flex h-11 justify-center">
             <button
               type="button"

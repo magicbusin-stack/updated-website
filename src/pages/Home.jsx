@@ -4,7 +4,7 @@ import EventsCampaigns from '../components/Home/EventsCampaigns';
 import FAQSection from '../components/Home/FAQSectiom';
 import GetInvolvedSection from '../components/Home/GetInvolvedSection';
 import HeroCarousel from '../components/Home/HeroCarousel';
-import JourneyStory from '../components/programmes/JourneyStory';
+import JourneySequence from '../components/programmes/JourneySequence';
 import SectionHeading from '../components/Home/SectionHeading';
 import OurOutreachSection from '../components/Home/OurOutreachSection';
 import PartnersShowcase from '../components/Home/PartnersShowcase';
@@ -19,7 +19,7 @@ export default function Home() {
     <Layout>
         <FaqSchema faqs={homefaq} />
         <HeroCarousel />
-        <JourneyStory heading={<SectionHeading title="Childhood to Livelihood Journey" accent="Livelihood Journey" />} />
+        <JourneySequence heading={<SectionHeading title="Childhood to Livelihood Journey" accent="Livelihood Journey" />} />
         <ProgrammesSlider />
         <OurOutreachSection />
         <SuccessStories />
