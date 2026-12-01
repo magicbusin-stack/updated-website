@@ -1,6 +1,5 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { animate, useInView, useReducedMotion } from "framer-motion";
-import { RotateCcw } from "lucide-react";
 
 /* "From Childhood to Livelihood": the journey artwork. Every layer is a 1366 x 768 transparent image, so every layer fills the
    same frame. Back to front:
@@ -12,11 +11,13 @@ import { RotateCcw } from "lucide-react";
    The hill (road + milestone) is in front of the scene and the bus is in front of the hill. The sky, clouds, hill, milestone, bus
    and the moving road line never change; only the journey (the land and the two figures) is swapped.
 
-   How it plays (once, when the scene is on screen; there is a Replay button at the end):
+   How it plays (starts by itself when the scene is on screen, and then keeps going):
      1. only the hill and the milestone are there; the bus drives in from outside the left edge to the middle of the hill (3 seconds)
      2. as soon as the bus is in the middle, everything pops up at once: sky, clouds and the FIRST journey (both figures + their land)
      3. after a while the journey sinks back behind the hill and the NEXT journey pops up in its place. The bus, the milestone,
         the sky and the road line stay exactly as they are.
+   4. after the last journey the first one comes round again, for as long as the page is open (no button, nothing to press).
+   The moving road line and the drifting clouds are paused whenever the scene is off screen, so they cost nothing then.
 
    Visitors who prefer reduced motion see the finished scene straight away. */
 
@@ -98,7 +99,6 @@ const T = {
   drive: 3, //       ... and takes 3 seconds to reach the middle of the hill
   visible: 4.8, //   how long a journey stays (from the moment it starts to pop up) before the next one replaces it
   leave: 0.8, //     how long it takes to sink back behind the hill
-  last: 1.9, //      the last journey stays; the Replay button appears this long after it starts to pop up
 };
 T.arrive = T.go + T.drive;
 
@@ -108,15 +108,33 @@ export default function JourneyStory({ heading, journeys = DEFAULT_JOURNEYS, cla
   const reduce = useReducedMotion();
   const wrapRef = useRef(null);
   const stageRef = useRef(null);
-  const near = useInView(wrapRef, { once: true, margin: "1600px" });
+  const close = useInView(wrapRef, { once: true, margin: "1600px" });
+  /* the pictures (about 1 MB for the first journey) only start downloading once the page has finished loading and the browser is
+     idle, so they never compete with the banner and the first things people see */
+  const [idle, setIdle] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    const go = () => {
+      const run = () => !cancelled && setIdle(true);
+      if ("requestIdleCallback" in window) window.requestIdleCallback(run, { timeout: 2500 });
+      else setTimeout(run, 800);
+    };
+    if (document.readyState === "complete") go();
+    else window.addEventListener("load", go, { once: true });
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", go);
+    };
+  }, []);
+  const near = close && idle;
   const seen = useInView(wrapRef, { once: true, amount: 0.3 });
   const [ready, setReady] = useState(false);
   const [started, setStarted] = useState(false);
   const [idx, setIdx] = useState(0); // which journey is on stage
-  const [done, setDone] = useState(false);
-  const [round, setRound] = useState(0); // bumping this starts everything again
+  const inView = useInView(wrapRef, { amount: 0 }); // is the scene on screen right now?
+  const endless = useRef([]); // the animations that never end (road line, clouds): paused when the scene is off screen
   const journey = JOURNEYS[journeys[idx]] || JOURNEYS.empowerment;
-  const last = idx >= journeys.length - 1;
+  const n = journeys.length;
 
   /* wait until every layer of the first journey is downloaded and decoded, so nothing pops in half way */
   useEffect(() => {
@@ -131,38 +149,50 @@ export default function JourneyStory({ heading, journeys = DEFAULT_JOURNEYS, cla
 
   /* get the next journey's pictures ready while this one is on stage */
   useEffect(() => {
-    if (!started || last) return;
-    const next = JOURNEYS[journeys[idx + 1]];
+    if (!started || n < 2) return;
+    const next = JOURNEYS[journeys[(idx + 1) % n]];
     if (!next) return;
     [next.left, next.right, next.leftFigure, next.rightFigure].forEach((src) => {
       const img = new Image();
       img.src = src;
     });
-  }, [started, idx, last, journeys]);
+  }, [started, idx, n, journeys]);
 
-  /* the fixed part: the road line keeps running, the bus drives in, the sky and clouds appear. Plays once per round. */
+  /* the fixed part: the road line keeps running, the bus drives in, the sky and clouds appear.  Plays once. */
   useEffect(() => {
     if (reduce || !ready || !seen) return;
     const root = stageRef.current;
     if (!root) return;
     const el = (id) => root.querySelector(`[data-layer="${id}"]`);
     const run = [];
-    const go = (target, keyframes, options) => run.push(animate(target, keyframes, options));
+    const go = (target, keyframes, options) => {
+      const c = animate(target, keyframes, options);
+      run.push(c);
+      return c;
+    };
     const bus = el("bus");
     const drive = (t) => (bus.style.transform = busTransform(t));
     setStarted(true);
 
-    // the road line keeps running round the hill (moving left, against the bus) for as long as the scene is on
-    go(el("stripe"), { "--a": ["0deg", "-10deg"] }, { duration: 1.1, ease: "linear", repeat: Infinity });
+    // (the road line keeps running round the hill, moving left against the bus, by itself: see .journey-road-line in index.css)
+    endless.current = [];
     // the bus drives in from outside the left edge to the middle of the hill
     go(0, 1, { delay: T.go, duration: T.drive, ease: EASE_BUS, onUpdate: drive });
     // the bus is in the middle: the sky opens from the top of the hill and the clouds fade in
     go(el("sky"), { clipPath: ["circle(0% at 50% 64.5%)", "circle(95% at 50% 64.5%)"] }, { delay: T.arrive, duration: 1.2, ease: EASE_IO });
     go(el("clouds"), { opacity: [0, 1] }, { delay: T.arrive + 0.2, duration: 1.0, ease: "easeOut" });
-    go(el("clouds"), { x: ["1.5%", "-1.5%"] }, { delay: T.arrive + 0.2, duration: 30, ease: "linear" });
+    endless.current.push(go(el("clouds"), { x: ["1.5%", "-1.5%"] }, { delay: T.arrive + 0.2, duration: 30, ease: "linear" }));
 
-    return () => run.forEach((c) => c.stop());
-  }, [ready, seen, reduce, round]);
+    return () => {
+      run.forEach((c) => c.stop());
+      endless.current = [];
+    };
+  }, [ready, seen, reduce]);
+
+  /* off screen: the road line and the clouds stand still (nothing is drawn, nothing is computed) */
+  useEffect(() => {
+    endless.current.forEach((c) => (inView ? c.play() : c.pause()));
+  }, [inView, started]);
 
   /* the journey on stage: it pops up (the first one when the bus is in the middle), stays, then sinks and the next one takes over */
   useEffect(() => {
@@ -189,8 +219,8 @@ export default function JourneyStory({ heading, journeys = DEFAULT_JOURNEYS, cla
       pop(g("after"), w + 0.25);
       go(g("caption"), { opacity: [0, 1] }, { delay: w + 1.4, duration: 0.8, ease: "easeOut" });
 
-      if (idx < journeys.length - 1) {
-        // sink back behind the hill, then hand over to the next journey
+      if (n > 1) {
+        // sink back behind the hill, then hand over to the next journey (after the last one, the first comes round again)
         timers.push(
           setTimeout(() => {
             ["before", "after"].forEach((id) => {
@@ -202,11 +232,9 @@ export default function JourneyStory({ heading, journeys = DEFAULT_JOURNEYS, cla
               go(g(id), { opacity: [1, 0] }, { duration: T.leave, ease: EASE_IN });
             });
             go(g("caption"), { opacity: [1, 0] }, { duration: T.leave * 0.6, ease: "easeIn" });
-            timers.push(setTimeout(() => alive && setIdx(idx + 1), T.leave * 1000 + 60));
+            timers.push(setTimeout(() => alive && setIdx((idx + 1) % n), T.leave * 1000 + 60));
           }, (w + T.visible) * 1000),
         );
-      } else {
-        timers.push(setTimeout(() => alive && setDone(true), (w + T.last) * 1000));
       }
     };
 
@@ -219,18 +247,11 @@ export default function JourneyStory({ heading, journeys = DEFAULT_JOURNEYS, cla
       timers.forEach(clearTimeout);
       run.forEach((c) => c.stop());
     };
-  }, [started, idx, journeys, reduce, round]);
-
-  const replay = useCallback(() => {
-    setDone(false);
-    setStarted(false);
-    setIdx(0);
-    setRound((r) => r + 1);
-  }, []);
+  }, [started, idx, n, reduce]);
 
   /* where every layer starts (the finished scene is shown straight away for reduced motion) */
   const startStyle = (id) => {
-    if (id === "stripe") return reduce ? { WebkitMaskImage: "none", maskImage: "none" } : { "--a": "0deg" };
+    if (id === "stripe") return reduce ? { WebkitMaskImage: "none", maskImage: "none" } : { animationPlayState: inView ? "running" : "paused" };
     if (id === "bus") return reduce ? { opacity: 0 } : { transform: busTransform(0), transformOrigin: `${(BUS_ANCHOR[0] / W) * 100}% ${(BUS_ANCHOR[1] / H) * 100}%`, willChange: "transform" };
     if (id === "road") return reduce ? { opacity: 0 } : {};
     if (reduce) return id === "field" ? { "--fe": "100%" } : {};
@@ -250,7 +271,7 @@ export default function JourneyStory({ heading, journeys = DEFAULT_JOURNEYS, cla
       height={H}
       decoding="async"
       draggable={false}
-      className="pointer-events-none absolute inset-0 h-full w-full select-none"
+      className={`pointer-events-none absolute inset-0 h-full w-full select-none ${id === "stripe" ? "journey-road-line" : ""}`}
       style={{ ...extra.style, ...(originOf[id] ? { transformOrigin: originOf[id] } : null), ...startStyle(id) }}
     />
   );
@@ -263,7 +284,6 @@ export default function JourneyStory({ heading, journeys = DEFAULT_JOURNEYS, cla
         {heading && <div className="mb-8 text-center md:mb-10">{heading}</div>}
         <div ref={wrapRef}>
           <div
-            key={round}
             ref={stageRef}
             role="img"
             aria-label={journey.label}
@@ -300,19 +320,6 @@ export default function JourneyStory({ heading, journeys = DEFAULT_JOURNEYS, cla
           )}
         </div>
 
-        {!reduce && (
-          <div className="mt-5 flex h-11 justify-center">
-            <button
-              type="button"
-              onClick={replay}
-              tabIndex={done ? 0 : -1}
-              aria-hidden={!done}
-              className={`inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 text-[15px] font-bold text-[#1A1A1A] shadow-sm transition duration-300 hover:border-brand-red hover:text-brand-red ${done ? "opacity-100" : "pointer-events-none opacity-0"}`}
-            >
-              <RotateCcw className="h-4 w-4" /> Replay the journey
-            </button>
-          </div>
-        )}
       </div>
     </section>
   );

@@ -210,3 +210,22 @@ a[href^="mailto:"] {
   min-width: 0;
   max-width: 100%;
 }
+
+/* The journey scene (components/programmes/JourneyStory.jsx): the white road line shows through a dash pattern that is turned
+   round the hill. --a is the turn; registering it as an angle lets the browser animate it by itself (no script running on
+   every frame). 33 steps for a 10-degree turn = about 30 pictures a second, which is smooth enough for road dashes. */
+@property --a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes journey-road-run {
+  from { --a: 0deg; }
+  to { --a: -10deg; }
+}
+.journey-road-line {
+  animation: journey-road-run 1.1s steps(33, end) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-road-line { animation: none; }
+}
