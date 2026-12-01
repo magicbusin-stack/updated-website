@@ -2,17 +2,21 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { animate, useInView, useReducedMotion } from "framer-motion";
 import { RotateCcw } from "lucide-react";
 
-/* "From Childhood to Livelihood": the eight layers of the journey artwork, stacked exactly as in the approved layout
-   (all are 1366 x 768 transparent images, so every layer fills the same frame). Back to front:
+/* "From Childhood to Livelihood": the journey artwork. Every layer is a 1366 x 768 transparent image, so every layer fills the
+   same frame. Back to front:
 
-   03 sky  >  04 clouds  >  06 field  >  08 shop  >  05 woman (before)  >  07 woman (after)  >  01 road + milestone  >  road stripe  >  02 bus
+   FIXED (the same for every journey)       sky  >  clouds
+   A JOURNEY (changes)                      land on the left  >  land on the right  >  figure on the left  >  figure on the right
+   FIXED                                    road + milestone  >  moving road line  >  bus
 
-   The hill (road + milestone) is in front of the scene and the bus is in front of the hill. The finished scene is
-   exactly the approved picture: the bus parked at the top of the hill with half of it under the white line.
+   The hill (road + milestone) is in front of the scene and the bus is in front of the hill. The sky, clouds, hill, milestone, bus
+   and the moving road line never change; only the journey (the land and the two figures) is swapped.
 
-   How it plays (once, when the scene is on screen; there is a Replay button):
+   How it plays (once, when the scene is on screen; there is a Replay button at the end):
      1. only the hill and the milestone are there; the bus drives in from outside the left edge to the middle of the hill (3 seconds)
-     2. as soon as the bus is in the middle, everything pops up at once: sky, clouds, field, shop and BOTH women
+     2. as soon as the bus is in the middle, everything pops up at once: sky, clouds and the FIRST journey (both figures + their land)
+     3. after a while the journey sinks back behind the hill and the NEXT journey pops up in its place. The bus, the milestone,
+        the sky and the road line stay exactly as they are.
 
    Visitors who prefer reduced motion see the finished scene straight away. */
 
@@ -36,85 +40,77 @@ function busTransform(t) {
   return `translate(${((x - BUS_ANCHOR[0]) / W) * 100}%, ${((y - BUS_ANCHOR[1]) / H) * 100}%) rotate(${deg}deg)`;
 }
 
-/* the field artwork ends in a straight vertical edge (it is meant to meet the shop). While the right half is still empty,
-   that edge is softened with --fe; when the shop arrives --fe opens to 100% and the field is exactly as designed. */
-const FIELD_EDGE = "linear-gradient(to right, #000 var(--fe), transparent calc(var(--fe) + 7%))";
-const fieldMask = { WebkitMaskImage: FIELD_EDGE, maskImage: FIELD_EDGE };
+/* the land on the left can end in a straight vertical edge (it is meant to meet the land on the right). --fe is the soft-edge
+   control: at 100% the land is exactly as designed. */
+const LAND_EDGE = "linear-gradient(to right, #000 var(--fe), transparent calc(var(--fe) + 7%))";
+const landMask = { WebkitMaskImage: LAND_EDGE, maskImage: LAND_EDGE };
 
 /* the white brush-stroke line on the road. It is shown through a dash pattern that circles the centre of the hill
    (--a is the turn, in degrees), so the line looks like it is running under the bus. */
 const DASH = "repeating-conic-gradient(from var(--a) at 50% 137.04%, #000 0deg 7deg, transparent 7deg 10deg)";
 const stripeMask = { WebkitMaskImage: DASH, maskImage: DASH };
 
-/* The hill, road line, milestone, bus, sky and clouds are the same in every version. A version only changes the four pictures
-   behind and in front of the two figures: the land on the left, the land on the right, the left figure and the right figure. */
-const SCENES = {
-  livelihood: {
-    left: "/journey/06-field.webp", //          wheat field
-    right: "/journey/08-shop.webp", //          the spice shop
-    leftFigure: "/journey/05-woman-before.webp",
-    rightFigure: "/journey/07-woman-after.webp",
-    label:
-      "A journey from labour to livelihood: a bus drives up a hill road to a milestone that reads Taking a million from childhood to livelihood; behind the hill, a woman carrying a metal bowl on her head stands in a wheat field, and beside her a woman shows packets of spices in front of her own spice and general store.",
-  },
+/* The journeys. Each one is four pictures (land left, land right, figure left, figure right) and an optional line of text that
+   appears on the hill. To add a journey, add it here and put its key in the `journeys` list where the component is used. */
+export const JOURNEYS = {
   adolescent: {
     left: "/journey/adolescent-village.webp", //  village with a hut, a haystack and a big tree
     right: "/journey/adolescent-school.webp", //  the school
     leftFigure: "/journey/adolescent-girl-grass.webp",
     rightFigure: "/journey/adolescent-girl-uniform.webp",
+    caption: {
+      title: "Childhood to Livelihood",
+      text: "At Magic Bus we move children out of poverty by nurturing them on a journey from childhood to livelihood.",
+    },
     label:
       "A journey from childhood to livelihood: a bus drives up a hill road to a milestone that reads Taking a million from childhood to livelihood; behind the hill, a girl carrying a bundle of dry grass on her head stands in front of her village, and beside her a girl in a school uniform stands in front of her high school.",
   },
+  empowerment: {
+    left: "/journey/06-field.webp", //          wheat field
+    right: "/journey/08-shop.webp", //          the spice shop
+    leftFigure: "/journey/05-woman-before.webp",
+    rightFigure: "/journey/07-woman-after.webp",
+    label:
+      "A journey from labour to livelihood: behind the hill road and its milestone, a woman carrying a metal bowl on her head stands in a wheat field, and beside her a woman shows packets of spices in front of her own spice and general store.",
+  },
 };
 
-const layersFor = (scene) => [
-  { id: "sky", src: "/journey/03-sky.webp" },
-  { id: "clouds", src: "/journey/04-clouds.webp" },
-  { id: "field", src: scene.left, style: fieldMask },
-  { id: "shop", src: scene.right },
-  { id: "before", src: scene.leftFigure, origin: "41% 90%" },
-  { id: "after", src: scene.rightFigure, origin: "58.6% 85%" },
-  { id: "road", src: "/journey/01-road.webp" },
-  { id: "stripe", src: "/journey/01b-road-stripe.webp", style: stripeMask },
-  { id: "bus", src: "/journey/02-bus.webp" },
-];
+const GROUP = ["field", "shop", "before", "after"];
+const srcOf = (j, id) => ({ field: j.left, shop: j.right, before: j.leftFigure, after: j.rightFigure })[id];
+const originOf = { before: "41% 90%", after: "58.6% 85%" };
 
 const EASE_IO = [0.65, 0, 0.35, 1];
 const EASE_BUS = [0.45, 0, 0.55, 1];
 const EASE_OUT = [0.16, 1, 0.3, 1];
+const EASE_IN = [0.5, 0, 0.75, 0];
 
 /* the timeline, in seconds */
 const T = {
-  go: 0.3, //     the bus sets off ...
-  drive: 3, //    ... and takes 3 seconds to reach the middle of the hill
+  go: 0.3, //        the bus sets off ...
+  drive: 3, //       ... and takes 3 seconds to reach the middle of the hill
+  visible: 4.8, //   how long a journey stays (from the moment it starts to pop up) before the next one replaces it
+  leave: 0.8, //     how long it takes to sink back behind the hill
+  last: 1.9, //      the last journey stays; the Replay button appears this long after it starts to pop up
 };
 T.arrive = T.go + T.drive;
-T.end = T.arrive + 2.4;
 
-/* title / text: shown on the hill once the bus has parked. Nothing is shown until wording is passed in. */
-/* Chaining journeys (see JourneySequence): `onSeen` is called when the scene is first on screen (to get the next one ready),
-   `onDone` when it has finished playing, `onReplay` replaces what the Replay button does (e.g. start the whole sequence again),
-   `hideReplay` removes the button (for a journey that is followed by another one). */
-export default function JourneyStory({ title, text, heading, scene = "livelihood", onDone, onSeen, onReplay, hideReplay = false, className = "" }) {
-  const sc = SCENES[scene] || SCENES.livelihood;
-  const LAYERS = layersFor(sc);
+const DEFAULT_JOURNEYS = ["empowerment"];
+
+export default function JourneyStory({ heading, journeys = DEFAULT_JOURNEYS, className = "" }) {
   const reduce = useReducedMotion();
   const wrapRef = useRef(null);
   const stageRef = useRef(null);
   const near = useInView(wrapRef, { once: true, margin: "1600px" });
   const seen = useInView(wrapRef, { once: true, amount: 0.3 });
   const [ready, setReady] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [idx, setIdx] = useState(0); // which journey is on stage
   const [done, setDone] = useState(false);
-  const [round, setRound] = useState(0); // bumping this starts the scene again
-  const doneRef = useRef(onDone);
-  doneRef.current = onDone;
-  const canPlay = seen;
+  const [round, setRound] = useState(0); // bumping this starts everything again
+  const journey = JOURNEYS[journeys[idx]] || JOURNEYS.empowerment;
+  const last = idx >= journeys.length - 1;
 
-  useEffect(() => {
-    if (seen && onSeen) onSeen();
-  }, [seen, onSeen]);
-
-  /* wait until every layer is downloaded and decoded, so nothing pops in half way */
+  /* wait until every layer of the first journey is downloaded and decoded, so nothing pops in half way */
   useEffect(() => {
     if (!near || ready) return;
     const imgs = [...(stageRef.current?.querySelectorAll("img") || [])];
@@ -125,8 +121,20 @@ export default function JourneyStory({ title, text, heading, scene = "livelihood
     };
   }, [near, ready]);
 
+  /* get the next journey's pictures ready while this one is on stage */
   useEffect(() => {
-    if (reduce || !ready || !canPlay) return;
+    if (!started || last) return;
+    const next = JOURNEYS[journeys[idx + 1]];
+    if (!next) return;
+    [next.left, next.right, next.leftFigure, next.rightFigure].forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+  }, [started, idx, last, journeys]);
+
+  /* the fixed part: the road line keeps running, the bus drives in, the sky and clouds appear. Plays once per round. */
+  useEffect(() => {
+    if (reduce || !ready || !seen) return;
     const root = stageRef.current;
     if (!root) return;
     const el = (id) => root.querySelector(`[data-layer="${id}"]`);
@@ -134,60 +142,112 @@ export default function JourneyStory({ title, text, heading, scene = "livelihood
     const go = (target, keyframes, options) => run.push(animate(target, keyframes, options));
     const bus = el("bus");
     const drive = (t) => (bus.style.transform = busTransform(t));
-    /* a woman pops up from behind the hill: she rises while fading in quickly (the delay has to be repeated for opacity) */
+    setStarted(true);
+
+    // the road line keeps running round the hill (moving left, against the bus) for as long as the scene is on
+    go(el("stripe"), { "--a": ["0deg", "-10deg"] }, { duration: 1.1, ease: "linear", repeat: Infinity });
+    // the bus drives in from outside the left edge to the middle of the hill
+    go(0, 1, { delay: T.go, duration: T.drive, ease: EASE_BUS, onUpdate: drive });
+    // the bus is in the middle: the sky opens from the top of the hill and the clouds fade in
+    go(el("sky"), { clipPath: ["circle(0% at 50% 64.5%)", "circle(95% at 50% 64.5%)"] }, { delay: T.arrive, duration: 1.2, ease: EASE_IO });
+    go(el("clouds"), { opacity: [0, 1] }, { delay: T.arrive + 0.2, duration: 1.0, ease: "easeOut" });
+    go(el("clouds"), { x: ["1.5%", "-1.5%"] }, { delay: T.arrive + 0.2, duration: 30, ease: "linear" });
+
+    return () => run.forEach((c) => c.stop());
+  }, [ready, seen, reduce, round]);
+
+  /* the journey on stage: it pops up (the first one when the bus is in the middle), stays, then sinks and the next one takes over */
+  useEffect(() => {
+    if (!started || reduce) return;
+    const root = stageRef.current;
+    if (!root) return;
+    const g = (id) => root.querySelector(`[data-g="${idx}"][data-layer="${id}"]`);
+    const run = [];
+    const timers = [];
+    let alive = true;
+    const go = (target, keyframes, options) => target && run.push(animate(target, keyframes, options));
+    /* a figure pops up from behind the hill: it rises while fading in quickly (the delay has to be repeated for opacity) */
     const pop = (target, delay) => {
       go(target, { y: ["40%", "0%"] }, { delay, duration: 1.1, ease: EASE_OUT });
       go(target, { opacity: [0, 1] }, { delay, duration: 0.35, ease: "easeOut" });
     };
 
-    // the road line keeps running round the hill (moving left, against the bus) for as long as the scene is on
-    go(el("stripe"), { "--a": ["0deg", "-10deg"] }, { duration: 1.1, ease: "linear", repeat: Infinity });
+    const play = () => {
+      if (!alive) return;
+      const w = idx === 0 ? T.arrive : 0.05; // the first journey waits for the bus; the others follow straight away
+      go(g("field"), { opacity: [0, 1], y: ["14%", "0%"] }, { delay: w + 0.1, duration: 1.0, ease: EASE_OUT });
+      go(g("shop"), { opacity: [0, 1], y: ["14%", "0%"] }, { delay: w + 0.1, duration: 1.0, ease: EASE_OUT });
+      pop(g("before"), w + 0.25);
+      pop(g("after"), w + 0.25);
+      go(g("caption"), { opacity: [0, 1] }, { delay: w + 1.4, duration: 0.8, ease: "easeOut" });
 
-    // 1. the bus drives in from outside the left edge to the middle of the hill
-    go(0, 1, { delay: T.go, duration: T.drive, ease: EASE_BUS, onUpdate: drive });
+      if (idx < journeys.length - 1) {
+        // sink back behind the hill, then hand over to the next journey
+        timers.push(
+          setTimeout(() => {
+            ["before", "after"].forEach((id) => {
+              go(g(id), { y: ["0%", "40%"] }, { duration: T.leave, ease: EASE_IN });
+              go(g(id), { opacity: [1, 0] }, { duration: T.leave, ease: EASE_IN });
+            });
+            ["field", "shop"].forEach((id) => {
+              go(g(id), { y: ["0%", "14%"] }, { duration: T.leave, ease: EASE_IN });
+              go(g(id), { opacity: [1, 0] }, { duration: T.leave, ease: EASE_IN });
+            });
+            go(g("caption"), { opacity: [1, 0] }, { duration: T.leave * 0.6, ease: "easeIn" });
+            timers.push(setTimeout(() => alive && setIdx(idx + 1), T.leave * 1000 + 60));
+          }, (w + T.visible) * 1000),
+        );
+      } else {
+        timers.push(setTimeout(() => alive && setDone(true), (w + T.last) * 1000));
+      }
+    };
 
-    // 2. the bus is in the middle: everything pops up at once. The sky opens from the top of the hill; the field and the
-    //    shop rise behind it; the clouds fade in; both women pop up from behind the hill.
-    const w = T.arrive;
-    go(el("sky"), { clipPath: ["circle(0% at 50% 64.5%)", "circle(95% at 50% 64.5%)"] }, { delay: w, duration: 1.2, ease: EASE_IO });
-    go(el("clouds"), { opacity: [0, 1] }, { delay: w + 0.2, duration: 1.0, ease: "easeOut" });
-    go(el("clouds"), { x: ["1.5%", "-1.5%"] }, { delay: w + 0.2, duration: 16, ease: "linear" });
-    go(el("field"), { opacity: [0, 1], y: ["14%", "0%"] }, { delay: w + 0.1, duration: 1.0, ease: EASE_OUT });
-    go(el("shop"), { opacity: [0, 1], y: ["14%", "0%"] }, { delay: w + 0.1, duration: 1.0, ease: EASE_OUT });
-    pop(el("before"), w + 0.25);
-    pop(el("after"), w + 0.25);
-    const cap = el("caption");
-    if (cap) go(cap, { opacity: [0, 1] }, { delay: T.arrive + 1.4, duration: 0.8, ease: "easeOut" });
+    /* the next journey's pictures must be decoded before they pop up */
+    const imgs = [...root.querySelectorAll(`[data-g="${idx}"]`)];
+    Promise.all(imgs.map((i) => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()))).then(play);
 
-    const timer = setTimeout(() => {
-      setDone(true);
-      if (doneRef.current) doneRef.current();
-    }, T.end * 1000);
     return () => {
-      clearTimeout(timer);
+      alive = false;
+      timers.forEach(clearTimeout);
       run.forEach((c) => c.stop());
     };
-  }, [ready, canPlay, reduce, round]);
+  }, [started, idx, journeys, reduce, round]);
 
   const replay = useCallback(() => {
-    if (onReplay) {
-      onReplay();
-      return;
-    }
     setDone(false);
+    setStarted(false);
+    setIdx(0);
     setRound((r) => r + 1);
-  }, [onReplay]);
+  }, []);
 
   /* where every layer starts (the finished scene is shown straight away for reduced motion) */
-  const start = (id) => {
-    if (reduce) return id === "field" ? { "--fe": "100%" } : id === "stripe" ? { WebkitMaskImage: "none", maskImage: "none" } : {};
-    if (id === "stripe") return { "--a": "0deg" };
+  const startStyle = (id) => {
+    if (id === "stripe") return reduce ? { WebkitMaskImage: "none", maskImage: "none" } : { "--a": "0deg" };
+    if (id === "bus") return reduce ? { opacity: 0 } : { transform: busTransform(0), transformOrigin: `${(BUS_ANCHOR[0] / W) * 100}% ${(BUS_ANCHOR[1] / H) * 100}%`, willChange: "transform" };
+    if (id === "road") return reduce ? { opacity: 0 } : {};
+    if (reduce) return id === "field" ? { "--fe": "100%" } : {};
     if (id === "sky") return { clipPath: "circle(0% at 50% 64.5%)" };
-    if (id === "bus") return { transform: busTransform(0), transformOrigin: `${(BUS_ANCHOR[0] / W) * 100}% ${(BUS_ANCHOR[1] / H) * 100}%`, willChange: "transform" };
-    if (id === "road") return {};
     if (id === "field") return { opacity: 0, "--fe": "100%" };
     return { opacity: 0 };
   };
+
+  const img = (id, src, extra = {}) => (
+    <img
+      key={extra.key || id}
+      data-layer={id}
+      data-g={extra.g}
+      src={near ? src : undefined}
+      alt=""
+      width={W}
+      height={H}
+      decoding="async"
+      draggable={false}
+      className="pointer-events-none absolute inset-0 h-full w-full select-none"
+      style={{ ...extra.style, ...(originOf[id] ? { transformOrigin: originOf[id] } : null), ...startStyle(id) }}
+    />
+  );
+
+  const caption = journey.caption;
 
   return (
     <section className={`overflow-hidden bg-[#FDFBF7] py-10 sm:py-16 ${className}`}>
@@ -198,44 +258,41 @@ export default function JourneyStory({ title, text, heading, scene = "livelihood
             key={round}
             ref={stageRef}
             role="img"
-            aria-label={sc.label}
+            aria-label={journey.label}
             className="relative aspect-[1366/768] w-full overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-black/5"
             style={{ containerType: "inline-size" }}
           >
-            {LAYERS.map((l) => (
-              <img
-                key={l.id}
-                data-layer={l.id}
-                src={near ? l.src : undefined}
-                alt=""
-                width={W}
-                height={H}
-                decoding="async"
-                draggable={false}
-                className="pointer-events-none absolute inset-0 h-full w-full select-none"
-                style={{ ...l.style, ...(l.origin ? { transformOrigin: l.origin } : null), ...start(l.id) }}
-              />
-            ))}
-            {(title || text) && (
+            {/* fixed: sky and clouds */}
+            {img("sky", "/journey/03-sky.webp")}
+            {img("clouds", "/journey/04-clouds.webp")}
+            {/* the journey on stage */}
+            {GROUP.map((id) => img(id, srcOf(journey, id), { g: idx, key: `${idx}-${id}`, style: id === "field" ? landMask : undefined }))}
+            {caption && (
               <div
+                key={`${idx}-caption`}
+                data-g={idx}
                 data-layer="caption"
-                className="pointer-events-none absolute bottom-[3%] left-1/2 hidden w-[52%] -translate-x-1/2 text-center text-white sm:block"
+                className="pointer-events-none absolute bottom-[3%] left-1/2 z-10 hidden w-[52%] -translate-x-1/2 text-center text-white sm:block"
                 style={reduce ? undefined : { opacity: 0 }}
               >
-                {title && <p className="font-extrabold uppercase" style={{ fontSize: "2.1cqw", lineHeight: 1.3 }}>{title}</p>}
-                {text && <p style={{ fontSize: "1.7cqw", lineHeight: 1.45, marginTop: "0.5cqw" }}>{text}</p>}
+                <p className="font-extrabold uppercase" style={{ fontSize: "2.1cqw", lineHeight: 1.3 }}>{caption.title}</p>
+                <p style={{ fontSize: "1.7cqw", lineHeight: 1.45, marginTop: "0.5cqw" }}>{caption.text}</p>
               </div>
             )}
+            {/* fixed: the hill with its milestone, the moving road line, the bus */}
+            {img("road", "/journey/01-road.webp")}
+            {img("stripe", "/journey/01b-road-stripe.webp", { style: stripeMask })}
+            {img("bus", "/journey/02-bus.webp")}
           </div>
-          {(title || text) && (
+          {caption && (
             <div className="mt-5 text-center sm:hidden">
-              {title && <p className="text-lg font-extrabold uppercase text-[#1A1A1A]">{title}</p>}
-              {text && <p className="mt-2 text-base text-[#1A1A1A]/80">{text}</p>}
+              <p className="text-lg font-extrabold uppercase text-[#1A1A1A]">{caption.title}</p>
+              <p className="mt-2 text-base text-[#1A1A1A]/80">{caption.text}</p>
             </div>
           )}
         </div>
 
-        {!reduce && !hideReplay && (
+        {!reduce && (
           <div className="mt-5 flex h-11 justify-center">
             <button
               type="button"
