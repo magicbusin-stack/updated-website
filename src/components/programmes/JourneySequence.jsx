@@ -4,9 +4,9 @@ import JourneyStory from "./JourneyStory";
 
 /* The journeys, one after the other, on one fixed stage: the sky, the hill with its milestone, the bus and the moving road line
    stay exactly as they are; only the journey changes.
-   Order: adolescent, then (livelihood: coming soon), then women empowerment.
-   To add the livelihood journey, define it in JOURNEYS (JourneyStory.jsx) and put its key between the two below. */
-const JOURNEY_ORDER = ["adolescent", "empowerment"];
+   Order: adolescent, then livelihood, then women empowerment.
+   To add another journey, define it in JOURNEYS (JourneyStory.jsx) and put its key in the list below, in the order it should play. */
+const JOURNEY_ORDER = ["adolescent", "livelihood", "empowerment"];
 
 export default function JourneySequence({ heading }) {
   const reduce = useReducedMotion();

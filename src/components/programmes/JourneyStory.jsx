@@ -65,6 +65,14 @@ export const JOURNEYS = {
     label:
       "A journey from childhood to livelihood: a bus drives up a hill road to a milestone that reads Taking a million from childhood to livelihood; behind the hill, a girl carrying a bundle of dry grass on her head stands in front of her village, and beside her a girl in a school uniform stands in front of her high school.",
   },
+  livelihood: {
+    left: "/journey/livelihood-slum.webp", //       a crowded settlement
+    right: "/journey/livelihood-airport.webp", //   an airport, with green hills in front
+    leftFigure: "/journey/livelihood-girl-kurta.webp",
+    rightFigure: "/journey/livelihood-girl-uniform.webp", // young woman in an airline uniform
+    label:
+      "A journey from childhood to livelihood: behind the hill road and its milestone, a smiling young woman in a blue kurta stands in front of a crowded settlement, and beside her a young woman in a red airline uniform stands in front of an airport.",
+  },
   empowerment: {
     left: "/journey/06-field.webp", //          wheat field
     right: "/journey/08-shop.webp", //          the spice shop
