@@ -1,11 +1,11 @@
-import React, { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-const _MOTION = motion;
-import { Link, useNavigate } from "react-router-dom";
-import { Menu, X, ChevronDown } from "lucide-react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { HighlightItem } from "@/components/unlumen-ui/primitives/effects/highlight";
 import FlipCoinButton from "./ui/flip-coin-button";
+import MobileMenu from "./MobileMenu";
+import { ArrowLeft } from "lucide-react";
 import SocialMedia from "./ui/social-media";
 import {
   MotionNavigationMenu,
@@ -220,6 +220,14 @@ export default function NavbarWireframe() {
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
   const navRef = useRef(null);
+  const closeMenu = useCallback(() => setMobileOpen(false), []);
+  // which section of the phone menu is open (null = the list of sections)
+  const [menuSection, setMenuSection] = useState(null);
+  const inSection = mobileOpen && menuSection !== null;
+
+  // any change of page (including a tap on the logo or Donate) closes the phone menu
+  const { pathname } = useLocation();
+  useEffect(() => setMobileOpen(false), [pathname]);
 
   // The header reserves real space for itself (via --header-h, read by the
   // hero section's margin-top) so the video can never overlap or get cropped
@@ -299,11 +307,27 @@ export default function NavbarWireframe() {
               </div>
 
               <button
-                className="lg:hidden w-12 h-12 grid place-items-center rounded-full border border-gray-200"
-                onClick={() => setMobileOpen(!mobileOpen)}
-                aria-label="Toggle menu"
+                type="button"
+                className={`lg:hidden relative h-12 w-12 shrink-0 rounded-full border transition-[background-color,border-color,transform] duration-200 active:scale-90 [-webkit-tap-highlight-color:transparent] ${mobileOpen ? "border-slate-900 bg-slate-900 text-white" : "border-gray-200 bg-white text-slate-900"}`}
+                onClick={() => {
+                  if (inSection) {
+                    setMenuSection(null); // inside a section the button is "back"
+                    return;
+                  }
+                  setMenuSection(null);
+                  setMobileOpen(!mobileOpen);
+                }}
+                aria-label={inSection ? "Back to all sections" : "Toggle menu"}
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-menu"
               >
-                {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                {inSection && <ArrowLeft aria-hidden="true" className="absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2" />}
+                {/* three lines that fold into a cross */}
+                <span className={inSection ? "hidden" : "contents"}>
+                <span aria-hidden="true" className={`absolute left-1/2 top-1/2 h-0.5 w-5 -translate-x-1/2 rounded-full bg-current transition-transform duration-300 ${mobileOpen ? "rotate-45" : "-translate-y-[7px]"}`} />
+                <span aria-hidden="true" className={`absolute left-1/2 top-1/2 h-0.5 w-5 -translate-x-1/2 rounded-full bg-current transition-opacity duration-200 ${mobileOpen ? "opacity-0" : "opacity-100"}`} />
+                <span aria-hidden="true" className={`absolute left-1/2 top-1/2 h-0.5 w-5 -translate-x-1/2 rounded-full bg-current transition-transform duration-300 ${mobileOpen ? "-rotate-45" : "translate-y-[7px]"}`} />
+                </span>
               </button>
             </div>
 
@@ -369,58 +393,9 @@ export default function NavbarWireframe() {
           </div>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Phone and tablet menu */}
         <AnimatePresence>
-          {mobileOpen && (
-            <_MOTION.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3 }} className="lg:hidden max-h-[calc(100dvh-5.25rem)] overflow-y-auto overscroll-contain border-t border-slate-200 bg-white rounded-b-2xl [-webkit-overflow-scrolling:touch]">
-              <div className="px-6 py-4 space-y-4">
-                <div className="space-y-2">
-                  {NAVIGATION_ITEMS.map((item) => (
-                    <details key={item.key} className="group">
-                      <summary className="flex items-center justify-between py-2.5 text-lg font-semibold text-slate-700 cursor-pointer">
-                        {item.label}
-                        <ChevronDown className="w-4 h-4 text-brand-red group-open:rotate-180 transition-transform" />
-                      </summary>
-
-                      <div className="pl-4 pb-2 space-y-1">
-                        {item.groups ? (
-                          item.groups.map((group, gidx) => (
-                            <div key={gidx} className="mb-3">
-                              {group.path ? (
-                                <Link
-                                  to={group.path}
-                                  className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2 hover:text-brand-red"
-                                  onClick={() => setMobileOpen(false)}
-                                >
-                                  {group.title}
-                                </Link>
-                              ) : (
-                                <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">{group.title}</div>
-                              )}
-                              {group.items.map((subItem, si) => (
-                                <Link key={si} to={subItem.path} className="block py-1.5 text-base text-slate-600 hover:text-brand-red" onClick={() => setMobileOpen(false)}>{subItem.label}</Link>
-                              ))}
-                            </div>
-                          ))
-                        ) : (
-                          item.items.map((subItem, si) => (
-                            <Link key={si} to={subItem.path} className="block py-1.5 text-base text-slate-600 hover:text-brand-red" onClick={() => setMobileOpen(false)}>{subItem.label}</Link>
-                          ))
-                        )}
-                      </div>
-                    </details>
-                  ))}
-                </div>
-
-                <div className="pt-4 border-t border-slate-200 space-y-2">
-                  <div className="flex gap-2">
-                    <Link to="/contact" className="flex-1 px-4 py-2 border border-slate-300 text-slate-700 text-center text-sm font-medium rounded-lg" onClick={() => setMobileOpen(false)}>Contact Us</Link>
-                    <Link to="/partner" className="flex-1 px-4 py-2 border border-slate-300 text-slate-700 text-center text-sm font-medium rounded-lg" onClick={() => setMobileOpen(false)}>Partner</Link>
-                  </div>
-                </div>
-              </div>
-            </_MOTION.div>
-          )}
+          {mobileOpen && <MobileMenu items={NAVIGATION_ITEMS} onClose={closeMenu} sectionKey={menuSection} onSection={setMenuSection} />}
         </AnimatePresence>
     </nav>
   );
