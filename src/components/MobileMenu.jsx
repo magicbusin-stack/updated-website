@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
+import MenuSectionIcon from "./MenuSectionIcon";
 import {
   ArrowRight, Award, BadgeCheck, BookMarked, BookOpen, Brain, Briefcase, BriefcaseBusiness, Building2,
   CalendarDays, ChartColumn, ChevronDown, ChevronRight, CircleHelp, FileText, GraduationCap, Handshake, Heart, HeartHandshake,
@@ -19,11 +20,11 @@ const MotionLink = motion.create(Link);
 const EASE = [0.2, 0, 0, 1];
 
 const SECTION_LOOK = {
-  about: { icon: Info, tile: "bg-brand-blue/15 text-[#0B6E8A]", sub: "Our story & team" },
-  programmes: { icon: GraduationCap, tile: "bg-brand-red/10 text-brand-red", sub: "Youth & livelihoods" },
-  partners: { icon: Handshake, tile: "bg-brand-green/20 text-[#4D6B00]", sub: "Who we work with" },
-  resources: { icon: BookOpen, tile: "bg-brand-yellow/30 text-[#7A5B00]", sub: "Reports & media" },
-  life: { icon: Users, tile: "bg-brand-magenta/10 text-brand-magenta", sub: "Careers & culture" },
+  about: { tile: "bg-brand-blue/15 text-[#0B6E8A]", sub: "Our story & team" },
+  programmes: { tile: "bg-brand-red/10 text-brand-red", sub: "Youth & livelihoods" },
+  partners: { tile: "bg-brand-green/20 text-[#4D6B00]", sub: "Who we work with" },
+  resources: { tile: "bg-brand-yellow/30 text-[#7A5B00]", sub: "Reports & media" },
+  life: { tile: "bg-brand-magenta/10 text-brand-magenta", sub: "Careers & culture" },
 };
 
 const LINK_ICONS = {
@@ -259,7 +260,7 @@ export default function MobileMenu({ items, onClose, sectionKey, onSection: setS
                       className={`flex w-full items-center gap-3.5 rounded-2xl border px-3.5 py-3.5 text-left shadow-sm active:border-brand-yellow ${here ? "border-brand-yellow bg-brand-yellow/10" : "border-slate-200 bg-white"}`}
                     >
                       <span className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${look.tile}`}>
-                        <look.icon className="h-6 w-6" />
+                        <MenuSectionIcon name={item.key} play={!section} />
                       </span>
                       <span className="relative min-w-0 flex-1">
                         <span className="block text-lg font-bold leading-tight text-slate-900">{item.label}</span>
