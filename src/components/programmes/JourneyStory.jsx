@@ -88,6 +88,10 @@ const GROUP = ["field", "shop", "before", "after"];
 const srcOf = (j, id) => ({ field: j.left, shop: j.right, before: j.leftFigure, after: j.rightFigure })[id];
 const originOf = { before: "41% 90%", after: "58.6% 85%" };
 
+/* Phones only: the picture is shown bigger and its outer edges are cut off (see the stage below), so the land on each side
+   moves a little towards the middle to keep the village and the shop sign in view. */
+const PHONE_NUDGE = { field: "max-sm:translate-x-[5%]", shop: "max-sm:-translate-x-[5%]" };
+
 const EASE_IO = [0.65, 0, 0.35, 1];
 const EASE_BUS = [0.45, 0, 0.55, 1];
 const EASE_OUT = [0.16, 1, 0.3, 1];
@@ -271,7 +275,7 @@ export default function JourneyStory({ heading, journeys = DEFAULT_JOURNEYS, cla
       height={H}
       decoding="async"
       draggable={false}
-      className={`pointer-events-none absolute inset-0 h-full w-full select-none ${id === "stripe" ? "journey-road-line" : ""}`}
+      className={`pointer-events-none absolute inset-0 h-full w-full select-none ${id === "stripe" ? "journey-road-line" : ""} ${PHONE_NUDGE[id] || ""}`}
       style={{ ...extra.style, ...(originOf[id] ? { transformOrigin: originOf[id] } : null), ...startStyle(id) }}
     />
   );
@@ -283,13 +287,16 @@ export default function JourneyStory({ heading, journeys = DEFAULT_JOURNEYS, cla
       <div className="mx-auto max-w-6xl px-6 lg:px-12">
         {heading && <div className="mb-8 text-center md:mb-10">{heading}</div>}
         <div ref={wrapRef}>
+          {/* phones: edge to edge and much taller. The artwork inside is wider than the screen, so the people look bigger
+              and only the outer edges of the land are cut off. From tablet size up it is the whole picture, as before. */}
           <div
             ref={stageRef}
             role="img"
             aria-label={journey.label}
-            className="relative aspect-[1366/768] w-full overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-black/5"
+            className="relative aspect-[1366/768] w-full overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-black/5 max-sm:-mx-6 max-sm:aspect-[1000/768] max-sm:w-[calc(100%+3rem)] max-sm:rounded-none"
             style={{ containerType: "inline-size" }}
           >
+           <div className="absolute inset-y-0 left-0 w-full max-sm:left-[-18.3%] max-sm:w-[136.6%]">
             {/* fixed: sky and clouds */}
             {img("sky", "/journey/03-sky.webp")}
             {img("clouds", "/journey/04-clouds.webp")}
@@ -311,6 +318,7 @@ export default function JourneyStory({ heading, journeys = DEFAULT_JOURNEYS, cla
             {img("road", "/journey/01-road.webp")}
             {img("stripe", "/journey/01b-road-stripe.webp", { style: stripeMask })}
             {img("bus", "/journey/02-bus.webp")}
+           </div>
           </div>
           {caption && (
             <div className="mt-5 text-center sm:hidden">
