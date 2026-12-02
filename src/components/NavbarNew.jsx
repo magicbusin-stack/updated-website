@@ -59,6 +59,7 @@ const NAVIGATION_ITEMS = [
           { label: "Sports for Development", path: "/sports-for-development" },
           { label: "Community Engagement", path: "/community-engagement" },
           { label: "Academic Intervention", path: "/academic-intervention" },
+          { label: "Future Readiness", path: "/future-readiness" },
           { label: "Government Partnership Programme", path: "/government-partnership-programme" },
           { label: "Government Partnerships", path: "/government-partnerships" },
           { label: "Learning & Development", path: "/learning-development" },

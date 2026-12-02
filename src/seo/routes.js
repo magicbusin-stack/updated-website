@@ -85,7 +85,7 @@ export const ROUTES = [
       "The Magic Bus Adolescent Programme helps adolescents ace life and learning through a sports-based life skills curriculum and education support.",
     label: "Adolescent Programme",
     parent: "/",
-    related: ["/school-to-work", "/sports-for-development", "/community-engagement", "/academic-intervention", "/government-partnership-programme", "/youth-for-change-fellowship-programme", "/livelihood-programme"],
+    related: ["/school-to-work", "/sports-for-development", "/community-engagement", "/academic-intervention", "/future-readiness", "/government-partnership-programme", "/youth-for-change-fellowship-programme", "/livelihood-programme"],
   },
   {
     path: "/school-to-work",
@@ -122,6 +122,15 @@ export const ROUTES = [
     label: "Academic Intervention",
     parent: "/adolescent-programme",
     related: ["/adolescent-programme", "/community-engagement", "/sports-for-development"],
+  },
+  {
+    path: "/future-readiness",
+    title: "Future Readiness and Employability Skills | Magic Bus",
+    description:
+      "Magic Bus equips adolescents with digital and AI literacy, career exploration, green, financial and entrepreneurial skills and STEAM to prepare for their future.",
+    label: "Future Readiness",
+    parent: "/adolescent-programme",
+    related: ["/adolescent-programme", "/academic-intervention", "/school-to-work"],
   },
   {
     path: "/government-partnership-programme",
