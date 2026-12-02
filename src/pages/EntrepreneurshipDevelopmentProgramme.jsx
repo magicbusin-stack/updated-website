@@ -23,6 +23,7 @@ import {
 import Layout from "../components/Layout";
 import QuoteCard from "../components/ui/QuoteCard";
 import HeroBanner from "../components/HeroBanner";
+import SwipeRow from "../components/ui/SwipeRow";
 import FAQSection from "../components/Home/FAQSectiom";
 import { edpFAQ } from "../components/Home/faqItems";
 import FaqSchema from "../components/seo/FaqSchema";
@@ -287,7 +288,7 @@ function AboutSection() {
                                     <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#92400E]">Award and recognition</p>
                                     <p className="mt-2 text-xl font-semibold leading-snug text-[#111111] md:text-2xl">
                                         We received the{" "}
-                                        <span className="rounded bg-brand-yellow/60 px-1.5 font-extrabold">Millennium Alliance Award launched by FICCI</span>{" "}
+                                        <span className="font-extrabold">Millennium Alliance Award launched by FICCI</span>{" "}
                                         to implement EDP in 3 states — Maharashtra, Karnataka and Rajasthan.
                                     </p>
                                 </div>
@@ -428,17 +429,14 @@ function StructureSection() {
                         <h2 className="text-4xl md:text-5xl font-extrabold text-[#111111] leading-tight max-w-2xl">
                             Structure and Steps of the <span className="text-brand-red">Entrepreneurship Development Programme</span>
                         </h2>
-                        <p className="text-[#111111]/75 max-w-sm text-base leading-relaxed">
-                            A 9-step journey from awareness to a thriving, sustainable enterprise.
-                        </p>
                     </div>
                 </FadeUp>
 
-                {/* 9-step grid: 3 per row */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {/* 9 steps: on phones a row you swipe through (one long column made the page endless); tablet 2 per row, desktop 3 per row */}
+                <SwipeRow bp="sm" itemClass="w-[82%]" wide="sm:grid sm:grid-cols-2 sm:gap-4 lg:grid-cols-3" label="The nine steps, swipe to see each one">
                     {steps.map((step, i) => (
-                        <FadeUp key={step.num} delay={0.05 * i} className="h-full">
                             <motion.div
+                                key={step.num}
                                 className={`group relative rounded-2xl border ${step.border} ${step.light} p-7 overflow-hidden h-full cursor-default`}
                                 whileHover={{ y: -5, scale: 1.02 }}
                                 transition={{ type: "spring", stiffness: 270, damping: 22 }}
@@ -458,9 +456,8 @@ function StructureSection() {
                                     <ChevronRight className={`hidden lg:block absolute -right-2 top-1/2 -translate-y-1/2 z-10 w-4 h-4 ${step.text}`} />
                                 )}
                             </motion.div>
-                        </FadeUp>
                     ))}
-                </div>
+                </SwipeRow>
 
                 {/* Row connector line */}
                 <FadeUp delay={0.3} className="hidden lg:block mt-0 -mt-2 mb-4">
@@ -582,9 +579,6 @@ function EligibilitySection() {
                         <h2 className="text-4xl md:text-5xl font-extrabold text-[#111111] leading-tight">
                             Eligibility <span className="text-brand-red">Criteria</span>
                         </h2>
-                        <p className="text-[#111111]/75 max-w-sm text-base leading-relaxed">
-                            Open to aspiring and existing micro-entrepreneurs from underserved communities.
-                        </p>
                     </div>
                 </FadeUp>
 
@@ -659,10 +653,10 @@ function OutreachImpactSection() {
                 </FadeUp>
 
                 {/* Stat cards */}
-                <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
-                    {impactStats.map((stat, i) => (
-                        <FadeUp key={stat.label} delay={0.08 * i}>
+                <SwipeRow bp="sm" dark itemClass="w-[68%]" wide="sm:grid sm:grid-cols-2 sm:gap-4 lg:grid-cols-5" className="mb-10" label="Outreach figures, swipe to see each one">
+                    {impactStats.map((stat) => (
                             <motion.div
+                                key={stat.label}
                                 className="group h-full rounded-2xl border border-white/8 bg-white/5 p-5 relative overflow-hidden cursor-default"
                                 whileHover={{ borderColor: "rgba(255,255,255,0.18)", y: -4 }}
                                 transition={{ type: "spring", stiffness: 280, damping: 22 }}
@@ -679,9 +673,8 @@ function OutreachImpactSection() {
                                     </div>
                                 </div>
                             </motion.div>
-                        </FadeUp>
                     ))}
-                </div>
+                </SwipeRow>
 
                 {/* State-wise outreach */}
                 <FadeUp delay={0.1} className="mb-10">
@@ -847,6 +840,43 @@ function SuccessStoriesSection() {
     );
 }
 
+/* A contact card. The icon, label and name sit on top; the email gets its own full-width row underneath, so it always fits
+   inside the card (the text shrinks a little on very small phones) and is never cut or broken in the middle of a word. */
+function ContactCard({ href, tag, name, email, phone }) {
+    return (
+        <motion.a
+            href={href}
+            className="group relative flex flex-col gap-5 overflow-hidden rounded-3xl bg-[#111111] p-5 shadow-2xl sm:p-7"
+            whileHover={{ y: -4 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 250, damping: 22 }}
+        >
+            <div className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-brand-yellow/8 blur-2xl" />
+            <div className="relative flex items-center gap-4">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-yellow transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
+                    <Mail className="h-6 w-6 text-[#111111]" />
+                </span>
+                <div className="min-w-0">
+                    <p className="mb-1 text-sm font-bold uppercase tracking-widest text-white/65">{tag}</p>
+                    <p className="text-xl font-extrabold leading-snug text-white transition-colors group-hover:text-brand-yellow">{name}</p>
+                </div>
+            </div>
+            <div className="relative space-y-2.5">
+                <div className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 px-3 py-3 transition-colors group-hover:border-brand-yellow/40 sm:px-3.5">
+                    <Mail className="hidden h-4 w-4 shrink-0 text-brand-yellow sm:block" />
+                    <span className="min-w-0 text-[clamp(12.5px,3.7vw,16px)] font-bold leading-tight text-brand-yellow [overflow-wrap:anywhere]">{email}</span>
+                </div>
+                {phone && (
+                    <div className="flex items-center gap-2.5 px-3 text-base text-white/80 sm:px-3.5">
+                        <Phone className="h-4 w-4 shrink-0 text-white/60" />
+                        {phone}
+                    </div>
+                )}
+            </div>
+        </motion.a>
+    );
+}
+
 /* ══════════════════════════════════════════════════════════════
    SECTION 9 — CONTACT
    Design: Clean warm section with a dark phone/contact card
@@ -872,46 +902,19 @@ function ContactSection() {
 
                 <FadeUp delay={0.1}>
                     <div className="grid gap-5 md:grid-cols-2">
-                        <motion.a
+                        <ContactCard
                             href="mailto:pravina@magicbusindia.org"
-                            className="group flex items-start gap-5 bg-[#111111] rounded-3xl p-8 shadow-2xl relative overflow-hidden"
-                            whileHover={{ scale: 1.02 }}
-                            transition={{ type: "spring", stiffness: 250, damping: 22 }}
-                        >
-                            <div className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-brand-yellow/8 blur-2xl" />
-                            <div className="relative shrink-0 w-14 h-14 rounded-2xl bg-brand-yellow flex items-center justify-center">
-                                <Mail className="w-6 h-6 text-[#111111]" />
-                            </div>
-                            <div className="relative">
-                                <p className="text-sm font-bold uppercase tracking-widest text-white/65 mb-1">EDP Programme</p>
-                                <p className="text-xl font-extrabold text-white group-hover:text-brand-yellow transition-colors">Pravina Kukade</p>
-                                <p className="mt-3 inline-flex items-center gap-2 text-brand-yellow font-bold text-base break-all">
-                                    <Mail className="w-4 h-4 shrink-0" />
-                                    pravina@magicbusindia.org
-                                </p>
-                                <p className="mt-2 text-base text-white/75">+91 98214 22910</p>
-                            </div>
-                        </motion.a>
-
-                        <motion.a
+                            tag="EDP Programme"
+                            name="Pravina Kukade"
+                            email="pravina@magicbusindia.org"
+                            phone="+91 98214 22910"
+                        />
+                        <ContactCard
                             href="mailto:mohini.maurya@magicbusindia.org"
-                            className="group flex items-start gap-5 bg-[#111111] rounded-3xl p-8 shadow-2xl relative overflow-hidden"
-                            whileHover={{ scale: 1.02 }}
-                            transition={{ type: "spring", stiffness: 250, damping: 22 }}
-                        >
-                            <div className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-brand-yellow/8 blur-2xl" />
-                            <div className="relative shrink-0 w-14 h-14 rounded-2xl bg-brand-yellow flex items-center justify-center">
-                                <Mail className="w-6 h-6 text-[#111111]" />
-                            </div>
-                            <div className="relative">
-                                <p className="text-sm font-bold uppercase tracking-widest text-white/65 mb-1">LRC Programme</p>
-                                <p className="text-xl font-extrabold text-white group-hover:text-brand-yellow transition-colors">Livelihood Resource Centre</p>
-                                <p className="mt-3 inline-flex items-center gap-2 text-brand-yellow font-bold text-base break-all">
-                                    <Mail className="w-4 h-4 shrink-0" />
-                                    mohini.maurya@magicbusindia.org
-                                </p>
-                            </div>
-                        </motion.a>
+                            tag="LRC Programme"
+                            name="Livelihood Resource Centre"
+                            email="mohini.maurya@magicbusindia.org"
+                        />
                     </div>
                 </FadeUp>
             </div>
@@ -945,6 +948,7 @@ export default function EntrepreneurshipDevelopmentProgramme() {
                 ]}
                 showStats
                 statsVariant="inline"
+                statsAlignOnPhone
                 stats={[
                     { num: "2,500+", label: "entrepreneurs reached" },
                     { num: "6", label: "Women Enterprise Collectives" },

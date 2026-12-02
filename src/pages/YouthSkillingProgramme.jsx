@@ -29,6 +29,7 @@ import usePageMeta from "../hooks/usePageMeta";
 import usePhone from "../hooks/usePhone";
 import CountOnView from "../components/ui/CountOnView";
 import FrameworkWheel from "../components/programmes/FrameworkWheel";
+import SectorsCallout from "../components/programmes/SectorsCallout";
 import LogoMarquee from "../components/Corporate/LogoMarquee";
 import { YOUTH_FRAMEWORK } from "../components/programmes/frameworkWheelData";
 
@@ -564,15 +565,12 @@ function SectorsSection() {
                 </div>
 
                 {/* Bottom callout */}
-                <FadeUp delay={0.2} className="mt-8">
-                    <div className="rounded-2xl bg-gradient-to-r from-brand-red/8 via-brand-yellow/8 to-brand-red/5 border border-brand-red/15 p-6">
-                        <p className="text-base md:text-lg font-medium text-[#1A1A1A] text-center">
-                            <span className="text-brand-red font-bold">
-                                Youth are placed in entry-level grey-collar roles
-                            </span>{" "}
-                            across ITeS, BFSI, and Retail, Logistics, and Tourism &amp; Hospitality — sectors with high absorption and growth potential.
-                        </p>
-                    </div>
+                <FadeUp delay={0.2} className="mt-10">
+                    <SectorsCallout
+                        highlight="Youth are placed in entry-level grey-collar roles"
+                        rest="across ITeS, BFSI, and Retail, Logistics, and Tourism & Hospitality — sectors with high absorption and growth potential."
+                        sectors={sectors}
+                    />
                 </FadeUp>
             </div>
         </section>

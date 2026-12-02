@@ -345,6 +345,69 @@ function IntroSlides() {
     );
 }
 
+/* Job placements by sector (tablet and desktop). Each card shows its share as a bar.
+   Point at a card, tap it, or tab to it: it fills with the sector colour, the card lifts and the other cards step back,
+   so you can read one sector at a time. */
+function PlacementCards() {
+    const [hot, setHot] = useState(null);
+    return (
+        <div className="hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-5" onMouseLeave={() => setHot(null)}>
+            {placements.map((item, i) => {
+                const on = hot === i;
+                const dim = hot !== null && !on;
+                const ink = item.color === "bg-brand-yellow" ? "text-brand-black" : "text-white";
+                return (
+                    <FadeUp key={item.sector} delay={0.06 * i} className="h-full">
+                        <_MOTION.div
+                            tabIndex={0}
+                            role="button"
+                            aria-pressed={on}
+                            onMouseEnter={() => setHot(i)}
+                            onFocus={() => setHot(i)}
+                            onBlur={() => setHot(null)}
+                            onClick={() => setHot(on ? null : i)}
+                            onKeyDown={(e) => {
+                                if (e.key === "Enter" || e.key === " ") {
+                                    e.preventDefault();
+                                    setHot(on ? null : i);
+                                }
+                            }}
+                            animate={{ y: on ? -8 : 0, scale: on ? 1.03 : dim ? 0.97 : 1, opacity: dim ? 0.55 : 1 }}
+                            transition={{ type: "spring", stiffness: 300, damping: 24 }}
+                            className={`relative h-full cursor-pointer overflow-hidden rounded-2xl border bg-white p-6 shadow-sm outline-none transition-[box-shadow,border-color] duration-300 focus-visible:ring-2 focus-visible:ring-brand-red ${on ? "border-transparent shadow-2xl" : "border-gray-200"}`}
+                        >
+                            {/* the sector colour rises from the bottom of the card */}
+                            <span
+                                aria-hidden="true"
+                                className={`absolute inset-x-0 bottom-0 ${item.color} transition-[height] duration-500 ease-out`}
+                                style={{ height: on ? "100%" : "0%" }}
+                            />
+                            <div className="relative">
+                                <span className={`flex h-14 w-14 items-center justify-center rounded-2xl transition-colors duration-300 ${on ? "bg-white/25" : item.color}`}>
+                                    <item.icon className={`h-7 w-7 transition-transform duration-300 ${on ? `scale-110 ${ink}` : item.color === "bg-brand-yellow" ? "text-brand-black" : "text-white"}`} />
+                                </span>
+                                <p className={`mt-5 text-xl font-extrabold transition-colors duration-300 md:text-2xl ${on ? ink : "text-[#1A1A1A]"}`}>{item.sector}</p>
+                                <p className={`mt-1 whitespace-nowrap text-5xl font-black leading-none transition-colors duration-300 ${on ? ink : "text-[#1A1A1A]"}`}>
+                                    <CountUp to={item.to} decimals={item.decimals} suffix="%" />
+                                </p>
+                                <div className={`mt-5 h-2.5 overflow-hidden rounded-full transition-colors duration-300 ${on ? "bg-black/20" : "bg-gray-100"}`}>
+                                    <_MOTION.div
+                                        className={`h-full rounded-full ${on ? (item.color === "bg-brand-yellow" ? "bg-brand-black" : "bg-white") : item.color}`}
+                                        initial={{ width: 0 }}
+                                        whileInView={{ width: `${item.to}%` }}
+                                        viewport={{ once: true }}
+                                        transition={{ duration: 1.2, ease: EASE, delay: 0.1 * i }}
+                                    />
+                                </div>
+                            </div>
+                        </_MOTION.div>
+                    </FadeUp>
+                );
+            })}
+        </div>
+    );
+}
+
 export default function LivelihoodProgramme() {
     const phone = usePhone();
     usePageMeta({
@@ -513,34 +576,7 @@ export default function LivelihoodProgramme() {
                         ))}
                     </div>
 
-                    <div className="hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-5">
-                        {placements.map((item, i) => (
-                            <FadeUp key={item.sector} delay={0.06 * i} className="h-full">
-                                <_MOTION.div
-                                    whileHover={{ y: -6 }}
-                                    transition={{ type: "spring", stiffness: 280, damping: 22 }}
-                                    className="group h-full rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-lg"
-                                >
-                                    <span className={`flex h-14 w-14 items-center justify-center rounded-2xl ${item.color} transition-transform duration-300 group-hover:scale-110`}>
-                                        <item.icon className={`h-7 w-7 ${item.color === "bg-brand-yellow" ? "text-brand-black" : "text-white"}`} />
-                                    </span>
-                                    <p className="mt-5 text-xl md:text-2xl font-extrabold text-[#1A1A1A]">{item.sector}</p>
-                                    <p className="mt-1 text-5xl font-black leading-none text-[#1A1A1A]">
-                                        <CountUp to={item.to} decimals={item.decimals} suffix="%" />
-                                    </p>
-                                    <div className="mt-5 h-2.5 overflow-hidden rounded-full bg-gray-100">
-                                        <_MOTION.div
-                                            className={`h-full rounded-full ${item.color}`}
-                                            initial={{ width: 0 }}
-                                            whileInView={{ width: `${item.to}%` }}
-                                            viewport={{ once: true }}
-                                            transition={{ duration: 1.2, ease: EASE, delay: 0.1 * i }}
-                                        />
-                                    </div>
-                                </_MOTION.div>
-                            </FadeUp>
-                        ))}
-                    </div>
+                    <PlacementCards />
                 </div>
             </section>
 

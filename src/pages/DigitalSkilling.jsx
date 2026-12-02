@@ -1,5 +1,5 @@
-import React, { useRef, useState } from "react";
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import React, { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import {
     ArrowRight,
     BarChart3,
@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import Layout from "../components/Layout";
 import HeroBanner from "../components/HeroBanner";
+import SwipeRow from "../components/ui/SwipeRow";
 import FAQSection from "../components/Home/FAQSectiom";
 import { digitalSkillingFAQ } from "../components/Home/faqItems";
 import FaqSchema from "../components/seo/FaqSchema";
@@ -64,10 +65,10 @@ function FadeIn({ children, delay = 0, className = "" }) {
 
 /* A figure (60 hours, Face to face ...) shown as a chip in its programme's colour.
    It pops in once, when it scrolls into view, and lifts a little when you point at it. No blinking. */
-function Chip({ prog, children, i = 0 }) {
+function Chip({ prog, children, i = 0, now = false }) {
     return (
         <motion.span
-            initial={{ opacity: 0, scale: 0.7 }}
+            initial={now ? false : { opacity: 0, scale: 0.7 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-30px" }}
             transition={{ type: "spring", stiffness: 320, damping: 18, delay: 0.06 * i }}
@@ -335,14 +336,72 @@ const rows = [
     { label: "Workforce", key: "workforce", icon: Briefcase },
 ];
 
-function ProgrammeDetailsSection() {
-    const [active, setActive] = useState(0);
+/* One programme card. The same card is used in the phone/tablet slider and in the desktop row of three. */
+function ProgrammeCard({ prog }) {
+    return (
+        <motion.div
+            className={`relative h-full rounded-3xl bg-white border-2 ${prog.featured ? prog.borderColor : "border-gray-200 lg:border-transparent"} overflow-hidden shadow-sm`}
+            whileHover={{ y: -6, boxShadow: "0 20px 60px rgba(0,0,0,0.10)" }}
+            transition={{ type: "spring", stiffness: 250, damping: 22 }}
+        >
+            {prog.featured && (
+                <div className={`absolute top-0 left-0 right-0 ${prog.accentBg} text-white text-sm font-black uppercase tracking-[0.2em] text-center py-2`}>
+                    Most Popular
+                </div>
+            )}
 
+            <div className={`p-6 sm:p-7 ${prog.featured ? "pt-12 sm:pt-12" : ""}`}>
+                {/* Icon + name */}
+                <div className={`w-12 h-12 rounded-xl ${prog.accentBg} flex items-center justify-center mb-5`}>
+                    <prog.icon className="w-6 h-6 text-white" />
+                </div>
+                <h3 className="text-2xl font-extrabold text-[#0F0F23] leading-snug mb-1">{prog.name}</h3>
+                {prog.highlight ? (
+                    <p className={`text-base font-semibold ${prog.accentColor} mb-6`}>{prog.highlight}</p>
+                ) : (
+                    <div className="mb-6" />
+                )}
+
+                {/* Specs */}
+                <div className="space-y-3 mb-7 border-t border-gray-100 pt-5">
+                    {rows.map(({ label, key, icon: Icon }) => (
+                        <div key={key} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
+                            <div className="flex items-center gap-2 text-[#0F0F23]/65">
+                                <Icon className="w-4 h-4 shrink-0" />
+                                <span className="text-base font-medium">{label}</span>
+                            </div>
+                            <span className="text-base font-bold text-[#0F0F23] text-right"><Chip prog={prog} now>{prog[key]}</Chip></span>
+                        </div>
+                    ))}
+                </div>
+
+                {/* Skills */}
+                {prog.skills && (
+                    <div>
+                        <p className="text-sm font-bold uppercase tracking-widest text-[#0F0F23]/60 mb-3">Skills Covered</p>
+                        <div className="flex flex-wrap gap-2">
+                            {prog.skills.map((s) => (
+                                <span
+                                    key={s}
+                                    className="rounded-full bg-[#F5F5F0] border border-gray-200 px-3.5 py-1.5 text-sm font-semibold text-[#0F0F23]/80"
+                                >
+                                    {s}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+                )}
+            </div>
+        </motion.div>
+    );
+}
+
+function ProgrammeDetailsSection() {
     return (
         <section id="programmes" className="py-24 bg-[#F5F5F0] overflow-hidden">
             <div className="max-w-7xl mx-auto px-6 lg:px-12">
                 {/* Header */}
-                <FadeUp className="mb-16">
+                <FadeUp className="mb-12 lg:mb-16">
                     <div className="inline-flex items-center gap-2 rounded-full border border-[#0F0F23]/10 bg-white px-4 py-1.5 mb-5">
                         <Monitor className="w-3.5 h-3.5 text-brand-red" />
                         <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#0F0F23]/60">
@@ -357,138 +416,18 @@ function ProgrammeDetailsSection() {
                     </div>
                 </FadeUp>
 
-                {/* Tab switcher (mobile) */}
-                <div className="flex gap-2 mb-6 lg:hidden overflow-x-auto pb-2">
-                    {programmes.map((p, i) => (
-                        <button
-                            key={p.name}
-                            onClick={() => setActive(i)}
-                            className={`shrink-0 px-4 py-2.5 rounded-full text-sm font-bold transition-all ${
-                                active === i
-                                    ? "bg-[#0F0F23] text-white"
-                                    : "bg-white border border-gray-200 text-[#0F0F23]/75"
-                            }`}
-                        >
-                            {p.name}
-                        </button>
+                {/* The three programmes: a row you swipe through on phones and tablets (the card in the middle is the bright one),
+                    three cards side by side on desktop. */}
+                <SwipeRow bp="lg" itemClass="w-[84%] sm:w-[60%]" wide="lg:grid lg:grid-cols-3 lg:gap-5" label="Digital programmes, swipe to see each one">
+                    {programmes.map((prog) => (
+                        <ProgrammeCard key={prog.name} prog={prog} />
                     ))}
-                </div>
+                </SwipeRow>
 
-                {/* Desktop 3-column cards */}
-                <div className="hidden lg:grid grid-cols-3 gap-5">
-                    {programmes.map((prog, i) => (
-                        <FadeUp key={prog.name} delay={0.07 * i} className="h-full">
-                            <motion.div
-                                className={`relative rounded-3xl bg-white border-2 ${prog.featured ? prog.borderColor : "border-transparent"} overflow-hidden shadow-sm h-full`}
-                                whileHover={{ y: -6, boxShadow: "0 20px 60px rgba(0,0,0,0.10)" }}
-                                transition={{ type: "spring", stiffness: 250, damping: 22 }}
-                            >
-                                {prog.featured && (
-                                    <div className={`absolute top-0 left-0 right-0 ${prog.accentBg} text-white text-sm font-black uppercase tracking-[0.2em] text-center py-2`}>
-                                        Most Popular
-                                    </div>
-                                )}
-
-                                <div className={`p-7 ${prog.featured ? "pt-10" : ""}`}>
-                                    {/* Icon + name */}
-                                    <div className={`w-12 h-12 rounded-xl ${prog.accentBg} flex items-center justify-center mb-5`}>
-                                        <prog.icon className="w-6 h-6 text-white" />
-                                    </div>
-                                    <h3 className="text-2xl font-extrabold text-[#0F0F23] leading-snug mb-1">{prog.name}</h3>
-                                    {prog.highlight ? (
-                                        <p className={`text-base font-semibold ${prog.accentColor} mb-6`}>{prog.highlight}</p>
-                                    ) : (
-                                        <div className="mb-6" />
-                                    )}
-
-                                    {/* Specs */}
-                                    <div className="space-y-3 mb-7 border-t border-gray-100 pt-5">
-                                        {rows.map(({ label, key, icon: Icon }) => (
-                                            <div key={key} className="flex items-center justify-between gap-4">
-                                                <div className="flex items-center gap-2 text-[#0F0F23]/65">
-                                                    <Icon className="w-4 h-4 shrink-0" />
-                                                    <span className="text-base font-medium">{label}</span>
-                                                </div>
-                                                <span className="text-base font-bold text-[#0F0F23] text-right"><Chip prog={prog}>{prog[key]}</Chip></span>
-                                            </div>
-                                        ))}
-                                    </div>
-
-                                    {/* Skills */}
-                                    {prog.skills && (
-                                        <div>
-                                            <p className="text-sm font-bold uppercase tracking-widest text-[#0F0F23]/60 mb-3">Skills Covered</p>
-                                            <div className="flex flex-wrap gap-2">
-                                                {prog.skills.map((s) => (
-                                                    <span
-                                                        key={s}
-                                                        className="rounded-full bg-[#F5F5F0] border border-gray-200 px-3.5 py-1.5 text-sm font-semibold text-[#0F0F23]/80"
-                                                    >
-                                                        {s}
-                                                    </span>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    )}
-                                </div>
-                            </motion.div>
-                        </FadeUp>
-                    ))}
-                </div>
-
-                {/* Mobile single card view */}
-                <div className="lg:hidden">
-                    <AnimatePresence mode="wait">
-                        <motion.div
-                            key={active}
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            exit={{ opacity: 0, x: -20 }}
-                            transition={{ duration: 0.25 }}
-                            className="rounded-3xl bg-white border border-gray-200 overflow-hidden shadow-sm"
-                        >
-                            {(() => {
-                                const prog = programmes[active];
-                                return (
-                                    <div className="p-7">
-                                        <div className={`w-12 h-12 rounded-xl ${prog.accentBg} flex items-center justify-center mb-5`}>
-                                            <prog.icon className="w-6 h-6 text-white" />
-                                        </div>
-                                        <h3 className="text-2xl font-extrabold text-[#0F0F23] mb-1">{prog.name}</h3>
-                                        {prog.highlight && (
-                                            <p className={`text-base font-semibold ${prog.accentColor} mb-6`}>{prog.highlight}</p>
-                                        )}
-                                        <div className="space-y-3 border-t border-gray-100 pt-5 mb-6">
-                                            {rows.map(({ label, key, icon: Icon }) => (
-                                                <div key={key} className="flex items-center justify-between">
-                                                    <div className="flex items-center gap-2 text-[#0F0F23]/65">
-                                                        <Icon className="w-4 h-4" />
-                                                        <span className="text-base font-medium">{label}</span>
-                                                    </div>
-                                                    <span className="text-base font-bold text-[#0F0F23] text-right"><Chip prog={prog}>{prog[key]}</Chip></span>
-                                                </div>
-                                            ))}
-                                        </div>
-                                        {prog.skills && (
-                                            <div className="flex flex-wrap gap-2">
-                                                {prog.skills.map((s) => (
-                                                    <span key={s} className="rounded-full bg-[#F5F5F0] px-3.5 py-1.5 text-sm font-semibold text-[#0F0F23]/80">
-                                                        {s}
-                                                    </span>
-                                                ))}
-                                            </div>
-                                        )}
-                                    </div>
-                                );
-                            })()}
-                        </motion.div>
-                    </AnimatePresence>
-                </div>
-
-                {/* Programme Framework on phones: one block per programme, so nothing needs a sideways swipe */}
+                {/* Programme Framework on phones: one block per programme, swiped like the cards above */}
                 <div className="mt-10 md:hidden">
                     <p className="mb-3 text-sm font-bold uppercase tracking-widest text-[#0F0F23]/60">Programme Framework</p>
-                    <div className="space-y-4">
+                    <SwipeRow bp="md" itemClass="w-[86%]" label="Programme framework, swipe to see each programme">
                         {programmes.map((p, pi) => (
                             <div key={p.name} className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
                                 <div className="flex items-center gap-3 bg-[#0F0F23] px-4 py-3">
@@ -503,14 +442,14 @@ function ProgrammeDetailsSection() {
                                                 {label}
                                             </dt>
                                             <dd className="mt-1.5 text-lg font-bold leading-snug text-[#0F0F23]">
-                                                <Chip prog={p} i={pi}>{p[key]}</Chip>
+                                                <Chip prog={p} i={pi} now>{p[key]}</Chip>
                                             </dd>
                                         </div>
                                     ))}
                                 </dl>
                             </div>
                         ))}
-                    </div>
+                    </SwipeRow>
                 </div>
 
                 {/* Full comparison table (tablet and desktop) */}
@@ -605,17 +544,19 @@ function OutreachImpactSection() {
 
                 {/* Wide image banner */}
                 <FadeIn delay={0.2}>
-                    <div className="relative rounded-3xl overflow-hidden h-72">
+                    {/* Phones: the photo on top and the words on a plain dark panel under it, so the text never sits on a busy picture.
+                        Tablet and desktop: the words over the photo, as before. */}
+                    <div className="relative overflow-hidden rounded-3xl bg-[#0F0F23] md:h-72">
                         <img loading="lazy" decoding="async"
                             src="/ngo-images/Ai.jpeg"
                             alt="Digital skilling outreach"
-                            className="w-full h-full object-cover"
+                            className="h-48 w-full object-cover md:absolute md:inset-0 md:h-full"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-r from-[#0F0F23]/90 via-[#0F0F23]/50 to-transparent" />
-                        <div className="absolute inset-0 flex items-center px-10 md:px-16">
+                        <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-t from-[#0F0F23] via-transparent to-transparent md:inset-0 md:h-auto md:bg-gradient-to-r md:from-[#0F0F23]/90 md:via-[#0F0F23]/50 md:to-transparent" />
+                        <div className="relative px-6 pb-7 pt-2 md:absolute md:inset-0 md:flex md:items-center md:px-16 md:py-0">
                             <div className="max-w-lg">
                                 <p className="text-white/80 text-sm font-bold uppercase tracking-widest mb-3">Our Reach</p>
-                                <p className="text-white font-extrabold text-3xl md:text-4xl leading-tight">
+                                <p className="text-white font-extrabold text-2xl sm:text-3xl md:text-4xl leading-tight">
                                     Equipping youth with{" "}
                                     <span className="text-brand-yellow">21st century skills</span>{" "}
                                     for the digital economy

@@ -26,6 +26,7 @@ import FaqSchema from "../components/seo/FaqSchema";
 import usePageMeta from "../hooks/usePageMeta";
 import usePhone from "../hooks/usePhone";
 import FrameworkWheel from "../components/programmes/FrameworkWheel";
+import SectorsCallout from "../components/programmes/SectorsCallout";
 import { CWW_FRAMEWORK } from "../components/programmes/frameworkWheelData";
 import { StatsBand } from "../components/reports/ReportBlocks";
 
@@ -536,15 +537,12 @@ function SectorsSection() {
                 </div>
 
                 {/* Bottom callout */}
-                <FadeUp delay={0.2} className="mt-8">
-                    <div className="rounded-2xl bg-gradient-to-r from-brand-red/8 via-brand-yellow/8 to-brand-red/5 border border-brand-red/15 p-6">
-                        <p className="text-base md:text-lg font-medium text-[#1A1A1A] text-center">
-                            <span className="text-brand-red font-bold">
-                                Graduates are placed in entry-level grey-collar roles
-                            </span>{" "}
-                            across ITeS, BFSI, Retail & E-Commerce, Logistics, and QSR — sectors with high absorption and growth potential.
-                        </p>
-                    </div>
+                <FadeUp delay={0.2} className="mt-10">
+                    <SectorsCallout
+                        highlight="Graduates are placed in entry-level grey-collar roles"
+                        rest="across ITeS, BFSI, Retail & E-Commerce, Logistics, and QSR — sectors with high absorption and growth potential."
+                        sectors={sectors}
+                    />
                 </FadeUp>
             </div>
         </section>

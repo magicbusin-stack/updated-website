@@ -18,6 +18,8 @@ import {
 import Layout from "../components/Layout";
 import QuoteCard from "../components/ui/QuoteCard";
 import HeroBanner from "../components/HeroBanner";
+import SwipeRow from "../components/ui/SwipeRow";
+import { CountUp } from "../components/reports/ReportBlocks";
 import FAQSection from "../components/Home/FAQSectiom";
 import { futureXFAQ } from "../components/Home/faqItems";
 import FaqSchema from "../components/seo/FaqSchema";
@@ -155,7 +157,8 @@ function AboutSection() {
                         </p>
 
                         {/* Key fact pills */}
-                        <div className="flex flex-wrap gap-3">
+                        {/* Four boxes of exactly the same size. Phones: a row you swipe through. Tablet and up: 2 x 2. */}
+                        <SwipeRow bp="sm" dark shrink={false} itemClass="w-[62%]" wide="sm:grid sm:grid-cols-2 sm:gap-3" label="Key facts, swipe to see each one">
                             {[
                                 { label: "9 Goals", sub: "One per week" },
                                 { label: "Blended Learning", sub: "Tech-enabled" },
@@ -164,15 +167,16 @@ function AboutSection() {
                             ].map((pill) => (
                                 <motion.div
                                     key={pill.label}
-                                    className="rounded-xl border border-white/10 bg-white/5 px-5 py-3"
-                                    whileHover={{ borderColor: `${FX_RED}50`, backgroundColor: `${FX_RED}10`, y: -2 }}
+                                    className="flex min-h-[5.5rem] flex-col justify-center rounded-xl border border-white/10 bg-[#1A1A1A] px-5 py-4"
+                                    whileHover={{ borderColor: `${FX_RED}70`, y: -3 }}
+                                    whileTap={{ scale: 0.97 }}
                                     transition={{ type: "spring", stiffness: 280, damping: 22 }}
                                 >
-                                    <p className="text-white font-bold text-base">{pill.label}</p>
-                                    <p className="text-white/70 text-sm font-semibold uppercase tracking-wider">{pill.sub}</p>
+                                    <p className="text-white font-bold text-lg leading-snug">{pill.label}</p>
+                                    <p className="mt-1 text-sm font-semibold uppercase tracking-wider" style={{ color: FX_YELLOW }}>{pill.sub}</p>
                                 </motion.div>
                             ))}
-                        </div>
+                        </SwipeRow>
                     </FadeUp>
 
                     {/* Right: Orbit visual */}
@@ -251,11 +255,11 @@ function BenefitsSection() {
                     </h2>
                 </FadeUp>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <SwipeRow bp="sm" itemClass="w-[84%]" wide="sm:grid sm:grid-cols-2 sm:gap-5" label="Benefits of FutureX, swipe to see each one">
                     {benefits.map((b, i) => (
-                        <FadeUp key={b.title} delay={0.07 * i}>
                             <motion.div
-                                className="group relative rounded-3xl border p-8 overflow-hidden cursor-default h-full"
+                                key={b.title}
+                                className="group relative rounded-3xl border p-6 sm:p-8 overflow-hidden cursor-default h-full"
                                 style={{ background: b.gradient, borderColor: b.borderColor }}
                                 whileHover={{ y: -6, boxShadow: `0 24px 56px ${b.iconColor}18` }}
                                 transition={{ type: "spring", stiffness: 250, damping: 22 }}
@@ -277,9 +281,8 @@ function BenefitsSection() {
                                 <div className="mt-6 h-0.5 rounded-full"
                                     style={{ background: `linear-gradient(90deg, ${b.iconColor}50, transparent)` }} />
                             </motion.div>
-                        </FadeUp>
                     ))}
-                </div>
+                </SwipeRow>
             </div>
         </section>
     );
@@ -383,23 +386,40 @@ function InActionSection() {
                     </div>
                 </div>
 
-                {/* Bottom metric strip */}
+                {/* Bottom metric strip: black boxes. The number counts up when it scrolls into view; the unit word sits beside it
+                    (and wraps below it if the box is narrow), so nothing can run out of its box. */}
                 <FadeUp delay={0.2} className="mt-5">
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
                         {[
-                            { num: "1 Goal", sub: "Introduced per week" },
-                            { num: "9 Weeks", sub: "Full programme duration" },
-                            { num: "4 Channels", sub: "Blended delivery modes" },
-                            { num: "MSDF", sub: "Strategic partner" },
-                        ].map((s) => (
+                            { to: 1, unit: "Goal", sub: "Introduced per week", icon: Sparkles },
+                            { to: 9, unit: "Weeks", sub: "Full programme duration", icon: TrendingUp },
+                            { to: 4, unit: "Channels", sub: "Blended delivery modes", icon: Layers },
+                            { text: "MSDF", sub: "Strategic partner", icon: Users },
+                        ].map((s, i) => (
                             <motion.div
-                                key={s.num}
-                                className="rounded-2xl border border-white/10 bg-white/5 px-7 py-5"
-                                whileHover={{ borderColor: `${FX_RED}45`, y: -3 }}
-                                transition={{ type: "spring", stiffness: 280, damping: 22 }}
+                                key={s.sub}
+                                className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#1A1A1A] p-4 sm:p-6"
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, margin: "-40px" }}
+                                transition={{ duration: 0.5, ease: EASE, delay: 0.08 * i }}
+                                whileHover={{ y: -4, borderColor: `${FX_RED}70` }}
+                                whileTap={{ scale: 0.97 }}
                             >
-                                <p className="text-3xl font-black text-white">{s.num}</p>
-                                <p className="text-base text-white/75 mt-1 font-semibold">{s.sub}</p>
+                                {/* red-to-yellow line that grows along the bottom edge on hover / touch */}
+                                <span aria-hidden="true" className="absolute bottom-0 left-0 h-1 w-0 rounded-full transition-[width] duration-500 ease-out group-hover:w-full group-active:w-full"
+                                    style={{ background: `linear-gradient(90deg, ${FX_RED}, ${FX_YELLOW})` }} />
+                                <span className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 sm:h-10 sm:w-10"
+                                    style={{ backgroundColor: `${FX_YELLOW}22` }}>
+                                    <s.icon className="h-5 w-5" style={{ color: FX_YELLOW }} />
+                                </span>
+                                <p className="flex flex-wrap items-baseline gap-x-2 leading-none">
+                                    <span className="text-4xl font-black text-white sm:text-5xl">
+                                        {s.text ? s.text : <CountUp to={s.to} />}
+                                    </span>
+                                    {s.unit && <span className="text-lg font-bold sm:text-xl" style={{ color: FX_YELLOW }}>{s.unit}</span>}
+                                </p>
+                                <p className="mt-2 text-base font-semibold leading-snug text-white/75">{s.sub}</p>
                             </motion.div>
                         ))}
                     </div>
@@ -522,6 +542,7 @@ export default function FutureX() {
                 ]}
                 showStats
                 statsVariant="inline"
+                statsAlignOnPhone
                 stats={[
                     { num: "9 Goals", label: "One per week" },
                     { num: "4 Channels", label: "Blended delivery" },
