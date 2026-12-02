@@ -5,7 +5,7 @@ import {
   ArrowRight, Award, BadgeCheck, BookMarked, BookOpen, Brain, Briefcase, BriefcaseBusiness, Building2,
   CalendarDays, ChartColumn, ChevronDown, ChevronRight, CircleHelp, FileText, GraduationCap, Handshake, Heart, HeartHandshake,
   IdCard, Images, Info, Landmark, Laptop, Library, Lightbulb, LogIn, Mail, MessagesSquare, Mic, Network, Newspaper,
-  PenLine, Plus, Rocket,Route, School, ScrollText, ShieldCheck, Sparkles, Sprout, Trophy, Users, Wrench, Zap,
+  PenLine, Plus, Rocket,Route, School, ScrollText, ShieldCheck, Sparkles, Sprout, Trophy, Users, Wrench, X, Zap,
 } from "lucide-react";
 
 /* The phone and tablet menu (below 1024px). Two levels:
@@ -329,6 +329,17 @@ export default function MobileMenu({ items, onClose, sectionKey, onSection: setS
               </motion.div>
             )}
           </AnimatePresence>
+        </div>
+
+        {/* ── small close button, always within thumb reach (also inside a section, where the top button means "back") ── */}
+        <div className="flex shrink-0 justify-center py-2">
+          <Touchable
+            onClick={onClose}
+            aria-label="Close menu"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-900 text-white shadow-md"
+          >
+            <X className="relative h-5 w-5" />
+          </Touchable>
         </div>
 
         {/* ── pinned footer ── */}
