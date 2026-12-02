@@ -3,9 +3,9 @@ import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import {
   ArrowRight, Award, BadgeCheck, BookMarked, BookOpen, Brain, Briefcase, BriefcaseBusiness, Building2,
-  CalendarDays, ChartColumn, ChevronRight, CircleHelp, FileText, GraduationCap, Handshake, Heart, HeartHandshake,
+  CalendarDays, ChartColumn, ChevronDown, ChevronRight, CircleHelp, FileText, GraduationCap, Handshake, Heart, HeartHandshake,
   IdCard, Images, Info, Landmark, Laptop, Library, Lightbulb, LogIn, Mail, MessagesSquare, Mic, Network, Newspaper,
-  PenLine, Rocket, Route, School, ScrollText, ShieldCheck, Sparkles, Sprout, Trophy, Users, Wrench, Zap,
+  PenLine, Plus, Rocket,Route, School, ScrollText, ShieldCheck, Sparkles, Sprout, Trophy, Users, Wrench, Zap,
 } from "lucide-react";
 
 /* The phone and tablet menu (below 1024px). Two levels:
@@ -28,7 +28,7 @@ const SECTION_LOOK = {
 
 const LINK_ICONS = {
   "/about-us": Info, "/our-approach": Route, "/who-we-are": Users, "/our-team": IdCard, "/board-of-directors": Landmark,
-  "/school-to-work": Briefcase, "/sports-for-development": Trophy, "/community-engagement": MessagesSquare,
+  "/adolescent-programme": GraduationCap, "/school-to-work": Briefcase,"/sports-for-development": Trophy, "/community-engagement": MessagesSquare,
   "/academic-intervention": BookOpen, "/future-readiness": Rocket, "/government-partnership-programme": Landmark,
   "/government-partnerships": Handshake, "/learning-development": Brain, "/youth-for-change-fellowship-programme": Award,
   "/youth-skilling-programme": Wrench, "/connect-with-work": BriefcaseBusiness, "/digital-skilling": Laptop,
@@ -105,6 +105,76 @@ function PageRow({ link, current, onClose, index }) {
   );
 }
 
+/* A programme with pages under it: closed until tapped. The little stack of icons and the
+   down arrow show there is more inside, without printing a number. */
+function ProgrammeGroup({ group, current, onClose }) {
+  const [open, setOpen] = useState(false);
+  const here = group.path === current || group.items.some((l) => l.path === current);
+  const id = `mobile-group-${group.title.replace(/\W+/g, "-").toLowerCase()}`;
+  return (
+    <div className={`mb-3 overflow-hidden rounded-2xl border shadow-sm ${here || open ? "border-brand-yellow" : "border-slate-200"}`}>
+      <Touchable
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-controls={id}
+        className="flex w-full items-center gap-3 bg-slate-900 px-4 py-3.5 text-left text-white"
+      >
+        <span className="relative min-w-0 flex-1">
+          <span className="block text-[17px] font-bold leading-snug">{group.title}</span>
+          <span className="mt-2 flex items-center gap-2.5">
+            {/* the icons pop in one by one, then hop in a wave while the card is closed */}
+            <span aria-hidden="true" className="flex -space-x-2">
+              {[...group.items.slice(0, 4), null].map((l, i) => {
+                const more = l === null; // the last bubble is the yellow "+"
+                const Icon = more ? Plus : LINK_ICONS[l.path] || Sparkles;
+                return (
+                  <motion.span
+                    key={more ? "more" : l.label}
+                    className="flex"
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ type: "spring", stiffness: 480, damping: 14, delay: 0.3 + i * 0.08 }}
+                  >
+                    <motion.span
+                      className={`flex h-7 w-7 items-center justify-center rounded-full border-2 border-slate-900 ${more ? "bg-brand-yellow text-slate-900" : "bg-slate-700 text-brand-yellow"}`}
+                      animate={open ? { y: 0, scale: 1, rotate: 0 } : { y: [0, -6, 0], scale: [1, 1.25, 1], rotate: more ? [0, 90, 90] : [0, -12, 0] }}
+                      transition={open ? { duration: 0.2 } : { duration: 0.55, ease: "easeInOut", delay: 0.9 + i * 0.13, repeat: Infinity, repeatDelay: 1.5 }}
+                    >
+                      <Icon className="h-3.5 w-3.5" strokeWidth={more ? 3 : 2} />
+                    </motion.span>
+                  </motion.span>
+                );
+              })}
+            </span>
+            <span className="text-sm font-medium leading-tight text-slate-300">{open ? "Tap to close" : "Tap to see all"}</span>
+          </span>
+        </span>
+        <span className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors duration-200 ${open ? "bg-brand-yellow text-slate-900" : "bg-white/10 text-brand-yellow"}`}>
+          <ChevronDown className={`h-5 w-5 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+        </span>
+      </Touchable>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            id={id}
+            className="overflow-hidden bg-white"
+            initial={{ height: 0 }}
+            animate={{ height: "auto" }}
+            exit={{ height: 0 }}
+            transition={{ duration: 0.28, ease: EASE }}
+          >
+            <ul className="space-y-0.5 p-1.5">
+              {[{ label: `${group.title} overview`, path: group.path }, ...group.items].map((link, i) => (
+                <PageRow key={link.label} link={link} current={current} onClose={onClose} index={i} />
+              ))}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 export default function MobileMenu({ items, onClose, sectionKey, onSection: setSectionKey }) {
   const { pathname } = useLocation();
   const section = items.find((i) => i.key === sectionKey);
@@ -175,10 +245,7 @@ export default function MobileMenu({ items, onClose, sectionKey, onSection: setS
             transition={{ duration: 0.24, ease: EASE }}
             inert={!!section}
           >
-            <div className="mb-3 flex items-center justify-between px-1">
-              <span className="whitespace-nowrap text-sm font-bold uppercase tracking-[0.1em] text-slate-500 min-[360px]:tracking-[0.18em]">Explore Magic Bus</span>
-              <span className="whitespace-nowrap text-sm font-semibold text-slate-400">{items.length} sections</span>
-            </div>
+            <p className="mb-3 px-1 text-sm font-bold uppercase tracking-[0.18em] text-slate-500">Explore Magic Bus</p>
             <ul className="space-y-2.5">
               {items.map((item, i) => {
                 const look = SECTION_LOOK[item.key] || SECTION_LOOK.about;
@@ -197,9 +264,6 @@ export default function MobileMenu({ items, onClose, sectionKey, onSection: setS
                       <span className="relative min-w-0 flex-1">
                         <span className="block text-lg font-bold leading-tight text-slate-900">{item.label}</span>
                         <span className="mt-0.5 block text-sm leading-snug text-slate-500">{look.sub}</span>
-                      </span>
-                      <span className="relative hidden rounded-lg bg-slate-100 px-2 py-1 text-sm font-bold tabular-nums text-slate-500 min-[360px]:block">
-                        {links.filter((l) => l.path !== "#").length}
                       </span>
                       <ChevronRight className="relative h-5 w-5 shrink-0 text-brand-red" />
                     </Touchable>
@@ -228,27 +292,32 @@ export default function MobileMenu({ items, onClose, sectionKey, onSection: setS
               >
                 <div className="flex-1 touch-pan-y overflow-y-auto overscroll-contain px-3 py-3">
                   {section.groups ? (
-                    section.groups.map((group) => (
-                      <div key={group.title} className="mb-4 last:mb-0">
-                        {group.path ? (
-                          <Touchable
-                            to={group.path}
-                            onClick={onClose}
-                            className="mb-1 flex min-h-12 items-center justify-between gap-3 rounded-2xl bg-slate-900 px-4 py-2.5 text-white"
-                          >
-                            <span className="relative text-base font-bold leading-snug">{group.title}</span>
-                            <ArrowRight className="relative h-5 w-5 shrink-0 text-brand-yellow" />
-                          </Touchable>
-                        ) : (
-                          <p className="mb-1 px-3 pt-1 text-sm font-bold uppercase tracking-[0.14em] text-slate-500">{group.title}</p>
-                        )}
-                        <ul className="space-y-0.5">
-                          {group.items.map((link) => (
-                            <PageRow key={link.label} link={link} current={pathname} onClose={onClose} index={row++} />
-                          ))}
-                        </ul>
-                      </div>
-                    ))
+                    section.groups.map((group) =>
+                      /* programmes: closed cards */
+                      group.path && group.items.length > 0 ? (
+                        <ProgrammeGroup key={group.title} group={group} current={pathname} onClose={onClose} />
+                      ) : (
+                        <div key={group.title} className="mb-4 last:mb-0">
+                          {group.path ? (
+                            <Touchable
+                              to={group.path}
+                              onClick={onClose}
+                              className="flex min-h-14 items-center justify-between gap-3 rounded-2xl bg-slate-900 px-4 py-3 text-white"
+                            >
+                              <span className="relative text-[17px] font-bold leading-snug">{group.title}</span>
+                              <ArrowRight className="relative mr-2 h-5 w-5 shrink-0 text-brand-yellow" />
+                            </Touchable>
+                          ) : (
+                            <p className="mb-1 px-3 pt-1 text-sm font-bold uppercase tracking-[0.14em] text-slate-500">{group.title}</p>
+                          )}
+                          <ul className="space-y-0.5">
+                            {group.items.map((link) => (
+                              <PageRow key={link.label} link={link} current={pathname} onClose={onClose} index={row++} />
+                            ))}
+                          </ul>
+                        </div>
+                      )
+                    )
                   ) : (
                     <ul className="space-y-0.5">
                       {section.items.map((link, i) => (
