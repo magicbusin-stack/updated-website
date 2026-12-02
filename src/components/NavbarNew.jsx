@@ -237,6 +237,27 @@ export default function NavbarWireframe() {
     return () => ro.disconnect();
   }, []);
 
+  // While the phone menu is open the page behind it must not scroll: a swipe scrolls the menu itself (it has its own scroll below).
+  // On a wide screen the menu is not shown at all, so it is closed again there.
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onWide = () => {
+      if (mq.matches) setMobileOpen(false);
+    };
+    mq.addEventListener("change", onWide);
+    const html = document.documentElement;
+    const prevBody = document.body.style.overflow;
+    const prevHtml = html.style.overflow;
+    document.body.style.overflow = "hidden";
+    html.style.overflow = "hidden";
+    return () => {
+      mq.removeEventListener("change", onWide);
+      document.body.style.overflow = prevBody;
+      html.style.overflow = prevHtml;
+    };
+  }, [mobileOpen]);
+
   return (
     // A single element carries both the fixed positioning AND the visible
     // background — no separate floating margin/gap layer. A floating card
@@ -351,7 +372,7 @@ export default function NavbarWireframe() {
         {/* Mobile Menu */}
         <AnimatePresence>
           {mobileOpen && (
-            <_MOTION.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3 }} className="lg:hidden border-t border-slate-200 bg-white rounded-b-2xl overflow-hidden">
+            <_MOTION.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3 }} className="lg:hidden max-h-[calc(100dvh-5.25rem)] overflow-y-auto overscroll-contain border-t border-slate-200 bg-white rounded-b-2xl [-webkit-overflow-scrolling:touch]">
               <div className="px-6 py-4 space-y-4">
                 <div className="space-y-2">
                   {NAVIGATION_ITEMS.map((item) => (
