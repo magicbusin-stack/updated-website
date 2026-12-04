@@ -1,6 +1,7 @@
 import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import {
+    ArrowRight,
     Building2,
     BriefcaseBusiness,
     CalendarDays,
@@ -30,6 +31,7 @@ import Layout from "../components/Layout";
 import HeroBanner from "../components/HeroBanner";
 import FAQSection from "../components/Home/FAQSectiom";
 import SwipeRow from "../components/ui/SwipeRow";
+import LogoMarquee from "../components/Corporate/LogoMarquee";
 import VolunteeringCalendar from "../components/evp/VolunteeringCalendar";
 
 const EASE = [0.16, 1, 0.3, 1];
@@ -178,7 +180,14 @@ const OPPORTUNITIES = [
 
 const DAYS = ["Literacy Day", "World Environment Day", "International Women\u2019s Day"];
 
-const PARTNER_LOGOS = ["/partners/1 (1).jpg", "/partners/1 (2).jpg", "/partners/1 (3).jpg", "/partners/1 (4).jpg", "/partners/1 (5).jpg", "/partners/1 (6).jpg"];
+const PARTNER_LOGOS = [
+    { name: "The Hans Foundation", logo: "/partners/1 (1).jpg" },
+    { name: "Think Beyond - The Extra Mile", logo: "/partners/1 (2).jpg" },
+    { name: "Government of Madhya Pradesh", logo: "/partners/1 (3).jpg" },
+    { name: "J.P. Morgan", logo: "/partners/1 (4).jpg" },
+    { name: "WPP India CSR Foundation", logo: "/partners/1 (5).jpg" },
+    { name: "Qualcomm", logo: "/partners/1 (6).jpg" },
+];
 
 /* ═══════════════════════ SECTIONS ═══════════════════════ */
 
@@ -208,7 +217,7 @@ function NeedSection() {
                 </SwipeRow>
 
                 <FadeUp className="mt-10">
-                    <div className="rounded-3xl bg-[#1A1A1A] p-6 text-center shadow-xl sm:p-8">
+                    <div className="rounded-3xl bg-gradient-to-r from-brand-red to-[#c9212b] p-6 text-center shadow-xl sm:p-8">
                         <p className="mx-auto max-w-4xl text-xl font-bold leading-relaxed text-white sm:text-2xl sm:leading-relaxed">
                             The main differentiator is seen in how these volunteering programmes are thoughtfully designed and ultimately delivered.
                         </p>
@@ -444,39 +453,40 @@ export default function EmployeeVolunteeringProgramme() {
                     <FadeUp className="mt-6 text-center">
                         <p className={BODY}>Trusted by leading organisations for meaningful employee engagement.</p>
                     </FadeUp>
-                    <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
-                        {PARTNER_LOGOS.map((logo, i) => (
-                            <FadeUp key={logo} delay={0.04 * i}>
-                                <div className="flex h-24 items-center justify-center rounded-2xl border border-gray-200 bg-white p-4 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-                                    <img loading="lazy" decoding="async" src={logo} alt="Corporate partner logo" className="max-h-14 w-auto object-contain" />
-                                </div>
-                            </FadeUp>
-                        ))}
-                    </div>
+                </div>
+                {/* Same big, slowly moving logo row as the Partner pages */}
+                <div className="mt-8">
+                    <LogoMarquee partners={PARTNER_LOGOS} rows={1} />
                 </div>
             </section>
 
-            <section id="contact-evp" className="scroll-mt-24 overflow-hidden bg-white py-12 sm:py-20">
-                <div className="mx-auto max-w-7xl px-6 lg:px-12">
-                    <FadeUp>
-                        <div className="rounded-3xl bg-gradient-to-r from-brand-red to-[#c9212b] p-6 text-white shadow-xl sm:p-10">
-                            <h2 className="text-3xl font-extrabold leading-tight text-white md:text-5xl">Let&apos;s Join Hands for Purposeful Volunteering</h2>
-                            <div className="mt-4 h-1.5 w-24 rounded-full bg-brand-yellow" />
-                            <p className="mt-6 text-xl font-bold text-white md:text-2xl">Programme Lead: Sangeeta Sishodia</p>
-                            <p className="mt-1 text-lg text-white/85">Manager – Corporate Employee Volunteering</p>
-                            <div className="mt-6 flex flex-col gap-3 md:flex-row md:flex-wrap">
-                                <a
-                                    href="mailto:Sangeeta.sishodia@magicbusindia.org"
-                                    className="inline-flex min-h-14 max-w-full items-center justify-center gap-2 rounded-full bg-white px-3 py-3 font-bold text-brand-red sm:px-6"
-                                >
-                                    <Mail className="hidden h-5 w-5 shrink-0 sm:block" />
-                                    <span className="min-w-0 text-[clamp(0.8rem,3.7vw,1.125rem)] [overflow-wrap:anywhere]">Sangeeta.sishodia@magicbusindia.org</span>
+            <section id="contact-evp" className="relative scroll-mt-24 overflow-hidden bg-[#1A1A1A] py-14 sm:py-20">
+                <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-yellow/10 blur-3xl" />
+                <div className="pointer-events-none absolute bottom-0 left-0 h-80 w-80 rounded-full bg-brand-red/10 blur-3xl" />
+                <div className="relative z-10 mx-auto max-w-5xl px-6 lg:px-12">
+                    <FadeUp className="mb-10 text-center">
+                        <h2 className="text-4xl font-extrabold leading-tight text-white md:text-5xl">
+                            Let&apos;s Join Hands for <span className="text-brand-yellow">Purposeful Volunteering</span>
+                        </h2>
+                    </FadeUp>
+                    <FadeUp delay={0.08}>
+                        <div className="group mx-auto flex max-w-2xl flex-col items-start gap-5 rounded-2xl border border-white/10 bg-white/5 p-5 transition duration-300 hover:-translate-y-1 hover:border-brand-yellow/40 hover:bg-white/10 sm:flex-row sm:items-center sm:p-7">
+                            <span className="shrink-0 rounded-xl bg-brand-yellow p-4">
+                                <Mail className="h-6 w-6 text-brand-black" />
+                            </span>
+                            <div className="min-w-0 max-w-full flex-1">
+                                <p className="mb-1 text-sm font-bold uppercase tracking-widest text-white/65">Programme Lead</p>
+                                <p className="text-2xl font-extrabold text-white transition-colors group-hover:text-brand-yellow">Sangeeta Sishodia</p>
+                                <p className="mt-1 text-lg leading-snug text-white/85">Manager – Corporate Employee Volunteering</p>
+                                <a href="mailto:Sangeeta.sishodia@magicbusindia.org" className="mt-3 flex min-h-11 items-center text-[clamp(0.8rem,3.7vw,1.125rem)] font-bold text-brand-yellow hover:underline [overflow-wrap:anywhere]">
+                                    Sangeeta.sishodia@magicbusindia.org
                                 </a>
-                                <a href="tel:+917715007354" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border-2 border-white/50 px-6 py-3 text-lg font-bold">
-                                    <Phone className="h-5 w-5" />
+                                <a href="tel:+917715007354" className="inline-flex min-h-11 items-center gap-2 text-lg font-bold text-brand-yellow hover:underline">
+                                    <Phone className="h-5 w-5 shrink-0" />
                                     +91 77150 07354
                                 </a>
                             </div>
+                            <ArrowRight className="hidden h-5 w-5 shrink-0 text-brand-yellow opacity-0 transition-opacity group-hover:opacity-100 sm:block" />
                         </div>
                     </FadeUp>
                 </div>
