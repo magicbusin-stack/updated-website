@@ -1,53 +1,71 @@
-import React, { useRef, useState } from "react";
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import React, { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import {
-    ArrowRight,
+    Building2,
     BriefcaseBusiness,
     CalendarDays,
-    CheckCircle2,
     Download,
+    Equal,
+    Gift,
+    GraduationCap,
+    HandHeart,
     HeartHandshake,
+    HeartPulse,
     Leaf,
     Mail,
+    Network,
     Phone,
+    Rocket,
+    Scale,
+    School,
     ShieldCheck,
-    Sparkles,
-    Trophy,
+    Smile,
+    Target,
     TreePine,
-    HeartPulse,
-    Gift,
+    TrendingUp,
+    Trophy,
     Users2,
 } from "lucide-react";
 import Layout from "../components/Layout";
 import HeroBanner from "../components/HeroBanner";
 import FAQSection from "../components/Home/FAQSectiom";
+import SwipeRow from "../components/ui/SwipeRow";
+import VolunteeringCalendar from "../components/evp/VolunteeringCalendar";
 
-const _MOTION = motion;
 const EASE = [0.16, 1, 0.3, 1];
 
 function FadeUp({ children, delay = 0, className = "" }) {
     const ref = useRef(null);
-    const inView = useInView(ref, { once: true, margin: "-80px" });
+    const inView = useInView(ref, { once: true, margin: "-70px" });
     return (
-        <_MOTION.div
+        <motion.div
             ref={ref}
             className={className}
-            initial={{ opacity: 0, y: 34 }}
+            initial={{ opacity: 0, y: 32 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.65, ease: EASE, delay }}
         >
             {children}
-        </_MOTION.div>
+        </motion.div>
     );
 }
 
-function SectionTag({ children }) {
+/* the headline used on most pages: key words in red, a short yellow bar under it */
+function Heading({ lead, accent, tail = "", center = true, long = false }) {
     return (
-        <span className="inline-flex items-center gap-2 rounded-full border border-brand-black/15 bg-brand-yellow px-4 py-1.5 text-xs font-bold tracking-[0.2em] uppercase text-brand-black mb-4">
-            {children}
-        </span>
+        <FadeUp className={center ? "mx-auto max-w-4xl text-center" : "max-w-4xl"}>
+            <h2 className={`font-extrabold leading-tight text-[#1A1A1A] md:text-5xl ${long ? "text-3xl" : "text-4xl"}`}>
+                {lead} <span className={`text-brand-red ${accent.length <= 16 ? "min-[360px]:whitespace-nowrap" : ""}`}>{accent}</span>
+                {tail}
+            </h2>
+            <div className={`mt-4 h-1.5 w-24 rounded-full bg-brand-yellow ${center ? "mx-auto" : ""}`} />
+        </FadeUp>
     );
 }
+
+const BODY = "text-lg leading-relaxed text-[#1A1A1A]/85 md:text-xl md:leading-relaxed";
+
+/* ═══════════════════════ CONTENT ═══════════════════════ */
 
 const evpFaq = [
     {
@@ -82,246 +100,285 @@ const evpFaq = [
     },
 ];
 
-const VOL_CATEGORIES = [
+const NEEDS = [
+    { text: "Greater employee morale and alignment with purpose", Icon: Smile, color: "#E12228", ink: "#FFFFFF" },
+    { text: "Better collaboration across functions", Icon: Network, color: "#21BDEA", ink: "#1A1A1A" },
+    { text: "Improved employee retention and leadership traits", Icon: TrendingUp, color: "#A6CE39", ink: "#1A1A1A" },
+    { text: "Elevated brand trust with various stakeholders", Icon: ShieldCheck, color: "#FFCC04", ink: "#1A1A1A" },
+];
+
+const ALIGNED = [
+    { text: "Your CSR objectives", Icon: Target, color: "#E12228", ink: "#FFFFFF" },
+    { text: "ESG priorities", Icon: Leaf, color: "#A6CE39", ink: "#1A1A1A" },
+    { text: "Employee skills, interests, and availability", Icon: Users2, color: "#21BDEA", ink: "#1A1A1A" },
+];
+
+const WHY_CHOOSE = [
+    { title: "Need-driven", desc: "Designed around community priorities, not optics", Icon: HeartHandshake },
+    { title: "Structured", desc: "Clear objectives, roles, and outcomes", Icon: BriefcaseBusiness },
+    { title: "Safe & inclusive", desc: "Delivered by trained on-ground teams", Icon: ShieldCheck },
+    { title: "Impact-focused", desc: "Aligned with CSR and ESG goals", Icon: Users2 },
+];
+
+/* the colours are the ones the United Nations uses for each goal */
+const SDGS = [
+    { n: 4, title: "Quality Education", Icon: GraduationCap, color: "#C5192D" },
+    { n: 5, title: "Gender Equality", Icon: Equal, color: "#E5361C" },
+    { n: 8, title: "Decent Work & Economic Growth", Icon: TrendingUp, color: "#A21942" },
+    { n: 10, title: "Reduced Inequalities", Icon: Scale, color: "#DD1367" },
+];
+
+const OPPORTUNITIES = [
     {
-        key: "youth",
-        label: "Youth-Oriented Plans",
-        Icon: Sparkles,
-        accent: "#103f7b",
-        accentLight: "#EBF0FA",
-        tag: "Education & Skilling",
-        description:
-            "Empower the next generation through mentorship, digital skills, and career readiness workshops co-created with your employees.",
-        activities: [
-            "Career mentorship along with guidance",
-            "CV making and workshops hosted on LinkedIn",
-            "Basic AI training and exposure",
-            "Digital awareness and financial literacy training",
-        ],
+        title: "Youth Development",
+        text: "Empower young people with opportunities that build confidence, skills, and employability.",
+        Icon: Rocket, color: "#E12228", ink: "#FFFFFF",
     },
     {
-        key: "sports",
-        label: "Sports-Based Activities",
-        Icon: Trophy,
-        accent: "#c9212b",
-        accentLight: "#FDEAEA",
-        tag: "Life Skills Through Play",
-        description:
-            "Use the universal language of sport to build camaraderie, resilience, and life skills among adolescents alongside your teams.",
-        activities: [
-            "Sports matches with students",
-            "Life skills learning through sport and play",
-        ],
+        title: "Education & School Transformation",
+        text: "Support children and schools by creating engaging, inclusive, and improved learning environments.",
+        Icon: School, color: "#21BDEA", ink: "#1A1A1A",
     },
     {
-        key: "sustainability",
-        label: "Sustainability Initiatives",
-        Icon: TreePine,
-        accent: "#1a7a4a",
-        accentLight: "#E8F5EE",
-        tag: "Environment & ESG",
-        description:
-            "Contribute to a greener future through hands-on community-led sustainability drives aligned with your ESG commitments.",
-        activities: [
-            "Tree plantation drives",
-            "Seed ball making",
-            "Cleanliness drives",
-        ],
+        title: "Inclusion, Diversity, Equity & Belonging (DEI)",
+        text: "Promote inclusive communities by creating opportunities that encourage empathy, accessibility, diversity, and equal participation.",
+        Icon: HeartHandshake, color: "#B0238C", ink: "#FFFFFF",
     },
     {
-        key: "health",
-        label: "Health & Wellbeing",
-        Icon: HeartPulse,
-        accent: "#9a3abf",
-        accentLight: "#F5EAF9",
-        tag: "Community Health",
-        description:
-            "Support underserved communities through health awareness, education, and life-saving health camps.",
-        activities: [
-            "Hygiene awareness sessions",
-            "Menstrual health education",
-            "Blood donation and health check-up camps",
-        ],
+        title: "Elderly Care & Well-being",
+        text: "Create meaningful connections with senior citizens through companionship, engagement, and activities that support their emotional and social well-being.",
+        Icon: HandHeart, color: "#F58220", ink: "#1A1A1A",
     },
     {
-        key: "community",
-        label: "Community & Seasonal",
-        Icon: Gift,
-        accent: "#b46b00",
-        accentLight: "#FDF3E3",
-        tag: "Festive & Relief Drives",
-        description:
-            "Mark meaningful occasions by giving back — from school kits and winter relief to festive celebrations with communities.",
-        activities: [
-            "Back-to-school kit drives",
-            "Winter relief initiatives",
-            "Community meals and festive celebrations",
-        ],
+        title: "Sports-Based Activities",
+        text: "Use the power of sports to promote teamwork, confidence, physical well-being, and positive development among children and youth.",
+        Icon: Trophy, color: "#FFCC04", ink: "#1A1A1A",
+    },
+    {
+        title: "Sustainability Initiatives",
+        text: "Engage employees in creating cleaner, greener, and more sustainable communities.",
+        Icon: TreePine, color: "#A6CE39", ink: "#1A1A1A",
+    },
+    {
+        title: "Health & Well-being",
+        text: "Promote awareness, dignity, and healthy practices through hands-on employee volunteering.",
+        Icon: HeartPulse, color: "#E12228", ink: "#FFFFFF",
+    },
+    {
+        title: "Community & Seasonal",
+        text: "Mark meaningful occasions by giving back—from school kits and winter relief to festive celebrations with communities.",
+        Icon: Gift, color: "#21BDEA", ink: "#1A1A1A",
+    },
+    {
+        title: "Urban Community Visits",
+        text: "Engage employees through visits to urban communities, where they can interact with children, youth, women, and families and participate in meaningful activities that support learning, well-being, and community development.",
+        Icon: Building2, color: "#B0238C", ink: "#FFFFFF",
     },
 ];
 
-function VolunteeringOpportunitiesSection() {
-    const [activeKey, setActiveKey] = useState(VOL_CATEGORIES[0].key);
-    const active = VOL_CATEGORIES.find((c) => c.key === activeKey);
+const DAYS = ["Literacy Day", "World Environment Day", "International Women\u2019s Day"];
 
+const PARTNER_LOGOS = ["/partners/1 (1).jpg", "/partners/1 (2).jpg", "/partners/1 (3).jpg", "/partners/1 (4).jpg", "/partners/1 (5).jpg", "/partners/1 (6).jpg"];
+
+/* ═══════════════════════ SECTIONS ═══════════════════════ */
+
+function NeedSection() {
     return (
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-            {/* Header */}
-            <FadeUp className="max-w-3xl mb-10">
-                <SectionTag>Volunteering Opportunities</SectionTag>
-                <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-[#1A1A1A] leading-tight">
-                    Volunteering Opportunities with Magic Bus
-                </h2>
-                <p className="mt-4 text-[#1A1A1A]/70 leading-relaxed">
-                    We organise structured{" "}
-                    <span className="font-semibold">employee volunteering programme</span>{" "}
-                    journeys as single-day engagements, recurring programmes, and yearly
-                    corporate volunteering calendars.
-                </p>
-            </FadeUp>
+        <section className="overflow-hidden bg-white py-12 sm:py-20">
+            <div className="mx-auto max-w-7xl px-6 lg:px-12">
+                <Heading lead="Corporate Volunteering:" accent="Need for Today" />
+                <FadeUp className="mx-auto mt-6 max-w-4xl text-center">
+                    <p className={BODY}>
+                        Employee volunteering might make employees feel good personally. However, when it comes to organisations,
+                        <span className="font-semibold"> corporate volunteering programmes in india </span>
+                        can help organisations strengthen leadership traits, culture, and employer brand, while building measurable social value in reality.
+                    </p>
+                </FadeUp>
 
-            <div className="grid gap-5 lg:grid-cols-[300px_1fr]">
-                {/* Sticky Sidebar */}
-                <FadeUp delay={0.06} className="h-fit lg:sticky lg:top-24">
-                    <div className="rounded-3xl border border-black/5 bg-white p-4 shadow-sm space-y-2">
-                        {VOL_CATEGORIES.map((cat) => {
-                            const isActive = cat.key === activeKey;
-                            return (
-                                <button
-                                    key={cat.key}
-                                    onClick={() => setActiveKey(cat.key)}
-                                    style={
-                                        isActive
-                                            ? { backgroundColor: cat.accent, borderColor: "transparent" }
-                                            : {}
-                                    }
-                                    className={`flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left transition-all duration-200 ${
-                                        isActive
-                                            ? "text-white shadow-lg"
-                                            : "border-black/8 bg-[#F7F7F5] text-[#1A1A1A] hover:border-black/15 hover:bg-white"
-                                    }`}
-                                >
-                                    <span
-                                        style={
-                                            isActive
-                                                ? { backgroundColor: "rgba(255,255,255,0.18)", color: "#fff" }
-                                                : { backgroundColor: cat.accentLight, color: cat.accent }
-                                        }
-                                        className="grid h-9 w-9 shrink-0 place-items-center rounded-xl transition-colors"
-                                    >
-                                        <cat.Icon className="w-4 h-4" />
-                                    </span>
-                                    <span className="text-sm font-semibold leading-snug">{cat.label}</span>
-                                </button>
-                            );
-                        })}
+                <SwipeRow bp="sm" label="Why corporate volunteering matters" className="mt-10" wide="sm:grid sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+                    {NEEDS.map((n) => (
+                        <div key={n.text} className="group relative h-full overflow-hidden rounded-3xl border border-gray-200 bg-[#F7F7F5] p-6 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:bg-white hover:shadow-xl">
+                            <span className="absolute inset-x-0 top-0 h-2" style={{ background: n.color }} />
+                            <span className="mt-2 flex h-16 w-16 items-center justify-center rounded-2xl shadow-md transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" style={{ background: n.color, color: n.ink }}>
+                                <n.Icon className="h-8 w-8" />
+                            </span>
+                            <p className="mt-5 text-xl font-bold leading-snug text-[#1A1A1A]">{n.text}</p>
+                        </div>
+                    ))}
+                </SwipeRow>
+
+                <FadeUp className="mt-10">
+                    <div className="rounded-3xl bg-[#1A1A1A] p-6 text-center shadow-xl sm:p-8">
+                        <p className="mx-auto max-w-4xl text-xl font-bold leading-relaxed text-white sm:text-2xl sm:leading-relaxed">
+                            The main differentiator is seen in how these volunteering programmes are thoughtfully designed and ultimately delivered.
+                        </p>
                     </div>
                 </FadeUp>
+            </div>
+        </section>
+    );
+}
 
-                {/* Animated Content Panel */}
-                <FadeUp delay={0.1}>
-                    <AnimatePresence mode="wait">
-                        <_MOTION.div
-                            key={active.key}
-                            initial={{ opacity: 0, y: 14 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -10 }}
-                            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                            className="rounded-3xl border border-black/5 bg-white shadow-sm overflow-hidden"
-                        >
-                            {/* Coloured top accent bar */}
-                            <div
-                                style={{ backgroundColor: active.accent }}
-                                className="h-1.5 w-full"
-                            />
+function WithMagicBusSection() {
+    return (
+        <section className="overflow-hidden bg-[#F7F7F5] py-12 sm:py-20">
+            <div className="mx-auto max-w-7xl px-6 lg:px-12">
+                <Heading lead="Employee Volunteering with" accent="Magic Bus" />
+                <FadeUp className="mx-auto mt-6 max-w-4xl text-center">
+                    <p className={BODY}>
+                        At Magic Bus, <span className="font-semibold">corporate volunteering programmes in india</span> move beyond one-off activities.
+                        Our Employee Volunteering Programme (EVP) enables companies to convert intent into action through structured, outcome-driven experiences.
+                    </p>
+                </FadeUp>
 
-                            <div className="p-6 sm:p-8">
-                                {/* Category badge + title */}
-                                <div className="flex flex-wrap items-center gap-3 mb-5">
-                                    <span
-                                        style={{
-                                            backgroundColor: active.accentLight,
-                                            color: active.accent,
-                                        }}
-                                        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-[0.18em]"
-                                    >
-                                        <active.Icon className="w-3 h-3" />
-                                        {active.tag}
-                                    </span>
-                                </div>
-
-                                <div className="flex items-start gap-4">
-                                    <span
-                                        style={{ backgroundColor: active.accentLight, color: active.accent }}
-                                        className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl"
-                                    >
-                                        <active.Icon className="w-6 h-6" />
-                                    </span>
-                                    <div>
-                                        <h3 className="text-2xl font-black text-[#1A1A1A] leading-tight">
-                                            {active.label}
-                                        </h3>
-                                        <p className="mt-2 text-[#1A1A1A]/70 leading-relaxed">
-                                            {active.description}
-                                        </p>
-                                    </div>
-                                </div>
-
-                                {/* Activities */}
-                                <div className="mt-7">
-                                    <p
-                                        style={{ color: active.accent }}
-                                        className="text-xs font-bold uppercase tracking-[0.18em] mb-4"
-                                    >
-                                        Activities Included
-                                    </p>
-                                    <div className="grid sm:grid-cols-2 gap-3">
-                                        {active.activities.map((activity, idx) => (
-                                            <_MOTION.div
-                                                key={activity}
-                                                initial={{ opacity: 0, x: -8 }}
-                                                animate={{ opacity: 1, x: 0 }}
-                                                transition={{ duration: 0.22, delay: idx * 0.06 }}
-                                                whileHover={{ x: 4 }}
-                                                style={{ borderLeftColor: active.accent }}
-                                                className="flex items-start gap-3 rounded-xl border border-black/5 bg-[#F7F7F5] p-4 border-l-2"
-                                            >
-                                                <span
-                                                    style={{ color: active.accent }}
-                                                    className="mt-0.5 shrink-0"
-                                                >
-                                                    <CheckCircle2 className="w-4 h-4" />
-                                                </span>
-                                                <span className="text-sm font-medium text-[#1A1A1A]/85 leading-snug">
-                                                    {activity}
-                                                </span>
-                                            </_MOTION.div>
-                                        ))}
-                                    </div>
-                                </div>
-
-                                {/* Customisation note */}
-                                <div
-                                    style={{ backgroundColor: active.accentLight }}
-                                    className="mt-7 flex items-start gap-3 rounded-2xl p-4"
-                                >
-                                    <CalendarDays
-                                        style={{ color: active.accent }}
-                                        className="w-5 h-5 shrink-0 mt-0.5"
-                                    />
-                                    <p className="text-sm text-[#1A1A1A]/75 leading-relaxed">
-                                        All activities are fully{" "}
-                                        <span className="font-semibold text-[#1A1A1A]">customisable</span>{" "}
-                                        based on employee skills, time, location, and your company's CSR &
-                                        ESG priorities.
-                                    </p>
-                                </div>
+                <FadeUp className="mt-10 text-center">
+                    <p className="text-xl font-extrabold text-[#1A1A1A] md:text-2xl">We co-create volunteering engagements aligned with:</p>
+                </FadeUp>
+                <div className="mt-6 grid gap-4 md:grid-cols-3 md:gap-5">
+                    {ALIGNED.map((a, i) => (
+                        <FadeUp key={a.text} delay={0.08 * i} className="h-full">
+                            <div className="flex h-full items-center gap-4 rounded-3xl border border-gray-200 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg md:flex-col md:p-7 md:text-center">
+                                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full shadow-md md:h-16 md:w-16" style={{ background: a.color, color: a.ink }}>
+                                    <a.Icon className="h-7 w-7 md:h-8 md:w-8" />
+                                </span>
+                                <p className="text-lg font-bold leading-snug text-[#1A1A1A] md:text-xl">{a.text}</p>
                             </div>
-                        </_MOTION.div>
-                    </AnimatePresence>
+                        </FadeUp>
+                    ))}
+                </div>
+                <FadeUp className="mx-auto mt-6 max-w-4xl text-center">
+                    <p className={BODY}>Every activity responds to real, on-ground needs of adolescents and youth ensuring impact is meaningful, ethical, and sustainable.</p>
+                </FadeUp>
+
+                {/* why companies choose us */}
+                <FadeUp className="mt-12">
+                    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#103f7b] to-[#1a5ca6] p-6 text-white shadow-xl sm:p-10">
+                        <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-brand-yellow/25 blur-3xl" />
+                        <div className="relative">
+                            <h3 className="text-3xl font-extrabold leading-tight text-white md:text-4xl">
+                                Why Companies Choose <span className="text-brand-yellow">Magic Bus</span>
+                            </h3>
+                            <p className="mt-4 max-w-4xl text-lg leading-relaxed text-white/90 md:text-xl md:leading-relaxed">
+                                With over 27 years of experience working with young people at scale, Magic Bus brings credibility, safety, and structure to
+                                <span className="font-semibold"> corporate volunteering programmes in india</span>.
+                            </p>
+
+                            <SwipeRow bp="sm" dark label="Why companies choose Magic Bus" className="mt-8" wide="sm:grid sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+                                {WHY_CHOOSE.map((w) => (
+                                    <div key={w.title} className="group h-full rounded-2xl border border-white/20 bg-white/10 p-5 transition duration-300 hover:-translate-y-1 hover:bg-white/20">
+                                        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-yellow text-[#1A1A1A] transition-transform duration-300 group-hover:scale-110">
+                                            <w.Icon className="h-7 w-7" />
+                                        </span>
+                                        <p className="mt-4 text-xl font-extrabold leading-snug">{w.title}</p>
+                                        <p className="mt-2 text-lg leading-snug text-white/85">{w.desc}</p>
+                                    </div>
+                                ))}
+                            </SwipeRow>
+
+                            <p className="mt-6 text-lg leading-relaxed text-white/90">
+                                As one of the well-known <span className="font-semibold">corporate volunteering ngos in india</span>, Magic Bus ensures volunteering creates value for both employees and communities.
+                            </p>
+                        </div>
+                    </div>
                 </FadeUp>
             </div>
-        </div>
+        </section>
+    );
+}
+
+function SdgSection() {
+    return (
+        <section className="overflow-hidden bg-white py-12 sm:py-20">
+            <div className="mx-auto max-w-7xl px-6 lg:px-12">
+                <Heading lead="Magic Bus Alignment with the" accent="Sustainable Development Goals" tail=" (SDGs)" long />
+                <FadeUp className="mx-auto mt-6 max-w-4xl text-center">
+                    <p className={BODY}>
+                        Magic Bus volunteering programmes contribute directly to SDG 4 (Quality Education), SDG 5 (Gender Equality),
+                        SDG 8 (Decent Work &amp; Economic Growth), and SDG 10 (Reduced Inequalities).
+                    </p>
+                </FadeUp>
+
+                <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+                    {SDGS.map((g, i) => (
+                        <FadeUp key={g.n} delay={0.08 * i} className="h-full">
+                            <motion.div
+                                whileHover={{ y: -8, rotate: i % 2 ? 1.2 : -1.2 }}
+                                whileTap={{ scale: 0.95 }}
+                                className="group relative flex h-full min-h-48 flex-col overflow-hidden rounded-3xl p-4 text-white shadow-lg sm:min-h-64 sm:p-6"
+                                style={{ background: g.color }}
+                            >
+                                <span aria-hidden="true" className="pointer-events-none absolute -bottom-8 -right-6 opacity-20 transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-125">
+                                    <g.Icon className="h-32 w-32 sm:h-40 sm:w-40" />
+                                </span>
+                                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white sm:h-14 sm:w-14" style={{ color: g.color }}>
+                                    <g.Icon className="h-6 w-6 sm:h-7 sm:w-7" />
+                                </span>
+                                <p className="relative mt-4 text-sm font-extrabold uppercase tracking-[0.18em]">SDG</p>
+                                <p className="relative text-6xl font-black leading-none sm:text-7xl">{g.n}</p>
+                                <p className="relative mt-3 text-base font-bold leading-snug min-[360px]:text-lg sm:text-xl">{g.title}</p>
+                            </motion.div>
+                        </FadeUp>
+                    ))}
+                </div>
+
+                <FadeUp className="mx-auto mt-8 max-w-4xl text-center">
+                    <p className={BODY}>
+                        These alignments help organisations strengthen ESG reporting and stakeholder communication through
+                        <span className="font-semibold"> corporate volunteering programmes in india</span>.
+                    </p>
+                </FadeUp>
+            </div>
+        </section>
+    );
+}
+
+function OpportunitiesSection() {
+    return (
+        <section id="volunteering-opportunities" className="scroll-mt-24 overflow-hidden bg-[#F7F7F5] py-12 sm:py-20">
+            <div className="mx-auto max-w-7xl px-6 lg:px-12">
+                <Heading lead="Volunteering Opportunities with" accent="Magic Bus" />
+                <FadeUp className="mx-auto mt-6 max-w-4xl text-center">
+                    <p className={BODY}>
+                        We organise structured <span className="font-semibold">employee volunteering programme</span> journeys as single-day engagements,
+                        recurring programmes, and yearly corporate volunteering calendars.
+                    </p>
+                </FadeUp>
+
+                {/* phones: swipe through the nine; tablet and desktop: a grid */}
+                <SwipeRow
+                    bp="sm"
+                    label="Volunteering opportunities"
+                    itemClass="w-[88%]"
+                    className="mt-10"
+                    wide="sm:grid sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6 sm:[&>*:last-child]:col-span-2 lg:[&>*:last-child]:col-span-1"
+                >
+                    {OPPORTUNITIES.map((o, i) => (
+                        <article key={o.title} className="group relative h-full overflow-hidden rounded-3xl border border-gray-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-xl max-sm:p-5 sm:p-7">
+                            <span className="absolute inset-x-0 top-0 h-2 transition-all duration-300 group-hover:h-3" style={{ background: o.color }} />
+                            <div className="mt-2 flex items-start justify-between gap-4">
+                                <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl shadow-md transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" style={{ background: o.color, color: o.ink }}>
+                                    <o.Icon className="h-8 w-8" />
+                                </span>
+                                <span aria-hidden="true" className="text-5xl font-black leading-none text-[#1A1A1A]/10">{String(i + 1).padStart(2, "0")}</span>
+                            </div>
+                            <h3 className="mt-5 text-xl font-extrabold leading-snug text-[#1A1A1A] md:text-2xl">{o.title}</h3>
+                            <p className="mt-3 text-lg leading-relaxed text-[#1A1A1A]/80">{o.text}</p>
+                        </article>
+                    ))}
+                </SwipeRow>
+
+                <FadeUp className="mt-10">
+                    <div className="mx-auto flex max-w-4xl flex-col items-center gap-4 rounded-3xl border-2 border-brand-yellow bg-white p-6 text-center sm:flex-row sm:text-left">
+                        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-yellow text-[#1A1A1A]">
+                            <CalendarDays className="h-7 w-7" />
+                        </span>
+                        <p className="text-lg leading-relaxed text-[#1A1A1A]/85">
+                            All activities are fully <span className="font-bold text-[#1A1A1A]">customisable</span> based on employee skills, time, location, and your company&apos;s CSR &amp; ESG priorities.
+                        </p>
+                    </div>
+                </FadeUp>
+            </div>
+        </section>
     );
 }
 
@@ -340,161 +397,58 @@ export default function EmployeeVolunteeringProgramme() {
                 ]}
             />
 
-            <section id="contact-evp" className="py-20 bg-white">
-                <div className="max-w-7xl mx-auto px-6 lg:px-12">
-                    <FadeUp className="max-w-4xl">
-                        <SectionTag>Corporate Volunteering: Need for Today</SectionTag>
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-[#1A1A1A]">Corporate Volunteering: Need for Today</h2>
-                        <p className="mt-4 text-[#1A1A1A]/75 leading-relaxed">
-                            Employee volunteering might make employees feel good personally. However, when it comes to organisations,
-                            <span className="font-semibold"> corporate volunteering programmes in india </span>
-                            can help organisations strengthen leadership traits, culture, and employer brand, while building measurable social value in reality.
+            <NeedSection />
+            <WithMagicBusSection />
+            <SdgSection />
+            <OpportunitiesSection />
+
+            <section className="overflow-hidden bg-white py-12 sm:py-20">
+                <div className="mx-auto max-w-7xl px-6 lg:px-12">
+                    <Heading lead="Days and Campaign-Based" accent="Engagements" />
+                    <FadeUp className="mx-auto mt-6 max-w-4xl text-center">
+                        <p className={BODY}>
+                            As a reputed <span className="font-semibold">employee volunteering ngo</span>, we curate activities around observance days:
                         </p>
                     </FadeUp>
-                    <div className="mt-8 grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-                        {[
-                            "Greater employee morale and alignment with purpose",
-                            "Better collaboration across functions",
-                            "Improved employee retention and leadership traits",
-                            "Elevated brand trust with various stakeholders",
-                        ].map((item, i) => (
-                            <FadeUp key={item} delay={0.06 * i}>
-                                <div className="rounded-2xl border border-gray-200 bg-[#F7F7F5] p-5 h-full">
-                                    <CheckCircle2 className="w-5 h-5 text-brand-red" />
-                                    <p className="mt-3 text-sm text-[#1A1A1A]/80">{item}</p>
+                    <div className="mt-8 grid gap-4 md:grid-cols-3 md:gap-5">
+                        {DAYS.map((day, i) => (
+                            <FadeUp key={day} delay={0.08 * i} className="h-full">
+                                <div className="flex h-full items-center gap-4 rounded-3xl border border-gray-200 bg-[#F7F7F5] p-5">
+                                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-red text-white">
+                                        <CalendarDays className="h-7 w-7" />
+                                    </span>
+                                    <p className="text-lg font-bold leading-snug text-[#1A1A1A] md:text-xl">{day}</p>
                                 </div>
                             </FadeUp>
                         ))}
                     </div>
-                    <p className="mt-6 text-sm text-[#1A1A1A]/70">The main differentiator is seen in how these volunteering programmes are thoughtfully designed and ultimately delivered.</p>
-                </div>
-            </section>
-
-            <section className="py-20 bg-[#F7F7F5]">
-                <div className="max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-2 gap-8 items-stretch">
-                    <FadeUp>
-                        <div className="rounded-3xl border border-gray-200 bg-white p-7 h-full">
-                            <SectionTag>Employee Volunteering with Magic Bus</SectionTag>
-                            <p className="text-[#1A1A1A]/75 leading-relaxed">
-                                At Magic Bus, <span className="font-semibold">corporate volunteering programmes in india</span> move beyond one-off activities.
-                                Our Employee Volunteering Programme (EVP) enables companies to convert intent into action through structured, outcome-driven experiences.
-                            </p>
-                            <p className="mt-4 text-[#1A1A1A]/75">We co-create volunteering engagements aligned with:</p>
-                            <div className="mt-4 space-y-3">
-                                {["Your CSR objectives", "ESG priorities", "Employee skills, interests, and availability"].map((item) => (
-                                    <div key={item} className="flex gap-3">
-                                        <CheckCircle2 className="w-5 h-5 text-brand-red mt-0.5 shrink-0" />
-                                        <p className="text-[#1A1A1A]/80">{item}</p>
-                                    </div>
-                                ))}
-                            </div>
-                            <p className="mt-5 text-sm text-[#1A1A1A]/70">
-                                Every activity responds to real, on-ground needs of adolescents and youth ensuring impact is meaningful, ethical, and sustainable.
-                            </p>
-                        </div>
+                    <FadeUp className="mt-12">
+                        <VolunteeringCalendar />
                     </FadeUp>
-
-                    <FadeUp delay={0.06}>
-                        <div className="rounded-3xl border border-gray-200 bg-gradient-to-br from-[#103f7b] to-[#1a5ca6] p-7 text-white h-full">
-                            <SectionTag>Why Companies Choose Magic Bus</SectionTag>
-                            <p className="text-white/85 leading-relaxed">
-                                With over 27 years of experience working with young people at scale, Magic Bus brings credibility, safety, and structure to
-                                <span className="font-semibold"> corporate volunteering programmes in india</span>.
-                            </p>
-                            <div className="mt-5 grid sm:grid-cols-2 gap-3">
-                                {[
-                                    { title: "Need-driven", desc: "Designed around community priorities, not optics", icon: HeartHandshake },
-                                    { title: "Structured", desc: "Clear objectives, roles, and outcomes", icon: BriefcaseBusiness },
-                                    { title: "Safe & inclusive", desc: "Delivered by trained on-ground teams", icon: ShieldCheck },
-                                    { title: "Impact-focused", desc: "Aligned with CSR and ESG goals", icon: Users2 },
-                                ].map((item) => (
-                                    <div key={item.title} className="rounded-xl bg-white/10 p-4">
-                                        <item.icon className="w-4 h-4 text-brand-yellow" />
-                                        <p className="mt-2 text-sm font-bold">{item.title}</p>
-                                        <p className="mt-1 text-xs text-white/75">{item.desc}</p>
-                                    </div>
-                                ))}
-                            </div>
-                            <p className="mt-5 text-sm text-white/80">
-                                As one of the well-known <span className="font-semibold">corporate volunteering ngos in india</span>, Magic Bus ensures volunteering creates value for both employees and communities.
-                            </p>
-                        </div>
+                    <FadeUp className="mt-8 text-center">
+                        <a
+                            href="/evp_calender.png"
+                            download="Employee-Volunteering-Calendar-2026.png"
+                            className="inline-flex items-center justify-center gap-3 rounded-full bg-brand-red px-7 py-4 text-lg font-bold leading-snug text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#b3181f]"
+                        >
+                            <Download className="h-5 w-5 shrink-0" />
+                            Download Employee Volunteering Calendar 2026
+                        </a>
                     </FadeUp>
                 </div>
             </section>
 
-            <section className="py-20 bg-white">
-                <div className="max-w-7xl mx-auto px-6 lg:px-12">
-                    <FadeUp className="max-w-4xl">
-                        <SectionTag>SDG Alignment</SectionTag>
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-[#1A1A1A]">
-                            Magic Bus Alignment with the Sustainable Development Goals (SDGs)
-                        </h2>
-                        <p className="mt-4 text-[#1A1A1A]/75">
-                            Magic Bus volunteering programmes contribute directly to SDG 4 (Quality Education), SDG 5 (Gender Equality),
-                            SDG 8 (Decent Work & Economic Growth), and SDG 10 (Reduced Inequalities).
-                        </p>
+            <section className="overflow-hidden bg-[#F7F7F5] py-12 sm:py-20">
+                <div className="mx-auto max-w-7xl px-6 lg:px-12">
+                    <Heading lead="Trusted by Leading" accent="Organisations" />
+                    <FadeUp className="mt-6 text-center">
+                        <p className={BODY}>Trusted by leading organisations for meaningful employee engagement.</p>
                     </FadeUp>
-                    <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        {["SDG 4: Quality Education", "SDG 5: Gender Equality", "SDG 8: Decent Work & Economic Growth", "SDG 10: Reduced Inequalities"].map((sdg, i) => (
-                            <FadeUp key={sdg} delay={0.05 * i}>
-                                <div className="rounded-2xl border border-gray-200 bg-[#F7F7F5] p-5">
-                                    <Leaf className="w-5 h-5 text-brand-green" />
-                                    <p className="mt-3 font-semibold text-[#1A1A1A] text-sm">{sdg}</p>
-                                </div>
-                            </FadeUp>
-                        ))}
-                    </div>
-                    <p className="mt-6 text-sm text-[#1A1A1A]/70">
-                        These alignments help organisations strengthen ESG reporting and stakeholder communication through
-                        <span className="font-semibold"> corporate volunteering programmes in india</span>.
-                    </p>
-                </div>
-            </section>
-
-            <section id="volunteering-opportunities" className="py-20 bg-[#F7F7F5]">
-                <VolunteeringOpportunitiesSection />
-            </section>
-
-            <section className="py-20 bg-white">
-                <div className="max-w-7xl mx-auto px-6 lg:px-12">
-                    <FadeUp>
-                        <div className="rounded-3xl border border-gray-200 bg-[#F7F7F5] p-7">
-                            <SectionTag>Campaign Days</SectionTag>
-                            <h2 className="text-3xl md:text-4xl font-extrabold text-[#1A1A1A]">Days and Campaign-Based Engagements</h2>
-                            <p className="mt-4 text-[#1A1A1A]/75">
-                                As a reputed <span className="font-semibold">employee volunteering ngo</span>, we curate activities around observance days:
-                            </p>
-                            <div className="mt-5 space-y-2 text-[#1A1A1A]/80">
-                                <p>Literacy Day</p>
-                                <p>World Environment Day</p>
-                                <p>International Women&apos;s Day</p>
-                            </div>
-                            <a
-                                href="/evp_calender.png"
-                                download="Employee-Volunteering-Calendar-2026.png"
-                                className="mt-7 inline-flex items-center gap-2 rounded-full bg-brand-red text-white px-6 py-3 font-semibold hover:bg-[#b3181f]"
-                            >
-                                <Download className="w-4 h-4" />
-                                Download Employee Volunteering Calendar 2026
-                            </a>
-                        </div>
-                    </FadeUp>
-                </div>
-            </section>
-
-            <section className="py-20 bg-[#F7F7F5]">
-                <div className="max-w-7xl mx-auto px-6 lg:px-12">
-                    <FadeUp className="text-center">
-                        <SectionTag>Our Corporate Partners</SectionTag>
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-[#1A1A1A]">Trusted by Leading Organisations</h2>
-                        <h3 className="mt-3 text-lg text-[#1A1A1A]/70">Trusted by leading organisations for meaningful employee engagement.</h3>
-                    </FadeUp>
-                    <div className="mt-8 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                        {["/partners/1 (1).jpg", "/partners/1 (2).jpg", "/partners/1 (3).jpg", "/partners/1 (4).jpg", "/partners/1 (5).jpg", "/partners/1 (6).jpg"].map((logo, i) => (
+                    <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+                        {PARTNER_LOGOS.map((logo, i) => (
                             <FadeUp key={logo} delay={0.04 * i}>
-                                <div className="rounded-xl border border-gray-200 bg-white p-4 h-20 flex items-center justify-center">
-                                    <img loading="lazy" decoding="async" src={logo} alt="Corporate partner logo" className="max-h-10 w-auto object-contain" />
+                                <div className="flex h-24 items-center justify-center rounded-2xl border border-gray-200 bg-white p-4 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                                    <img loading="lazy" decoding="async" src={logo} alt="Corporate partner logo" className="max-h-14 w-auto object-contain" />
                                 </div>
                             </FadeUp>
                         ))}
@@ -502,21 +456,24 @@ export default function EmployeeVolunteeringProgramme() {
                 </div>
             </section>
 
-            <section className="py-20 bg-white">
-                <div className="max-w-7xl mx-auto px-6 lg:px-12">
+            <section id="contact-evp" className="scroll-mt-24 overflow-hidden bg-white py-12 sm:py-20">
+                <div className="mx-auto max-w-7xl px-6 lg:px-12">
                     <FadeUp>
-                        <div className="rounded-3xl border border-gray-200 bg-gradient-to-r from-brand-red to-[#c9212b] text-white p-8 md:p-10">
-                            <SectionTag>Let&apos;s Join Hands</SectionTag>
-                            <h2 className="text-3xl md:text-4xl font-extrabold text-white">Let&apos;s Join Hands for Purposeful Volunteering</h2>
-                            <p className="mt-5 text-white/90 font-semibold">Programme Lead: Sangeeta Sishodia</p>
-                            <p className="text-white/80">Manager – Corporate Employee Volunteering</p>
-                            <div className="cta-pair mt-5">
-                                <a href="mailto:Sangeeta.sishodia@magicbusindia.org" className="inline-flex items-center gap-2 rounded-full bg-white text-brand-red px-5 py-3 font-bold">
-                                    <Mail className="w-4 h-4" />
-                                    Sangeeta.sishodia@magicbusindia.org
+                        <div className="rounded-3xl bg-gradient-to-r from-brand-red to-[#c9212b] p-6 text-white shadow-xl sm:p-10">
+                            <h2 className="text-3xl font-extrabold leading-tight text-white md:text-5xl">Let&apos;s Join Hands for Purposeful Volunteering</h2>
+                            <div className="mt-4 h-1.5 w-24 rounded-full bg-brand-yellow" />
+                            <p className="mt-6 text-xl font-bold text-white md:text-2xl">Programme Lead: Sangeeta Sishodia</p>
+                            <p className="mt-1 text-lg text-white/85">Manager – Corporate Employee Volunteering</p>
+                            <div className="mt-6 flex flex-col gap-3 md:flex-row md:flex-wrap">
+                                <a
+                                    href="mailto:Sangeeta.sishodia@magicbusindia.org"
+                                    className="inline-flex min-h-14 max-w-full items-center justify-center gap-2 rounded-full bg-white px-3 py-3 font-bold text-brand-red sm:px-6"
+                                >
+                                    <Mail className="hidden h-5 w-5 shrink-0 sm:block" />
+                                    <span className="min-w-0 text-[clamp(0.8rem,3.7vw,1.125rem)] [overflow-wrap:anywhere]">Sangeeta.sishodia@magicbusindia.org</span>
                                 </a>
-                                <a href="tel:+917715007354" className="inline-flex items-center gap-2 rounded-full border border-white/35 px-5 py-3 font-semibold">
-                                    <Phone className="w-4 h-4" />
+                                <a href="tel:+917715007354" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border-2 border-white/50 px-6 py-3 text-lg font-bold">
+                                    <Phone className="h-5 w-5" />
                                     +91 77150 07354
                                 </a>
                             </div>
