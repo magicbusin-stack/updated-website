@@ -53,7 +53,7 @@ export default function EmploymentPartners() {
           badgeText="Our Placement Network"
           title="Employer partners."
           subtitle="Connecting skilled, motivated youth to leading global and national employers."
-          description="We collaborate with top-tier corporate employers across Retail, BFSI, QSR, and ITeS sectors to provide direct entry-level placements."
+          description="We work with leading employers across Retail, BFSI, QSR and ITeS to place trained youth in entry-level roles. Our partners gain job-ready talent, and young people take their first step from childhood to livelihood."
           image="/cww-banner.jpg"
           ctas={[
             { href: "mailto:emp-partner@magicbusindia.org", label: "Partner with us", variant: "primary", showArrow: true },
@@ -77,10 +77,7 @@ export default function EmploymentPartners() {
               {/* Right Column: Paragraph Text */}
               <div className="space-y-8 text-slate-700 text-lg md:text-xl leading-relaxed mt-2">
                 <p className="first-letter:text-5xl first-letter:font-extrabold first-letter:text-brand-red first-letter:mr-3 first-letter:float-left first-letter:h-12">
-                  Magic Bus employment partners are crucial in helping achieve the mission of providing life skills to youth and enabling them to secure job opportunities. They offer various job opportunities to the youth who have completed Magic Bus' employability training programmes. The partnership also ensures that the training programmes align with the current job market trends and requirements.
-                </p>
-                <p>
-                  This collaboration creates a win-win situation for both Magic Bus and the employment partners, leading to mutual growth and success.
+                  Our employer partners are central to our mission of preparing youth for meaningful work. They shape our training to match industry needs and open entry-level opportunities, and we support young people after placement so they stay in their jobs and grow in them.
                 </p>
               </div>
 

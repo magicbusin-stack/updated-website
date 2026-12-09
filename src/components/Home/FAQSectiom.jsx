@@ -68,9 +68,11 @@ export default function FAQSection({
               title
             )}
           </h2>
-          <p className="mt-2 md:mt-3 text-brand-black/70 text-sm md:text-lg max-w-3xl mx-auto">
-            {subtitle}
-          </p>
+          {subtitle && (
+            <p className="mt-2 md:mt-3 text-brand-black/70 text-sm md:text-lg max-w-3xl mx-auto">
+              {subtitle}
+            </p>
+          )}
         </div>
 
         {/* Controls */}

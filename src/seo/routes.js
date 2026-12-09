@@ -23,9 +23,9 @@
 export const ROUTES = [
   {
     path: "/",
-    title: "Magic Bus India Foundation | Youth Life Skills & Livelihoods",
+    title: "Magic Bus India Foundation | Life Skills & Livelihoods",
     description:
-      "Magic Bus moves young people from underserved communities from childhood to livelihood through life skills, employability skilling and livelihood programmes.",
+      "Magic Bus supports young people from underserved communities in their journey from school to work through life skills and employability skills training.",
     label: "Home",
     related: ["/adolescent-programme", "/livelihood-programme", "/about-us", "/donate"],
   },
@@ -33,9 +33,9 @@ export const ROUTES = [
   /* ---------- About ---------- */
   {
     path: "/about-us",
-    title: "About Magic Bus: Childhood to Livelihood Since 1999",
+    title: "About Magic Bus: From Childhood to Livelihood Since 1999",
     description:
-      "Magic Bus helps young people from underserved communities complete education and build sustainable livelihoods. Read about our journey since 1999, our approach and our impact.",
+      "Discover how Magic Bus empowers young people from underserved communities through life skills education, employability training and livelihood opportunities.",
     label: "About Magic Bus",
     parent: "/",
     type: "AboutPage",
@@ -45,7 +45,7 @@ export const ROUTES = [
     path: "/our-approach",
     title: "Our Approach: Equip, Educate, Empower | Magic Bus",
     description:
-      "How Magic Bus takes young people on a structured journey from childhood to livelihood: life skills education, education support and employability training.",
+      "Discover how Magic Bus supports young people from childhood to livelihood, combining life skills education, foundational learning and employability training.",
     label: "Our Approach",
     parent: "/about-us",
     related: ["/adolescent-programme", "/livelihood-programme", "/about-us"],
@@ -54,7 +54,7 @@ export const ROUTES = [
     path: "/who-we-are",
     title: "Who We Are | Magic Bus India Foundation",
     description:
-      "Who Magic Bus is: a non-profit working with young people from underserved communities, with the people, partners and principles behind the work.",
+      "Discover how Magic Bus empowers young people from underserved communities through education, life skills and employability training since 1999.",
     label: "Who We Are",
     parent: "/about-us",
     related: ["/about-us", "/our-team", "/board-of-directors", "/certifications"],
@@ -62,7 +62,7 @@ export const ROUTES = [
   {
     path: "/our-team",
     title: "Our Team | Magic Bus India Foundation",
-    description: "Meet the leadership team at Magic Bus India Foundation, who guide our work with children, adolescents and youth.",
+    description: "Meet the Magic Bus leadership team, guiding our work to take children, adolescents and youth from Childhood to Livelihood.",
     label: "Our Team",
     parent: "/about-us",
     related: ["/board-of-directors", "/our-culture", "/work-with-us"],
@@ -71,7 +71,7 @@ export const ROUTES = [
     path: "/board-of-directors",
     title: "Board of Directors | Magic Bus India Foundation",
     description:
-      "Meet the distinguished leaders on the Magic Bus board who guide our mission to empower children and youth through education, life skills and livelihood opportunities.",
+      "Meet the distinguished leaders on the Magic Bus board who guide our mission to empower children and youth through education, life skills and livelihoods.",
     label: "Board of Directors",
     parent: "/about-us",
     related: ["/our-team", "/certifications", "/reports"],
@@ -89,9 +89,9 @@ export const ROUTES = [
   },
   {
     path: "/school-to-work",
-    title: "School-to-Work (StW) Transition Framework | Magic Bus India Foundation",
+    title: "School-to-Work (StW) Transition Framework | Magic Bus",
     description:
-      "A connected school-to-work pathway that brings learners, families, schools, communities, government and industry together, from aspiration to opportunity and transition.",
+      "A connected school-to-work pathway that brings learners, families, schools, communities, government and industry together, from aspiration to opportunity.",
     label: "School-to-Work Transition Framework",
     parent: "/adolescent-programme",
     related: ["/adolescent-programme", "/livelihood-programme", "/government-partnership-programme"],
@@ -107,7 +107,7 @@ export const ROUTES = [
   },
   {
     path: "/community-engagement",
-    title: "Community Engagement: Safe Spaces for Adolescents | Magic Bus",
+    title: "Community Engagement: Safe Adolescent Spaces | Magic Bus",
     description:
       "Magic Bus works with parents, schools, local institutions and community volunteers so that adolescents are safe, supported and empowered to thrive.",
     label: "Community Engagement",
@@ -127,7 +127,7 @@ export const ROUTES = [
     path: "/future-readiness",
     title: "Future Readiness and Employability Skills | Magic Bus",
     description:
-      "Magic Bus equips adolescents with digital and AI literacy, career exploration, green, financial and entrepreneurial skills and STEAM to prepare for their future.",
+      "Magic Bus equips adolescents with digital and AI literacy, career exploration, green, financial and entrepreneurial skills and STEAM for their future.",
     label: "Future Readiness",
     parent: "/adolescent-programme",
     related: ["/adolescent-programme", "/academic-intervention", "/school-to-work"],
@@ -181,7 +181,7 @@ export const ROUTES = [
     path: "/magic-mitra",
     title: "Magic Mitra: AI-Enabled Teaching Companion | Magic Bus",
     description:
-      "Magic Mitra is a WhatsApp-based, AI-enabled teaching companion that helps government school teachers deliver life skills sessions with confidence and consistency.",
+      "Magic Mitra is a WhatsApp-based, AI-enabled teaching companion that helps government school teachers deliver life skills sessions with confidence.",
     label: "Magic Mitra",
     parent: "/government-partnerships",
     related: ["/government-partnerships", "/government-partnership-programme", "/mb-dost"],
@@ -235,7 +235,7 @@ export const ROUTES = [
     path: "/futurex",
     title: "FutureX: Blended Learning for Youth Skilling | Magic Bus",
     description:
-      "FutureX is a strategic initiative of Magic Bus, in partnership with Michael Susan Dell Foundation, that uses technology to deliver life and employability skills to youth.",
+      "FutureX is a Magic Bus initiative, in partnership with Michael Susan Dell Foundation, that uses technology to deliver life and employability skills to youth.",
     label: "FutureX",
     parent: "/livelihood-programme",
     related: ["/mb-dost", "/digital-skilling", "/livelihood-programme"],
@@ -255,7 +255,7 @@ export const ROUTES = [
     path: "/corporate-partners",
     title: "Corporate Partners | Magic Bus India Foundation",
     description:
-      "Corporate partners and CSR supporters who work with Magic Bus to build resources, skills and pathways out of poverty for children and young people.",
+      "Corporate partners and CSR supporters working with Magic Bus to help children and young people move from childhood to livelihood across India.",
     label: "Corporate Partners",
     parent: "/partner",
     related: ["/partner", "/foundation-partners", "/employee-volunteering", "/employment-partners"],
@@ -273,7 +273,7 @@ export const ROUTES = [
     path: "/government-partners",
     title: "Government Partners | Magic Bus India Foundation",
     description:
-      "Magic Bus partners with state governments to align with the National Education Policy (NEP 2020) and mainstream life skills education.",
+      "Magic Bus partners with state governments to align with the National Education Policy (NEP 2020) and life skills education.",
     label: "Government Partners",
     parent: "/partner",
     related: ["/government-partnerships", "/government-partnership-programme", "/foundation-partners", "/partner"],
@@ -282,7 +282,7 @@ export const ROUTES = [
     path: "/knowledge-partners",
     title: "Knowledge Partners | Magic Bus India Foundation",
     description:
-      "Global advisory organisations and think tanks that work with Magic Bus to design and evaluate life skills and youth skilling programmes.",
+      "Global advisory organisations and think tanks that work with Magic Bus to design and evaluate skilling programmes.",
     label: "Knowledge Partners",
     parent: "/partner",
     related: ["/impact-reports", "/foundation-partners", "/partner"],
@@ -329,7 +329,7 @@ export const ROUTES = [
   {
     path: "/annual-reports",
     title: "Annual Reports | Magic Bus India Foundation",
-    description: "Year-by-year annual reports from Magic Bus India Foundation, showing our journey of impact.",
+    description: "Read the year-by-year annual reports from Magic Bus India Foundation, showing our journey of impact for children and young people across India.",
     label: "Annual Reports",
     parent: "/reports",
     type: "CollectionPage",
@@ -338,7 +338,7 @@ export const ROUTES = [
   {
     path: "/gender-journey-report",
     title: "Gender Journey Report | Magic Bus India Foundation",
-    description: "Research on empowering girls and women, from the Magic Bus Gender Journey report.",
+    description: "Research on empowering girls and women from the Magic Bus Gender Journey report. Explore the report from Magic Bus India Foundation.",
     label: "Gender Journey Report",
     parent: "/reports",
     related: ["/flfpr-report", "/impact-reports", "/entrepreneurship-development-programme"],
@@ -366,7 +366,7 @@ export const ROUTES = [
   {
     path: "/events",
     title: "Events at Magic Bus | Magic Bus India Foundation",
-    description: "Explore events, stories and programmes that are transforming the lives of young people across India.",
+    description: "Explore events, stories and programmes that are transforming the lives of young people across India, and see how you can take part.",
     label: "Events",
     parent: "/",
     related: ["/news", "/blogs", "/gallery", "/podcasts"],
@@ -383,7 +383,7 @@ export const ROUTES = [
   {
     path: "/gallery",
     title: "Photo Gallery | Magic Bus India Foundation",
-    description: "Photos that capture the magical moments from Magic Bus programmes with children and young people.",
+    description: "Browse photos that capture the magical moments from Magic Bus programmes with children and young people across India.",
     label: "Gallery",
     parent: "/",
     related: ["/events", "/blogs", "/news"],
@@ -448,7 +448,7 @@ export const ROUTES = [
   {
     path: "/darwinbox",
     title: "Darwinbox HR Platform | Magic Bus (Employees)",
-    description: "Help for Magic Bus employees using Darwinbox, the HR management system used for day-to-day HR tasks.",
+    description: "Help for Magic Bus employees using Darwinbox, the HR management system used for day-to-day HR tasks. Includes how to download the app and log in.",
     label: "Darwinbox",
     parent: "/work-with-us",
     noindex: true, // internal staff help page: not meant for search results
@@ -468,7 +468,7 @@ export const ROUTES = [
     path: "/donate",
     title: "Donate to Magic Bus | Help a Young Person Build a Livelihood",
     description:
-      "Donate to Magic Bus India Foundation to help children and young people from underserved communities complete education and build sustainable livelihoods.",
+      "Donate to Magic Bus India Foundation to help young people from underserved communities complete education and build sustainable livelihoods.",
     label: "Donate",
     parent: "/",
     hideRelated: true, // keep the giving page focused: no "Explore more" links
@@ -487,7 +487,7 @@ export const ROUTES = [
   {
     path: "/terms-and-conditions",
     title: "Terms & Conditions | Magic Bus India Foundation",
-    description: "The terms and conditions for using the Magic Bus India Foundation website.",
+    description: "Read the terms and conditions that apply when you use the Magic Bus India Foundation website. Please read them before using the site.",
     label: "Terms & Conditions",
     parent: "/",
   },

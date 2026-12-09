@@ -502,9 +502,9 @@ function HeroSection() {
                     transition={{ delay: 0.35, duration: 0.65, ease: EASE }}
                     className="mt-5 max-w-2xl text-lg text-white/70 leading-relaxed"
                 >
-                    Magic Bus brings together experienced leaders from the corporate and
-                    development sectors, working towards empowering adolescents and youth
-                    through education, life skills, and livelihood opportunities.
+                    Experienced leaders from the corporate and development sectors,
+                    empowering adolescents and youth through education, life skills and
+                    livelihoods.
                 </motion.p>
 
                 {/* Stats row: all four numbers are counted from the people listed on this page */}

@@ -53,7 +53,7 @@ export default function KnowledgePartners() {
           badgeText="Our Partners"
           title="Knowledge partners."
           subtitle="Amplifying impact and learning through strategic research and expert collaborations."
-          description="We work with leading global advisory organizations and think tanks to design and evaluate our life skills and youth skilling interventions."
+          description="We work with leading advisory organisations and think tanks to design and evaluate our life skills and youth skilling interventions. Their research and insight keep our programmes evidence-led and help us measure what works for young people."
           image="/ngo-images/partner-hero.jpg"
           ctas={[
             { href: "mailto:govtpartner@magicbusindia.org", label: "Connect with us", variant: "primary", showArrow: true },
@@ -77,10 +77,7 @@ export default function KnowledgePartners() {
               {/* Right Column: Paragraph Text */}
               <div className="space-y-8 text-slate-700 text-lg md:text-xl leading-relaxed mt-2">
                 <p className="first-letter:text-5xl first-letter:font-extrabold first-letter:text-brand-red first-letter:mr-3 first-letter:float-left first-letter:h-12">
-                  At Magic Bus, partnerships play an essential role in enabling us to achieve our mission and create a positive impact in the world. Our Corporate and Knowledge partners provide us with the necessary support, resources, and expertise to make a real difference in the communities we serve. Through these collaborations we can amplify our message and engage new audiences, helping us to create a broader impact in the communities we serve.
-                </p>
-                <p>
-                  We are grateful for the strong and lasting relationships we have built with our partners, both in India and across the globe. These partnerships are built on a strong foundation of shared values and goals.
+                  At Magic Bus, knowledge partnerships help us achieve our mission and create lasting impact. Our partners bring research, evaluation and expertise that keep our programmes evidence-led and ready to scale.
                 </p>
               </div>
 

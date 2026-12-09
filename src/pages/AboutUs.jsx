@@ -328,9 +328,6 @@ function ProblemStatement() {
             <div className="max-w-[1600px] mx-auto px-6 lg:px-12">
                 <FadeUp>
                     <SectionLabel icon={Target}>The Problem</SectionLabel>
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#1A1A1A] leading-[1.15] max-w-4xl">
-                        Helping young people complete education and build livelihoods
-                    </h2>
                     <p className="mt-5 md:mt-6 text-lg md:text-xl text-[#1A1A1A]/75 max-w-4xl leading-relaxed">
                         India has the biggest population of young people globally. However,
                         millions of adolescents and youth from underserved areas are at risk
@@ -419,14 +416,15 @@ function WhyLifeSkills() {
                                 Why Life Skills Education Is Needed
                             </h2>
                             <p className="mt-5 text-lg md:text-xl text-[#1A1A1A]/80 leading-relaxed">
-                                Academic education alone may not be sufficient to help young minds overcome
-                                poverty. Adolescents from underserved communities often deal with challenges
-                                beyond academics — <Mark>low confidence</Mark>, <Mark>absence of role models</Mark>,{" "}
-                                <Mark>decision-making struggles</Mark>, and <Mark>limited exposure</Mark>.
+                                Academic education alone may not be enough to help young people break the
+                                cycle of poverty. Adolescents from underserved communities often face
+                                challenges beyond the classroom, including <Mark>low confidence</Mark>, a{" "}
+                                <Mark>lack of role models</Mark>, <Mark>limited exposure</Mark> and{" "}
+                                <Mark>difficulty making informed decisions</Mark>.
                             </p>
                             <p className="mt-4 text-lg md:text-xl text-[#1A1A1A]/80 leading-relaxed">
-                                In the absence of life skills, even students who come to school struggle
-                                to handle the challenges of higher education or their workplace.
+                                Without life skills, even students who attend school may struggle to
+                                navigate higher education, transition to employment and thrive in the workplace.
                             </p>
 
                             <p className="mt-6 md:mt-8 text-xl md:text-2xl font-extrabold text-[#1A1A1A]">With life skills education, young people can:</p>
@@ -520,20 +518,23 @@ function WhoWeAre() {
                                 <span className="text-brand-yellow">Life Skills & Livelihoods</span>
                             </h2>
                             <p className="mt-6 text-lg md:text-xl text-white/85 leading-relaxed">
-                                Established in Mumbai in 1999, Magic Bus India Foundation works in the areas
-                                of life skills education, employability skilling, and livelihoods. We support
-                                adolescents and youth from underserved communities at crucial stages of
-                                transformation  from their school days to their career phase.
+                                Established in Mumbai in 1999, Magic Bus India Foundation is one of India's
+                                leading non-profit organisations working in education, employability and
+                                livelihoods. We empower adolescents and young people from underserved
+                                communities through life skills education and employability training,
+                                supporting their journey from school to work.
                             </p>
                             <p className="mt-5 text-lg md:text-xl text-white/85 leading-relaxed">
-                                We work towards making sure challenging circumstances at birth do not
-                                determine their life outcomes.
+                                We believe that the circumstances a young person is born into should not
+                                determine their future. Our work equips them with the skills, confidence and
+                                opportunities to build better lives.
                             </p>
                             <p className="mt-5 text-lg md:text-xl text-white/85 leading-relaxed">
-                                Our uniqueness arises from our{" "}
-                                <span className="text-brand-yellow font-semibold">ecosystem approach</span>.
-                                We engage with families, communities, schools, employers, and local institutions
-                                to scale sustainable transformation.
+                                Through our{" "}
+                                <span className="text-brand-yellow font-semibold">ecosystem approach</span>,
+                                we engage families, communities, schools, employers and local institutions to
+                                create sustainable pathways out of poverty and enable young people to realise
+                                their potential.
                             </p>
                         </FadeUp>
                     </div>
@@ -613,8 +614,13 @@ function WhatWeDo() {
                         From Classrooms to Careers — an Integrated Approach
                     </h2>
                     <p className="mt-5 text-lg md:text-xl text-[#1A1A1A]/75 max-w-4xl leading-relaxed">
-                        Our work aims to achieve long-term goals, ensuring that progress made in classrooms
-                        transitions to actual economic independence.
+                        Our work goes beyond education and skilling to create lasting pathways from school
+                        to work and economic independence. We help adolescents from underserved communities
+                        stay in school, strengthen foundational learning and develop essential life skills.
+                        As they transition into adulthood, we equip youth with industry-relevant skills,
+                        digital capabilities and workplace readiness, connecting them to meaningful employment
+                        and sustainable livelihood opportunities. Through our integrated approach, we turn
+                        learning into earning and help young people build a better future.
                     </p>
                 </FadeUp>
 
@@ -972,9 +978,6 @@ function OurStory() {
                     <h2 className="text-4xl md:text-5xl font-extrabold text-white">
                         The Magic Bus Journey
                     </h2>
-                    <p className="mt-5 text-lg md:text-xl text-white/75 max-w-3xl mx-auto leading-relaxed">
-                        A timeline of key milestones from our foundation in 1999 to scaling impact across India.
-                    </p>
                 </FadeUp>
 
                 <FadeUp delay={0.05} className="mb-6 md:mb-14">
@@ -982,7 +985,7 @@ function OurStory() {
                         <div className="lg:col-span-3">
                             <QuoteCard
                                 marks={false}
-                                quote="Magic Bus India Foundation began in 1999. Our founder noticed the transformative power of sport to change lives of young boys from underserved communities. This realisation started with simple rugby sessions that grew into activity-based camps shaping confidence, discipline, and aspiration."
+                                quote="Founded in Mumbai in 1999 by Matthew Spacie, Magic Bus India Foundation began with a simple yet powerful belief in the transformative power of sport. Matthew witnessed how sport could positively influence the lives of boys from underserved communities. What started with informal rugby sessions evolved into activity-based programmes that built confidence, discipline, teamwork and aspiration, laying the foundation for our journey of empowering young people to break the cycle of poverty."
                                 name="Magic Bus Story"
                             />
                         </div>
@@ -1219,12 +1222,18 @@ function WhyMagicBus() {
                         <FadeUp>
                             <SectionLabel icon={Zap}>Why Magic Bus?</SectionLabel>
                             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#1A1A1A] leading-[1.1]">
-                                Operating Across the Full Journey {" "}
-                                <span className="text-brand-red">Adolescence to Employment</span>
+                                Operating Across the Journey {" "}
+                                <span className="text-brand-red">From School to Work</span>
                             </h2>
                             <p className="mt-6 text-lg md:text-xl text-[#1A1A1A]/80 leading-relaxed">
-                                Magic Bus addresses the root causes of school dropouts and unemployment. Through
-                                timely intervention and structured support for young people, we help in:
+                                Magic Bus addresses the root causes of school dropouts and youth unemployment
+                                through timely interventions, life skills education and structured support at
+                                critical stages of a young person's journey. Our integrated approach helps
+                                adolescents stay in school, build confidence and essential life skills, while
+                                equipping young people with the skills, workplace readiness and opportunities
+                                they need to secure meaningful employment and achieve economic independence.
+                                By connecting education, skilling and livelihoods, we create sustainable
+                                pathways out of poverty.
                             </p>
 
                             <ul className="mt-6 md:mt-8 space-y-4 md:space-y-5 pl-3 md:pl-0">
@@ -1366,9 +1375,6 @@ function VisionMissionValues() {
                     <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mt-2">
                         The Values That Drive Us Forward
                     </h2>
-                    <p className="mt-4 text-white/80 max-w-2xl mx-auto text-lg md:text-xl">
-                        At Magic Bus, we abide by certain values that guide every decision and action we take.
-                    </p>
                 </FadeUp>
 
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
@@ -1425,7 +1431,7 @@ export default function AboutUs() {
             <FAQSection
                 items={aboutFAQ}
                 title="Frequently Asked Questions"
-                subtitle="Clear answers about Magic Bus, our programmes, and how we create impact."
+                subtitle=""
             />
         </Layout>
     );

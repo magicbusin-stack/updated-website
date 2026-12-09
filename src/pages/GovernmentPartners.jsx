@@ -50,7 +50,7 @@ export default function GovernmentPartners() {
           badgeText="Our Government Partners"
           title="Government partners."
           subtitle="Co-creating scalable, system-led programs across Indian school networks."
-          description="Magic Bus partners with multiple state governments to align with the National Education Policy (NEP 2020) and mainstream life skills education."
+          description="Magic Bus works with state governments to integrate life skills education into public schools, in line with the National Education Policy (NEP) 2020. Together, we strengthen existing systems so that more young people complete their education and move into livelihoods."
           image="/ngo-images/partner-hero.jpg"
           ctas={[
             { href: "mailto:govtpartner@magicbusindia.org", label: "Partner with us", variant: "primary", showArrow: true },
@@ -74,10 +74,7 @@ export default function GovernmentPartners() {
               {/* Right Column: Paragraph Text */}
               <div className="space-y-8 text-slate-700 text-lg md:text-xl leading-relaxed mt-2">
                 <p className="first-letter:text-5xl first-letter:font-extrabold first-letter:text-brand-red first-letter:mr-3 first-letter:float-left first-letter:h-12">
-                  Magic Bus collaborates with state governments in meeting the objectives of the <strong>National Education Policy (2020)</strong>, especially pertaining to holistic learning and life skills education. Having delivered life skills education in schools and communities over two decades now, Magic Bus partners with state governments to co-create relevant and contextualised life skills curriculums and content focusing on socio-emotional and higher-order thinking skills, build capacities of teachers and systems to deliver life skills inputs in schools, and monitor interventions for efficacy and quality.
-                </p>
-                <p>
-                  Through the journey, Magic Bus serves as an enabler and a facilitator co-creating and testing models and approaches, building evidence to strengthen the system's ability to mainstream life skills education. At present, Magic Bus is also working with different school systems and departments in states such as Maharashtra, Haryana, Rajasthan, Mizoram, Rajasthan, Odisha, Assam and Madhya Pradesh.
+                  Magic Bus works with state governments to advance the objectives of the <strong>National Education Policy (NEP) 2020</strong>. We integrate life skills into school curricula, train teachers and strengthen delivery within existing structures, so these programmes continue at scale.
                 </p>
               </div>
 
@@ -95,7 +92,7 @@ export default function GovernmentPartners() {
                 State Education Collaborations
               </h3>
               <p className="text-slate-600 text-lg mt-2">
-                Active program delivery across {GOVERNMENT_PARTNERS.length} states
+                Active programme delivery across {GOVERNMENT_PARTNERS.length} states
               </p>
             </div>
 

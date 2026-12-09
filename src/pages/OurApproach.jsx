@@ -201,8 +201,9 @@ function Hero() {
             transition={{ duration: 0.6, ease: EASE, delay: 0.16 }}
             className="max-w-2xl text-lg leading-relaxed text-slate-200 sm:text-xl md:text-2xl md:leading-relaxed"
           >
-            Working hand-in-hand with vulnerable young people to create an unbroken pathway from childhood into sustainable, dignified
-            livelihoods—combining socio-emotional life skills, foundational education, and sector-specific employability aligned with NEP 2020.
+            Discover how Magic Bus combines life skills, foundational education and employability training to create a continuous pathway
+            from childhood to sustainable livelihoods. Through an ecosystem approach, we equip young people with the skills, confidence and
+            opportunities to build a future beyond poverty.
           </motion.p>
 
           <motion.div
@@ -248,10 +249,11 @@ function Overview() {
           </span>
           <h2 className="oa-display mt-4 text-4xl font-extrabold text-slate-900 sm:text-5xl">Our Approach</h2>
           <p className="mt-5 text-lg leading-relaxed text-slate-600 sm:text-xl sm:leading-relaxed">
-            Young people from underserved communities are especially vulnerable to the fallouts of poverty such as school drop-out and child
-            labour. Magic Bus works to address these at the root through our <strong className="text-slate-900">Childhood to Livelihood</strong>{" "}
-            approach. The National Education Policy (2020) emphasises socio-emotional learning and higher-order thinking skills — both core to our
-            programmes.
+            Young people from underserved communities often face challenges such as school dropouts, child labour and limited livelihood
+            opportunities. Magic Bus addresses these challenges at their root through its{" "}
+            <strong className="text-slate-900">Childhood to Livelihood</strong> approach, equipping adolescents with life skills and supporting
+            young people with employability training and access to sustainable livelihoods. Our integrated programmes help them stay in
+            education, transition to employment and build a future beyond poverty.
           </p>
         </FadeUp>
 
@@ -608,7 +610,7 @@ function JoinCTA() {
       <div className="pointer-events-none absolute -bottom-20 -right-20 h-96 w-96 rounded-full bg-white/10 blur-2xl" />
       <div className="relative z-10 mx-auto max-w-5xl space-y-5 px-4 text-center sm:px-6 lg:px-8 md:space-y-6">
         <span className="inline-block rounded-full bg-amber-400 px-4 py-1.5 text-sm font-extrabold uppercase tracking-wider text-slate-900 shadow-md">Join The Movement</span>
-        <h2 className="oa-display text-3xl font-extrabold tracking-tight sm:text-5xl">Join Us to Transform Vulnerability into Leadership</h2>
+        <h2 className="oa-display text-3xl font-extrabold tracking-tight sm:text-5xl">Join Us to Transform Lives and Build Brighter Futures</h2>
         <p className="mx-auto max-w-2xl text-lg leading-relaxed text-rose-100 sm:text-xl">
           Support programmes that forge sustained generational change—from rural classrooms to formal corporate offices. Partner as an employer,
           fund a cohort, or volunteer with us.

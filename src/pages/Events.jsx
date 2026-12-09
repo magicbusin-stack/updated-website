@@ -446,7 +446,7 @@ function ContactSection() {
                 <FadeUp delay={0.18}>
                     <div className="grid grid-cols-[repeat(auto-fit,minmax(90px,1fr))] gap-4 mt-14 max-w-lg mx-auto">
                         {[
-                            { num: "25+", label: "Years of events" },
+                            { num: "27", label: "Years of events" },
                             { num: "100+", label: "Events annually" },
                             { num: "1M+", label: "Lives impacted" },
                         ].map((s) => (

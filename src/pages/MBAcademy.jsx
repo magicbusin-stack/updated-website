@@ -311,7 +311,7 @@ export default function MBAcademy() {
                 image="/mb-academy/hero.png"
                 title="Magic Bus Academy"
                 subtitle="Learning on the go"
-                description="A virtual learning management system for Magic Bus staff and volunteers — interactive, mobile-first, and designed for capacity building at scale."
+                description="Magic Bus Academy is our virtual learning platform for staff and volunteers. It is interactive, built for mobile and designed to build capacity at scale, so our teams can keep learning wherever they work."
                 ctas={[
                     { href: "https://play.google.com/store/apps/details?id=co.courseplay.magicbus&hl=en_IN", label: "Download on Google Play", variant: "primary", showArrow: true },
                     { href: "#contact-academy", label: "Get in Touch" },

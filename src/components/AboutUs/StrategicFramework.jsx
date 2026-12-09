@@ -89,14 +89,14 @@ const StrategicFramework = () => {
             {/* Split Top Row */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1">
               <Card accent="#C026D3" className="border-t-4 border-fuchsia-500 h-full">
-                <h3 className="text-fuchsia-600 font-bold text-lg mb-2">Direct Delivery</h3>
+                <h3 className="text-fuchsia-600 font-bold text-lg mb-2">Magic Bus Staff-Led Model</h3>
                 <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
                   School-based, community embedded, programme delivered by Magic Bus staff.
                 </p>
               </Card>
 
               <Card accent="#C026D3" className="border-t-4 border-fuchsia-500 h-full">
-                <h3 className="text-fuchsia-600 font-bold text-lg mb-2">Govt. Partnership</h3>
+                <h3 className="text-fuchsia-600 font-bold text-lg mb-2">Government Partnership: System Strengthening Model</h3>
                 <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
                   School-based programme, leveraging teacher training for delivery of Life Skills Education.
                 </p>

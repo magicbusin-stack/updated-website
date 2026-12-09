@@ -215,9 +215,8 @@ export default function PartnerWithUs() {
             <h2 className="text-3xl md:text-5xl font-extrabold text-ink leading-tight">Thank You for Showing Interest!</h2>
             <div className="h-1.5 w-24 bg-brand-yellow rounded mx-auto mt-4 mb-7" />
             <p className="text-lg md:text-xl text-ink/85 leading-relaxed">
-              Magic Bus works with children and young people taking them on a journey from <strong>Childhood to Livelihood</strong> and out of poverty. You can help us
-              enable children to complete secondary education, delay their age of marriage, and skill young people to be in secure and stable employment — thereby
-              moving a generation out of poverty.
+              Magic Bus takes young people from <strong>childhood to livelihood</strong> and out of poverty. As a partner, you can help adolescents complete school and
+              help youth gain the skills to secure sustainable jobs.
             </p>
           </motion.div>
         </section>
@@ -341,8 +340,7 @@ export default function PartnerWithUs() {
         <section className="pb-6 bg-white">
           <div className="max-w-5xl mx-auto px-6 text-center">
             <motion.p variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true }} className="text-ink/85 text-lg md:text-xl leading-relaxed">
-              There are several ways to lend your support to our work. If you are interested in helping change young lives forever, you can collaborate with us. We would
-              love to hear from you to figure out the various opportunities through which we can work together.
+              There are many ways to support our work. If you want to help change young lives, we would love to hear from you and explore how we can work together.
             </motion.p>
           </div>
         </section>

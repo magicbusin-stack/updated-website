@@ -552,7 +552,7 @@ function Hero({ gift, setGift, formRef }) {
 
         <FadeUp className="lg:col-start-1 lg:self-start">
           <p className="max-w-xl text-lg leading-relaxed text-white/85 md:text-xl lg:mt-5">
-            Imagine a world where every young person has access to education and the opportunity to reach their full potential. This is the world that Magic Bus is striving to create. With your support, we can make this a reality.
+            Every young person deserves an education and the chance to reach their full potential. Magic Bus works to make this possible, taking children and young people from childhood to livelihood. With your support, we can reach more of them and help them build a better future.
           </p>
           <ul className="mt-6 grid max-w-xl gap-3 sm:grid-cols-2">
             {TRUST_POINTS.map(({ Icon, title, text }) => (

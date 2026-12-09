@@ -162,7 +162,7 @@ function IntroSection() {
                             A Culture Built on <span className="text-brand-red">Purpose</span>
                         </h2>
                         <p className="mt-5 text-lg text-[#1A1A1A]/80 leading-relaxed">
-                            At Magic Bus, we believe that work should be meaningful, energising, and human. Our workplace is our second home — one where curiosity is encouraged, integrity is non-negotiable, and people grow together while shaping something bigger than 'Self'.
+                            At Magic Bus, we believe work should be meaningful, energising and human. Our workplace is a second home, where curiosity is encouraged, integrity is non-negotiable and people grow together while shaping better futures for the children and young people we serve.
                         </p>
                         <p className="mt-4 text-lg text-[#1A1A1A]/80 leading-relaxed">
                             Every role at Magic Bus makes a difference and helps shape the organisation's direction. We empower our people to take ownership and create change that truly matters.
@@ -230,7 +230,7 @@ function IntroSection() {
 ══════════════════════════════════════════════════════════════ */
 const awards = [
     { img: "/ngo-images/award1.jpg", title: "Great Place to Work", sub: "Certified six consecutive years in a row" },
-    { img: "/ngo-images/award2.jpg", title: "India's Best NGOs to Work For", sub: "Recognised nationally for workplace excellence" },
+    { img: "/ngo-images/award2.jpg", title: "India's Best NGOs to Work For", sub: "Recognised nationally for five consecutive years" },
     { img: "/ngo-images/award3.jpg", title: "Best Employers Among Nation Builders", sub: "Honoured for meaningful contributions to society" },
 ];
 
@@ -248,7 +248,7 @@ function AwardsSection() {
                             Awards &amp; <span className="text-brand-yellow">Recognition</span>
                         </h2>
                         <p className="text-white/85 max-w-md leading-relaxed text-base">
-                            Consistent recognition for culture, employee wellbeing, and purposeful work.
+                            Magic Bus is consistently recognised for its culture, employee wellbeing and purposeful work. We have been certified as a Great Place to Work® for six consecutive years, and we are recognised nationally among India's Best NGOs to Work For for five consecutive years.
                         </p>
                     </div>
                 </FadeUp>
@@ -292,7 +292,7 @@ function AwardsSection() {
    SECTION 3 — GREAT PLACE TO WORK (alternating rows)
 ══════════════════════════════════════════════════════════════ */
 const gptw = [
-    { icon: Shield, title: "Safe &amp; Positive", desc: "Our people consistently affirm that Magic Bus provides a safe workplace that contributes to a positive working environment." },
+    { icon: Shield, title: "Safe &amp; Positive", desc: "Our people consistently describe Magic Bus as a safe, inclusive and positive place to work, where they can grow and do their best." },
     { icon: Heart, title: "Meaningful Work", desc: "Many share that their work holds special meaning beyond being just a job — a sense of purpose embedded in every role." },
     { icon: Users, title: "Inclusive Culture", desc: "By embracing different backgrounds, experiences, and viewpoints, everyone can contribute authentically and perform at their best." },
     { icon: CheckCircle, title: "Ethics &amp; Accountability", desc: "Fairness, transparency, and mutual respect guide how we operate and form the basis of trust-based relationships across the organisation." },
@@ -324,7 +324,7 @@ function GreatPlaceSection() {
                             to Work?
                         </h2>
                         <p className="mt-5 text-[#1A1A1A]/80 leading-relaxed text-lg md:text-xl">
-                            At Magic Bus, we are intentional about creating an environment where people feel respected, supported, and empowered to do meaningful work.
+                            At Magic Bus, we work deliberately to create an environment where people feel respected, supported and empowered to do meaningful work.
                         </p>
                     </FadeUp>
 
@@ -371,11 +371,11 @@ function GreatPlaceSection() {
    SECTION 4 — CORE VALUES (editorial strip layout)
 ══════════════════════════════════════════════════════════════ */
 const coreValues = [
-    { icon: Shield, color: "bg-brand-red", textColor: "text-white", title: "Integrity", desc: "Our strong and transparent systems ensure smooth operations, upholding trust." },
-    { icon: Heart, color: "bg-brand-blue", textColor: "text-white", title: "Passion", desc: "We follow a people-first approach and prioritise the well-being of our employees." },
-    { icon: Users, color: "bg-brand-magenta", textColor: "text-white", title: "Respect", desc: "Teams feel valued in our positive culture, celebrating diversity and collaboration." },
-    { icon: Lightbulb, color: "bg-brand-green", textColor: "text-brand-black", title: "Innovation", desc: "We are a technology-led organisation embracing change with agility." },
-    { icon: Star, color: "bg-brand-yellow", textColor: "text-brand-black", title: "Collaboration", desc: "With shared ideas, we achieve common goals and impact millions." },
+    { icon: Shield, color: "bg-brand-red", textColor: "text-white", title: "Integrity", desc: "Ethical practice, transparency and accountability across our programmes and operations." },
+    { icon: Heart, color: "bg-brand-blue", textColor: "text-white", title: "Passion", desc: "Our commitment to helping young people from underserved communities break out of poverty and build fulfilling lives." },
+    { icon: Users, color: "bg-brand-magenta", textColor: "text-white", title: "Respect", desc: "An inclusive, fair and supportive environment for our staff and the youth we serve." },
+    { icon: Lightbulb, color: "bg-brand-green", textColor: "text-brand-black", title: "Innovation", desc: "New approaches and continuous learning to improve life skills and livelihood outcomes." },
+    { icon: Star, color: "bg-brand-yellow", textColor: "text-brand-black", title: "Collaboration", desc: "Working with youth, families, communities, corporates and partners to create lasting impact." },
 ];
 
 function CoreValuesSection() {
@@ -389,7 +389,7 @@ function CoreValuesSection() {
                             Core Values <span className="text-brand-red">Defining</span> Our Work
                         </h2>
                         <p className="text-[#1A1A1A]/75 max-w-sm text-base leading-relaxed">
-                            Five values that guide every decision, every interaction, and every programme we run.
+                            Five values guide every decision, every interaction and every programme we run.
                         </p>
                     </div>
                 </FadeUp>
@@ -445,7 +445,7 @@ function WorkingHereSection() {
                             What Is It Like Working Here?
                         </h2>
                         <p className="mt-5 text-lg md:text-xl text-white/90 leading-relaxed">
-                            At Magic Bus, employees feel supported, inspired, and motivated in creating change that matters. Our teams bring passion and collaboration to every initiative.
+                            At Magic Bus, our people feel supported, inspired and motivated to create change that matters. Our teams bring passion and collaboration to every initiative, within a culture of ownership and empowerment. Flexible, purpose-driven ways of working give everyone the space to grow, take initiative and do their best work for the children and young people we serve.
                         </p>
 
                         <div className="mt-8 space-y-3">
@@ -534,7 +534,7 @@ function InvestSection() {
                             How We Invest in Our Employees
                         </h2>
                         <p className="text-lg text-[#1A1A1A]/80 leading-relaxed">
-                            Members of Magic Bus are encouraged to embrace continuous learning and grow with excellence. We support this through structured programmes and initiatives.
+                            At Magic Bus, we encourage our people to keep learning and to grow with excellence, and we back this with structured programmes and initiatives. Our Capability Development Programme builds the skills our teams need to lead, innovate and deliver greater impact, so that each person grows alongside the organisation.
                         </p>
                     </div>
                 </FadeUp>

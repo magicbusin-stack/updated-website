@@ -151,8 +151,8 @@ export default function WorkWithUs() {
         <HeroBanner
           badgeText="Join the Family"
           title="Work with Us"
-          subtitle="Transform lives, spread impact, and grow with a certified Great Place to Work."
-          description="Every step of the way, our driven and dedicated team ensures they strive to fulfil our mission. Be a part of the Magic!"
+          subtitle="Transform lives, create impact and grow with a certified Great Place to Work®."
+          description="Our driven and dedicated team works every day to fulfil our mission of taking young people from childhood to livelihood. Be a part of the magic."
           image="/ngo-images/6.jpeg"
           ctas={[
             { href: "#job-search", label: "Explore Opportunities", variant: "primary", showArrow: true },
@@ -184,7 +184,7 @@ export default function WorkWithUs() {
               {/* Right Column: Paragraph */}
               <div className="text-slate-600 text-base md:text-lg leading-relaxed font-light mt-2 space-y-6">
                 <p className="first-letter:text-5xl first-letter:font-extrabold first-letter:text-brand-red first-letter:mr-3 first-letter:float-left first-letter:h-12 font-medium">
-                  Magic Bus is a family and one of our biggest strengths is our people. Every step of the way, our driven and dedicated team ensures they strive to fulfil our mission and vision. We are guided by five strong values and this approach has enabled us to impact more than a million lives since 1999.
+                  Magic Bus is a family, and our people are one of our greatest strengths. Our team works with commitment every day to fulfil our mission and vision, guided by five values: passion, integrity, respect, innovation and collaboration. Together, they help us create lasting change for children and young people across India.
                 </p>
                 <p>
                   As a certified Great Place to Work, we offer a dynamic professional path built on respect, continuous learning, and direct social contribution. Discover how your skills can create sustainable livelihood transitions.
@@ -233,7 +233,7 @@ export default function WorkWithUs() {
                   type="submit"
                   className="w-full md:w-auto px-8 py-3.5 bg-brand-red hover:bg-slate-950 text-white font-black text-sm uppercase tracking-wider rounded-xl transition-all duration-300 shadow-md"
                 >
-                  Submit Search
+                  Search
                 </button>
               </form>
             </div>
@@ -246,10 +246,10 @@ export default function WorkWithUs() {
                     <Search className="w-8 h-8 text-slate-900" />
                   </span>
                   <h4 className="text-3xl md:text-4xl font-extrabold leading-tight text-slate-900">
-                    Find Your <span className="text-brand-red">Perfect Role</span>
+                    Find Your <span className="text-brand-red">Role</span>
                   </h4>
                   <p className="mt-4 max-w-xl mx-auto text-lg md:text-xl font-semibold leading-relaxed text-slate-700">
-                    Select a job profile and your preferred location above, then click <strong className="font-extrabold text-brand-red">Submit Search</strong> to explore career opportunities.
+                    Choose a job profile and your preferred location, then select <strong className="font-extrabold text-brand-red">Search</strong> to see open roles at Magic Bus.
                   </p>
                 </div>
               ) : (

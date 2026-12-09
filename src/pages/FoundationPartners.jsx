@@ -52,7 +52,7 @@ export default function FoundationPartners() {
           badgeText=""
           title="Working together for a better tomorrow."
           subtitle="Building collaborative ecosystems to expand child development and education"
-          description="Strategic foundations and institutions that support our mission by providing vital funding, capacity building, and program recognition."
+          description="Foundations and institutions support our mission with funding and capacity building, and their recognition of our programmes helps us connect with more young people."
           image="/ngo-images/partner-hero.jpg"
           ctas={[
             { href: "mailto:institutional@magicbusindia.org", label: "Connect With Us", variant: "primary", showArrow: true },
@@ -68,7 +68,7 @@ export default function FoundationPartners() {
               
               <div className="mx-auto mt-10 max-w-3xl space-y-6 text-[#1A1A1A]/90 text-lg md:text-xl leading-relaxed">
                 <p>
-                  Our work is significantly supported by our foundation and institution partners, who provide crucial assistance in various ways including funding, capacity-building support, networking, recognition and credibility. With their support, we are able to enhance our impact and fulfill our mission of creating positive change in the world.
+                  Our foundation and institutional partners support our work through funding, capacity building, networks and recognition. With their support, we strengthen our programmes and reach more young people across India.
                 </p>
               </div>
 

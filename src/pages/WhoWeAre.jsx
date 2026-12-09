@@ -80,7 +80,7 @@ function Hero() {
             image="/ngo-images/who-hero.jpg" imagePosition="50% 15%"
             title="Who We Are"
             subtitle="An NGO Trusted by Millions"
-            description="Helping young people from underserved communities complete their education, build life skills, and secure sustainable livelihoods — one life at a time, since 1999."
+            description="Discover how Magic Bus empowers adolescents and young people from underserved communities through education, life skills and employability training, helping them transition from school to work and build sustainable livelihoods. Since 1999, we have been creating pathways to a future beyond poverty."
             ctas={[
                 { to: "/donate", label: "Donate Now", variant: "primary", showArrow: true },
                 { to: "/annual-reports", label: "Read Annual Report", icon: FileText },
@@ -128,8 +128,8 @@ function Foundation() {
                         Helping Young People Move Out of Poverty
                     </h2>
                     <p className="mt-5 text-lg leading-8 text-[#4A4A48] sm:text-xl sm:leading-9">
-                        Magic Bus India Foundation is one of India's largest NGOs working in the areas of life skills education and employability skilling for young people living in underserved communities.
-                        The organisation supports adolescents to complete secondary education and equips youth to build sustainable livelihoods.
+                        Magic Bus India Foundation is one of India’s leading non-profit organisations working in life skills education, employability training and livelihoods. We support adolescents and young people from
+                        underserved communities, equipping them with the skills, confidence and opportunities to move from school to work and build sustainable futures beyond poverty.
                     </p>
                 </FadeUp>
 
@@ -231,17 +231,9 @@ function HistorySection() {
                                 <h3 className="wa-display mt-2 text-2xl font-bold leading-snug sm:text-[28px] sm:leading-9">From a Saturday Rugby Match to a National Movement</h3>
                                 <div className="mt-5 space-y-5 text-base leading-8 text-[#3A3A38] sm:text-lg sm:leading-9">
                                     <p>
-                                        In 1999, while playing rugby at Bombay Gymkhana, Matthew Spacie noticed a group of boys watching from outside and invited them to join. What began as a simple game soon became regular
-                                        coaching sessions. As a team, the boys grew in confidence and ambition. Many returned to school, pursued vocational courses, and began mentoring others in their community.
-                                    </p>
-                                    <p>
-                                        Seeing a larger gap, Matthew engaged these boys to bring more children into weekend activity camps. One such trip became the start of the "Magic Bus", offering adolescents a chance to
-                                        experience freedom, teamwork, and life skills education. Inspired by its impact, he left his corporate role to build the organisation full-time. What began with rugby soon expanded
-                                        into multiple sports, reaching many more young people.
-                                    </p>
-                                    <p>
-                                        With over 3300 employees to date, the Magic Bus family continues to grow in strength and number. With a presence spread across Nepal and Bangladesh, the organisation has grown
-                                        tremendously. However, our essence remains the same as it did on that first Saturday in 1999.
+                                        Magic Bus began in 1999 at Bombay Gymkhana when founder Matthew Spacie noticed a group of boys watching a rugby match from outside and invited them to join. What started as a simple sporting
+                                        interaction grew into a movement that uses sport and activity-based learning to build confidence, life skills and aspirations among young people from underserved communities. Over the years,
+                                        Magic Bus has evolved into a national organisation supporting young people on their journey from childhood to livelihood.
                                     </p>
                                 </div>
                             </div>
@@ -309,9 +301,8 @@ function Milestones() {
                     <Tag icon={Clapperboard} tone="forest">Our Milestones</Tag>
                     <h2 className="wa-display mt-4 text-3xl font-bold leading-tight sm:text-4xl lg:text-[40px] lg:leading-[48px]">Over Two Decades of Commitment</h2>
                     <p className="mt-5 text-lg leading-8 text-[#4A4A48] sm:text-xl sm:leading-9">
-                        Spanning more than two decades, our journey to shape the future of young India has been one defined by numerous milestones and achievements. What sets us apart is the spirit of hope,
-                        resilience, and determination that we have fostered. Magic Bus is built on the belief that every young person deserves a chance to live a fulfilling life, and we are proud of all that we
-                        have accomplished together. These are key moments that serve as a testament to our commitment to creating a brighter future for the next generation.
+                        Over two decades of empowering young people, our journey has been shaped by milestones that reflect our growing reach, evolving programmes and lasting impact. Each achievement represents
+                        our commitment to helping adolescents and youth from underserved communities build the skills, confidence and opportunities to shape a better future.
                     </p>
                 </FadeUp>
 

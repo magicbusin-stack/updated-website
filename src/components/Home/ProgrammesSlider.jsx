@@ -58,8 +58,7 @@ export default function ProgrammesSlider() {
         >
           <SectionHeading title="CORE PROGRAMMES" accent="PROGRAMMES" className="mb-6" />
           <motion.p variants={fadeUpSm} className="text-gray-600 text-lg md:text-xl max-w-3xl mx-auto">
-            Transforming lives through structured pathways from adolescence to
-            sustainable livelihoods.
+            Transforming lives through structured pathways from school to work.
           </motion.p>
         </motion.div>
 

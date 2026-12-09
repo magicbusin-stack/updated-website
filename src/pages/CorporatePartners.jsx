@@ -83,7 +83,7 @@ export default function CorporatePartners() {
           badgeText=""
           title="United to spread the magic."
           subtitle="Driving impact together through shared vision and commitment"
-          description="At Magic Bus, collaborations play an essential role in reaching out to children and young people. Together, we build resources, skills, and pathways out of poverty."
+          description="Together with our partners, we build pathways for young people to move out of poverty."
           image="/ngo-images/partner-hero.jpg"
           ctas={[
             { href: "mailto:csr@magicbusindia.org", label: "Partner with Us", variant: "primary", showArrow: true },
@@ -104,10 +104,7 @@ export default function CorporatePartners() {
               {/* Right Paragraphs Column */}
               <div className="lg:col-span-7 space-y-6 text-[#1A1A1A]/90 text-lg md:text-xl leading-relaxed">
                 <p>
-                  At Magic Bus, partnerships play an essential role in reaching out to children and making a positive impact in the world. Our Corporate partners provide us with the necessary support, resources, and expertise to make a real difference in the communities we serve. 
-                </p>
-                <p>
-                  Through these collaborations, we can amplify our message and reach new audiences, helping us to create a deeper impact in the communities we serve. We are grateful for the strong relationships we have built with our partners, both nationally and across the globe.
+                  At Magic Bus, partnerships are central to how we reach young people. Our corporate partners bring the funding, resources and expertise that help us scale our programmes and take young people from childhood to livelihood. Together, we turn shared values into lasting change for communities across India.
                 </p>
               </div>
 

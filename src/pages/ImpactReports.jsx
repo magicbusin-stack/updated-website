@@ -89,7 +89,7 @@ function ImpactReportsHero() {
           <h1 className="mt-4 text-4xl md:text-5xl lg:text-6xl font-heading font-extrabold leading-tight bg-gradient-to-r from-brand-red via-brand-yellow to-white bg-clip-text text-transparent">Measuring Real Impact</h1>
 
           <p className="mt-5 text-xl md:text-2xl text-white/90 leading-relaxed">
-            Our impact reports provide evidence-based insights into program effectiveness, beneficiary outcomes, and the measurable social change we create in communities across
+            Our impact reports present evidence on how our programmes perform, the outcomes children and young people achieve, and the change we create in communities across
             India.
           </p>
 
