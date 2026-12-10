@@ -70,7 +70,7 @@ const NAVIGATION_ITEMS = [
         title: "Livelihood Programme",
         path: "/livelihood-programme",
         items: [
-          { label: "Youth Skilling", path: "/youth-skilling-programme" },
+          { label: "Standard Skilling Program for Youth", path: "/youth-skilling-programme" },
           { label: "Connect With Work", path: "/connect-with-work" },
           { label: "Digital Skilling", path: "/digital-skilling" },
           { label: "Entrepreneurship Development", path: "/entrepreneurship-development-programme" },

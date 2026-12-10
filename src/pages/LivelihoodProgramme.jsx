@@ -648,11 +648,11 @@ export default function LivelihoodProgramme() {
                                 <p className="text-lg text-[#1A1A1A]/85 md:text-xl">For other enquiries related to this programme.</p>
                             </div>
                             <a
-                                href="mailto:info@magicbusindia.org"
+                                href="mailto:pdlivelihood@magicbusindia.org"
                                 className="relative mt-8 inline-flex w-fit max-w-full items-center gap-3 rounded-full bg-brand-red px-6 py-3 text-base font-bold text-white transition hover:bg-[#c41b20] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-red/30 md:text-lg"
                             >
                                 <Mail className="h-5 w-5 shrink-0" />
-                                <span className="break-all">info@magicbusindia.org</span>
+                                <span className="break-all">pdlivelihood@magicbusindia.org</span>
                                 <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
                             </a>
                         </_MOTION.div>

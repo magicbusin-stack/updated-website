@@ -12,7 +12,6 @@ import {
     Target,
     Briefcase,
     BookOpen,
-    Clock,
     Globe,
     Zap,
     Award,
@@ -29,7 +28,6 @@ import usePageMeta from "../hooks/usePageMeta";
 import usePhone from "../hooks/usePhone";
 import CountOnView from "../components/ui/CountOnView";
 import FrameworkWheel from "../components/programmes/FrameworkWheel";
-import SectorsCallout from "../components/programmes/SectorsCallout";
 import LogoMarquee from "../components/Corporate/LogoMarquee";
 import { YOUTH_FRAMEWORK } from "../components/programmes/frameworkWheelData";
 
@@ -120,7 +118,6 @@ const yspFaq = [
    SECTION 1 — ABOUT PROGRAMME
 ══════════════════════════════════════════════════════════════ */
 const aboutStats = [
-    { num: "8", unit: "Weeks", label: "Intensive Programme", accent: "text-brand-yellow", bar: "bg-brand-yellow" },
     { num: "2", unit: "Months", label: "Skilling Duration", accent: "text-brand-blue", bar: "bg-brand-blue" },
     { num: "Grey-Collar", unit: "Jobs", label: "Transitioning to", accent: "text-brand-red", bar: "bg-brand-red" },
     { num: "11", unit: "Academic credit", label: "Optional NCVET Certification", accent: "text-brand-green", bar: "bg-brand-green" },
@@ -197,13 +194,13 @@ function AboutSection() {
 ══════════════════════════════════════════════════════════════ */
 const programmeDetails = [
     {
-        icon: Clock,
-        stat: "8",
-        unit: "Weeks",
+        icon: BookOpen,
+        stat: "Experiential",
+        unit: "Learning",
         accentColor: "text-brand-yellow",
         barColor: "bg-brand-yellow",
-        title: "Intensive course",
-        desc: "A focused, time-bound, job-oriented curriculum that creates quick and effective pathways to employment for urban youth.",
+        title: "Experiential learning",
+        desc: "Participation and application-based delivery in a time-bound, job-oriented curriculum that creates quick and effective pathways to employment for urban youth.",
     },
     {
         icon: Globe,
@@ -347,7 +344,7 @@ const structureSteps = [
     },
     {
         label: "Training",
-        desc: "8-week NCVET approved intensive 21st Century Life & Employability skills programme",
+        desc: "Two-month NCVET approved intensive 21st Century Life & Employability skills programme",
         color: "bg-brand-green",
         numColor: "bg-brand-green",
         textColor: "text-white",
@@ -564,14 +561,6 @@ function SectorsSection() {
                     ))}
                 </div>
 
-                {/* Bottom callout */}
-                <FadeUp delay={0.2} className="mt-10">
-                    <SectorsCallout
-                        highlight="Youth are placed in entry-level grey-collar roles"
-                        rest="across ITeS, BFSI, and Retail, Logistics, and Tourism & Hospitality — sectors with high absorption and growth potential."
-                        sectors={sectors}
-                    />
-                </FadeUp>
             </div>
         </section>
     );
@@ -966,7 +955,7 @@ export default function YouthSkillingProgramme() {
     usePageMeta({
         title: "Youth Skilling Programme: Job Course After 12th | Magic Bus",
         description:
-            "Magic Bus Youth Skilling Programme: an 8-week employability skills course after 12th, with NCVET certification, up to 11 credits and job placement.",
+            "Magic Bus Youth Skilling Programme: a two-month employability skills course after 12th, with NCVET certification, up to 11 credits and job placement.",
     });
 
     return (
@@ -976,9 +965,9 @@ export default function YouthSkillingProgramme() {
             <HeroBanner
                 badgeText="Magic Bus India Foundation"
                 image="/youth-skilling.jpg"
-                title="Skilling for Undergraduates Programme"
+                title="Standard Skilling Program for Youth"
                 titleSizeClassName="text-[2.15rem] min-[400px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl"
-                subtitle="Connecting youth to livelihood opportunities through a job-oriented skilling course after 12th"
+                subtitle="Skilling for Undergraduates Program: connecting youth to livelihood opportunities through a job-oriented skilling course after 12th"
                 ctas={[
                     {
                         href: "#programme-structure",

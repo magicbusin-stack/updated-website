@@ -74,7 +74,7 @@ export default function Footer() {
 
             <p className="font-semibold text-white mt-4"><Link to="/livelihood-programme" className="hover:text-brand-yellow transition-colors">Livelihood Programme</Link></p>
             <ul className="space-y-2 mt-2">
-              <li><Link to="/youth-skilling-programme" className="font-medium hover:text-brand-yellow transition-colors">Standard Skilling</Link></li>
+              <li><Link to="/youth-skilling-programme" className="font-medium hover:text-brand-yellow transition-colors">Standard Skilling Program for Youth</Link></li>
               <li><Link to="/connect-with-work" className="font-medium hover:text-brand-yellow transition-colors">Connect With Work</Link></li>
               <li><Link to="/digital-skilling" className="font-medium hover:text-brand-yellow transition-colors">Digital Skilling</Link></li>
               <li><Link to="/entrepreneurship-development-programme" className="font-medium hover:text-brand-yellow transition-colors">Entrepreneurship Development</Link></li>

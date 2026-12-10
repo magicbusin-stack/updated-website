@@ -199,7 +199,7 @@ export const ROUTES = [
     path: "/youth-skilling-programme",
     title: "Youth Skilling Programme: Job Course After 12th | Magic Bus",
     description:
-      "Magic Bus Youth Skilling Programme: an 8-week employability skills course after 12th, with NCVET certification, up to 11 credits and job placement.",
+      "Magic Bus Youth Skilling Programme: a two-month employability skills course after 12th, with NCVET certification, up to 11 credits and job placement.",
     label: "Youth Skilling Programme",
     parent: "/livelihood-programme",
     related: ["/connect-with-work", "/digital-skilling", "/livelihood-programme", "/employment-partners"],
