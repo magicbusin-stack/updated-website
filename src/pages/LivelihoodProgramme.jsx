@@ -616,15 +616,15 @@ export default function LivelihoodProgramme() {
                                 For CSR Support for Youth Livelihood, Contact Us
                             </h2>
                             <div className="relative mt-6 border-l-4 border-brand-yellow pl-4">
-                                <p className="text-2xl font-extrabold text-white">Leena Rao</p>
-                                <p className="mt-1 text-lg text-white/85">Head – Programme and Partnerships</p>
+                                <p className="text-2xl font-extrabold text-white">Philip Mathew</p>
+                                <p className="mt-1 text-lg text-white/85">Senior Director - Livelihood</p>
                             </div>
                             <a
-                                href="mailto:leena.rao@magicbusindia.org"
+                                href="mailto:philip.mathew@magicbusindia.org"
                                 className="relative mt-8 inline-flex w-fit max-w-full items-center gap-3 rounded-full bg-brand-yellow px-6 py-3 text-base font-bold text-brand-black transition hover:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-yellow/40 md:text-lg"
                             >
                                 <Mail className="h-5 w-5 shrink-0" />
-                                <span className="break-all">leena.rao@magicbusindia.org</span>
+                                <span className="break-all">philip.mathew@magicbusindia.org</span>
                                 <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
                             </a>
                         </_MOTION.div>
