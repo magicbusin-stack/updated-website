@@ -152,7 +152,7 @@ function TeamCard({ member, index, variant = "light", onOpen }) {
                             {member.bio}
                         </p>
                     )}
-                    {member.fullBio && onOpen && (
+                    {(member.fullBio || member.bio) && onOpen && (
                         <ReadMoreButton onClick={() => onOpen(member)} />
                     )}
                 </div>
@@ -245,6 +245,30 @@ const featuredLeadership = [
     },
 ];
 
+function ModalPhoto({ leader }) {
+    const [failed, setFailed] = useState(false);
+    if (failed) {
+        return (
+            <div
+                className="flex h-full min-h-[300px] w-full items-center justify-center"
+                style={{ background: "linear-gradient(145deg, #E12228, #FF6B6B)" }}
+            >
+                <span className="select-none text-7xl font-extrabold text-white/90">{getInitials(leader.name)}</span>
+            </div>
+        );
+    }
+    return (
+        <img
+            loading="lazy"
+            decoding="async"
+            src={leader.image || leader.photo || toPhotoPath(leader.name)}
+            alt={leader.name}
+            onError={() => setFailed(true)}
+            className="h-full w-full object-cover object-top"
+        />
+    );
+}
+
 function LeadershipBioModal({ leader, isOpen, onClose }) {
     return (
         <AnimatePresence>
@@ -276,20 +300,7 @@ function LeadershipBioModal({ leader, isOpen, onClose }) {
                         </button>
                         <div className="grid grid-cols-1 lg:grid-cols-2">
                             <div className="relative min-h-[300px] lg:min-h-full">
-                                {leader.image || leader.photo ? (
-                                    <img loading="lazy" decoding="async"
-                                        src={leader.image || leader.photo}
-                                        alt={leader.name}
-                                        className="h-full w-full object-cover object-top"
-                                    />
-                                ) : (
-                                    <div
-                                        className="flex h-full min-h-[300px] w-full items-center justify-center"
-                                        style={{ background: "linear-gradient(145deg, #E12228, #FF6B6B)" }}
-                                    >
-                                        <span className="select-none text-7xl font-extrabold text-white/90">{getInitials(leader.name)}</span>
-                                    </div>
-                                )}
+                                <ModalPhoto leader={leader} />
                                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-6">
                                     <h3 className="text-3xl font-extrabold text-white">{leader.name}</h3>
                                     <p className="mt-1 text-sm font-semibold uppercase tracking-[0.12em] text-brand-yellow">
@@ -298,7 +309,7 @@ function LeadershipBioModal({ leader, isOpen, onClose }) {
                                 </div>
                             </div>
                             <div className="px-5 py-6 sm:px-8 sm:py-8">
-                                {leader.fullBio.map((paragraph) => (
+                                {(leader.fullBio || [leader.bio]).map((paragraph) => (
                                     <p key={paragraph} className="mb-4 text-base leading-relaxed text-[#1A1A1A]/80 last:mb-0">
                                         {paragraph}
                                     </p>
@@ -332,8 +343,8 @@ function LeadershipIntroSection({ onReadMore }) {
                             <Users className="w-6 h-6 text-brand-black" />
                         </div>
                         <div>
-                            <h2 className="text-2xl md:text-3xl font-extrabold text-[#1A1A1A]">Leadership</h2>
-                            <p className="mt-2 text-[#1A1A1A]/60 max-w-2xl leading-relaxed">
+                            <h2 className="text-4xl md:text-5xl font-extrabold text-[#1A1A1A] leading-tight">Leadership</h2>
+                            <p className="mt-4 text-lg md:text-xl text-[#1A1A1A]/85 max-w-2xl leading-relaxed">
                                 Magic Bus is fortunate to have some of the brightest minds from both the corporate and non-profit world working towards empowering and changing the lives of children.
                             </p>
                         </div>
@@ -448,10 +459,10 @@ function IndiaTeamSection({ onOpen }) {
             <div className="max-w-7xl mx-auto px-6 lg:px-12">
                 <FadeUp className="mb-12">
                     <SectionTag>India Team</SectionTag>
-                    <h2 className="text-3xl md:text-4xl font-extrabold text-[#1A1A1A] leading-tight">
+                    <h2 className="text-4xl md:text-5xl font-extrabold text-[#1A1A1A] leading-tight">
                         Leadership in India
                     </h2>
-                    <p className="mt-3 text-lg text-[#1A1A1A]/65 max-w-2xl leading-relaxed">
+                    <p className="mt-4 text-lg md:text-xl text-[#1A1A1A]/85 max-w-2xl leading-relaxed">
                         Our India leadership team drives our core programmes across adolescent
                         development, livelihood skilling, and organisational excellence.
                     </p>
@@ -468,7 +479,7 @@ function IndiaTeamSection({ onOpen }) {
 }
 
 /* REGION BLOCK */
-function RegionBlock({ code, country, members, startIndex }) {
+function RegionBlock({ code, country, members, startIndex, onOpen }) {
     return (
         <div className="mb-14 last:mb-0">
             <FadeUp className="mb-8 flex items-center gap-4 border-b border-white/20 pb-5">
@@ -491,6 +502,7 @@ function RegionBlock({ code, country, members, startIndex }) {
                         member={member}
                         index={startIndex + i}
                         variant="dark"
+                        onOpen={onOpen}
                     />
                 ))}
             </div>
@@ -499,7 +511,7 @@ function RegionBlock({ code, country, members, startIndex }) {
 }
 
 /* INTERNATIONAL TEAM */
-function InternationalTeamSection() {
+function InternationalTeamSection({ onOpen }) {
     return (
         <section className="py-20 bg-[#1A1A1A] relative overflow-hidden">
             <div className="pointer-events-none absolute top-0 right-0 w-96 h-96 rounded-full bg-brand-magenta/8 blur-3xl" />
@@ -525,9 +537,9 @@ function InternationalTeamSection() {
                     </div>
                 </FadeUp>
 
-                <RegionBlock code="UK" country="United Kingdom" members={internationalTeam.uk} startIndex={0} />
-                <RegionBlock code="US" country="United States" members={internationalTeam.usa} startIndex={2} />
-                <RegionBlock code="SG" country="Singapore" members={internationalTeam.singapore} startIndex={3} />
+                <RegionBlock code="UK" country="United Kingdom" members={internationalTeam.uk} startIndex={0} onOpen={onOpen} />
+                <RegionBlock code="US" country="United States" members={internationalTeam.usa} startIndex={2} onOpen={onOpen} />
+                <RegionBlock code="SG" country="Singapore" members={internationalTeam.singapore} startIndex={3} onOpen={onOpen} />
             </div>
         </section>
     );
@@ -594,7 +606,7 @@ export default function OurTeam() {
             <HeroSection />
             <LeadershipIntroSection onReadMore={setSelectedLeader} />
             <IndiaTeamSection onOpen={setSelectedLeader} />
-            <InternationalTeamSection />
+            <InternationalTeamSection onOpen={setSelectedLeader} />
             <JoinCTA />
             <LeadershipBioModal
                 leader={selectedLeader}
