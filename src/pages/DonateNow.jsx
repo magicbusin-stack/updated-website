@@ -180,8 +180,8 @@ function SelectField({ label, error, children, className = "", ...props }) {
 
 const STEPS = ["Your gift", "Your details", "Payment"];
 const PAY = [
-  { key: "card", label: "Card", Icon: CreditCard },
   { key: "upi", label: "UPI", Icon: Smartphone },
+  { key: "card", label: "Card", Icon: CreditCard },
   { key: "netbanking", label: "Net Banking", Icon: Landmark },
 ];
 
@@ -300,7 +300,6 @@ function DonationForm({ gift, setGift }) {
       <form onSubmit={submit} noValidate className="p-5 sm:px-7 sm:py-5">
         <div className="mb-3 flex items-center justify-between gap-3 border-b border-white/10 pb-3">
           <p className="whitespace-nowrap text-xs font-extrabold uppercase tracking-[0.08em] text-brand-yellow min-[360px]:text-sm sm:tracking-[0.16em]">Your donation</p>
-          <p className="whitespace-nowrap text-sm font-bold text-white/60">{step < 3 ? `Step ${step + 1} of 3` : "Done"}</p>
         </div>
         <Road step={step} onStop={goTo} />
 
@@ -550,6 +549,10 @@ function Hero({ gift, setGift, formRef }) {
           <DonationForm gift={gift} setGift={setGift} />
         </div>
 
+        <FadeUp delay={0.1} className="lg:col-start-1 lg:self-start">
+          <DonateVideo />
+        </FadeUp>
+
         <FadeUp className="lg:col-start-1 lg:self-start">
           <p className="max-w-xl text-lg leading-relaxed text-white/85 md:text-xl lg:mt-5">
             Every young person deserves an education and the chance to reach their full potential. Magic Bus works to make this possible, taking children and young people from childhood to livelihood. With your support, we can reach more of them and help them build a better future.
@@ -644,7 +647,7 @@ function Supports() {
   );
 }
 
-function Why({ onDonate }) {
+function DonateVideo() {
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const watching = useInView(videoRef, { margin: "-80px" });
@@ -675,9 +678,7 @@ function Why({ onDonate }) {
   };
 
   return (
-    <section className="border-b border-white/10 bg-[#171717] py-14 sm:py-20">
-      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-5 lg:grid-cols-2 lg:px-12">
-        <FadeUp>
+    <div className="w-full">
           <div className="relative aspect-video overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl">
             <video
               ref={videoRef}
@@ -699,7 +700,14 @@ function Why({ onDonate }) {
               <Maximize className="h-5 w-5" />
             </button>
           </div>
-        </FadeUp>
+    </div>
+  );
+}
+
+function Why({ onDonate }) {
+  return (
+    <section className="border-b border-white/10 bg-[#171717] py-14 sm:py-20">
+      <div className="mx-auto max-w-3xl px-5 lg:px-12">
         <FadeUp delay={0.1}>
           <h2 className="text-3xl font-extrabold leading-tight text-white md:text-5xl">
             Why Your <span className="text-brand-yellow">Donation Matters</span>

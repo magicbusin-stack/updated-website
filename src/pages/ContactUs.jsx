@@ -35,8 +35,7 @@ const CONTACT_CARDS = [
     title: "Headquarters",
     subtitle: "Magic Bus India Foundation",
     details: [
-      { text: "3rd Floor, Reliable Plaza, Thane Belapur Road, Airoli, Navi Mumbai – 400708" },
-      { text: "Mon–Fri 09:00 – 18:00" },
+      { text: "Magic Bus India Foundation - Headquarters, 3rd Floor, Reliable Plaza, Thane Belapur Road, Airoli, Navi Mumbai - 400708" },
     ],
     accent: "bg-brand-yellow/10 border-brand-yellow/30",
   },
@@ -80,38 +79,58 @@ const CONTACT_CARDS = [
 */
 const OFFICES = [
   {
-    id: "mumbai-hq",
-    title: "Mumbai HQ (Airoli)",
-    lat: 19.159635382062607,
-    lng: 73.003827, // slightly adjusted center
-    address:
-      "Magic Bus India Foundation\n3rd Floor, Reliable Plaza\nThane Belapur Road, Airoli\nNavi Mumbai – 400708",
-    phone: "022 62434848",
-    hours: "Mon–Fri 09:00 – 18:00",
+    id: "hq",
+    title: "Magic Bus India Foundation - Headquarters",
+    address: "3rd Floor, Reliable Plaza,\nThane Belapur Road,\nAiroli, Navi Mumbai - 400708",
+    phones: ["022 62434848", "8976720830"],
+    email: "info@magicbusindia.org",
+    mapQuery: "Magic Bus India Foundation, 3rd Floor, Reliable Plaza, Thane Belapur Road, Airoli, Navi Mumbai 400708",
   },
   {
-    id: "thane-office",
-    title: "Thane Office",
-    lat: 19.2183,
-    lng: 72.9781,
-    address: "Thane Office\nSample address line\nThane, Mumbai",
-    phone: "022 61234567",
-    hours: "Mon–Fri 09:30 – 17:30",
+    id: "north",
+    title: "Delhi/NCR - North Regional Office",
+    address: "B-13, Third Floor,\nSector 2, Noida,\nUttar Pradesh - 201 301",
+    phones: ["0120 4787400"],
+    email: "info@magicbusindia.org",
+    mapQuery: "B-13 Third Floor Sector 2 Noida Uttar Pradesh 201301",
   },
   {
-    id: "mumbai-south",
-    title: "Mumbai South",
-    lat: 18.9388,
-    lng: 72.8356,
-    address: "Mumbai South Office\nSample address line\nMumbai",
-    phone: "022 60000000",
-    hours: "Mon–Fri 10:00 – 17:00",
+    id: "south",
+    title: "Hyderabad - South Regional Office",
+    address: "#317, 3rd Floor, Maheshwari Chambers,\n6-3-650/317/A, Somjiguda,\nHyderabad - 500 082",
+    phones: ["+91 98850 70526"],
+    email: "info@magicbusindia.org",
+    mapQuery: "Maheshwari Chambers 6-3-650/317/A Somjiguda Hyderabad 500082",
+  },
+  {
+    id: "west",
+    title: "Mumbai - West Regional Office",
+    address: "6th Floor, Dheeraj Kawal,\nAbove HDFC Bank, LBS Marg,\nVikhroli (W), Mumbai - 400079",
+    phones: ["022 6852 9696"],
+    email: "info@magicbusindia.org",
+    mapQuery: "Dheeraj Kawal LBS Marg Vikhroli West Mumbai 400079",
+  },
+  {
+    id: "east",
+    title: "Kolkata - East Regional Office",
+    address: "4th Floor, P-179, Sector-A, Metropolitan\nCo-operative Housing Society ltd., Canal South Road,\nP.S.- Pragati Maidan, Kolkata - 700 105",
+    phones: ["033 40049733", "+91 98303 63038"],
+    email: "info@magicbusindia.org",
+    mapQuery: "P-179 Sector-A Metropolitan Co-operative Housing Society Canal South Road Kolkata 700105",
+  },
+  {
+    id: "centre",
+    title: "Centre for Learning & Development",
+    address: "Village Aasrewadi at Post Chowk, Taluka Khalapur,\nDistrict Raigad, Maharashtra - 410 206",
+    phones: ["810 810 1152"],
+    email: "centre@magicbusindia.org",
+    mapQuery: "Village Aasrewadi Post Chowk Taluka Khalapur District Raigad Maharashtra 410206",
   },
 ];
 
-/* Helper to build Google Maps embed url centered on lat/lng */
-const buildMapSrc = (lat, lng, zoom = 14) =>
-  `https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d0!2d${lng}!3d${lat}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1706709912234`;
+/* Google Maps embed centred on a place search (no API key needed) */
+const buildMapSrc = (query) =>
+  `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
 
 /* ---------------- Contact Form (with conditional fields) ---------------- */
 function ContactForm({ onSuccess }) {
@@ -444,9 +463,8 @@ function BranchLocator() {
                   <div className="font-semibold text-ink">{office.title}</div>
                   <div className="text-sm text-ink/70">{office.address.split("\n")[0]}</div>
                 </div>
-                <div className="text-sm text-ink/60">{office.hours}</div>
               </div>
-              <div className="text-sm text-ink/80 mt-2">{office.phone}</div>
+              <div className="text-sm text-ink/80 mt-2">{office.phones.join(" · ")}</div>
             </button>
           ))}
         </div>
@@ -455,8 +473,15 @@ function BranchLocator() {
         <div className="mt-6 pt-4 text-sm text-ink/80">
           <div className="font-semibold">{activeOffice.title}</div>
           <pre className="whitespace-pre-wrap text-sm mt-2">{activeOffice.address}</pre>
-          <div className="mt-2">Phone: <a href={`tel:${activeOffice.phone}`} className="text-brand-red">{activeOffice.phone}</a></div>
-          <div className="mt-1">Hours: {activeOffice.hours}</div>
+          <div className="mt-2">
+            Phone: {activeOffice.phones.map((p, i) => (
+              <span key={p}>
+                {i > 0 && " · "}
+                <a href={`tel:${p.replace(/\s/g, "")}`} className="text-brand-red">{p}</a>
+              </span>
+            ))}
+          </div>
+          <div className="mt-1">Email: <a href={`mailto:${activeOffice.email}`} className="text-brand-red">{activeOffice.email}</a></div>
           <a
             href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(activeOffice.title + " " + activeOffice.address)}`}
             target="_blank"
@@ -472,7 +497,7 @@ function BranchLocator() {
       <div className="lg:col-span-4 rounded-2xl overflow-hidden shadow-lg border border-slate-200">
         <iframe
           title="Magic Bus offices map"
-          src={buildMapSrc(activeOffice.lat, activeOffice.lng)}
+          src={buildMapSrc(activeOffice.mapQuery)}
           width="100%"
           height="100%"
           className="w-full h-[400px] lg:h-full"
@@ -480,6 +505,67 @@ function BranchLocator() {
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         />
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- Global entities (from the contact details file) ---------------- */
+const GLOBAL_ENTITIES = [
+  {
+    title: "Magic Bus Foundation - Global",
+    note: "Magic Bus Global is a charity established as a Private company limited by guarantee. Company Number - 9925236 which was incorporated on 21 December 2015.",
+    address: "Cawley Priory, South Pallant, Chichester, PO19 1SY",
+    email: "matthew@magicbusindia.org",
+  },
+  {
+    title: "Magic Bus Foundation - UK",
+    note: "Magic Bus UK is a charity established as a company limited by guarantee. Company Number - 6580717 which was incorporated on 30 April 2008.",
+    address: "Cawley Priory, South Pallant, Chichester, PO19 1SY. England",
+    phone: "+44 7395 586181",
+    email: "info@magicbusuk.org",
+    web: "www.magicbusuk.org",
+  },
+  {
+    title: "Magic Bus Foundation - Germany",
+    address: "C/o CMS Hasche Sigle Partnerschaft von Rechtsanwälten und Steuerberatern mbB, Nymphenburger Str. 12, 80333 München",
+    phone: "+49 15160303538",
+    email: "info@magicbusgermany.org",
+    web: "www.magicbusgermany.org",
+  },
+  {
+    title: "Magic Bus Foundation - USA",
+    note: "Magic Bus USA was formed in 2010 as a 501 (c) (3) nonprofit entity.",
+    address: "1080 Eldridge PKWY STE 1150, Houston, Texas 77077",
+    phone: "+49 1516 0303538",
+    email: "info@magicbususa.org",
+    web: "www.magicbususa.org",
+  },
+  {
+    title: "Magic Bus Foundation - Singapore",
+    note: "Magic Bus Limited (Company Registration No: 201219058G) is domiciled in Singapore. It is a public company limited by guarantee.",
+    address: "1 Robinson Road, #17-00 AIA Tower, Singapore 048542",
+    email: "purnima.kamath@magicbus.org",
+  },
+];
+
+function GlobalEntities() {
+  return (
+    <div className="mt-12">
+      <h3 className="text-2xl font-bold text-ink mb-6">Magic Bus Global Entities</h3>
+      <div className="grid gap-6 md:grid-cols-2">
+        {GLOBAL_ENTITIES.map((g) => (
+          <div key={g.title} className="rounded-2xl bg-white p-6 shadow-md border border-slate-200">
+            <div className="font-semibold text-ink">{g.title}</div>
+            {g.note && <p className="mt-2 text-sm text-ink/70">{g.note}</p>}
+            <p className="mt-3 text-sm text-ink/80">{g.address}</p>
+            <div className="mt-3 space-y-1 text-sm">
+              {g.phone && <div>Phone: {g.phone}</div>}
+              <div>Email: <a href={`mailto:${g.email}`} className="text-brand-red">{g.email}</a></div>
+              {g.web && <div>Web: <a href={`http://${g.web}`} target="_blank" rel="noopener noreferrer" className="text-brand-red">{g.web}</a></div>}
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -500,6 +586,8 @@ function ContactSection() {
 
         {/* Map / Locator */}
         <BranchLocator />
+
+        <GlobalEntities />
 
         {/* Contact form + CTA */}
         <div className="mt-16 gap-8 items-start">
