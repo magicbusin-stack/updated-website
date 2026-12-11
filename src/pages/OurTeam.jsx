@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "framer-motion";
-import { Globe, Users, ArrowRight, MapPin, ChevronDown } from "lucide-react";
+import { Globe, Users, ArrowRight, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import Layout from "../components/Layout";
 import { indiaTeam } from "../data/indiaTeam";
@@ -167,88 +167,6 @@ function TeamCard({ member, index, variant = "light", onOpen }) {
     );
 }
 
-/* ─────────────────────────── PHONE LIST ───────────────────────────
-   On phones the full photo cards make this page extremely long (25 people). Phones get a compact list instead:
-   one row per person (photo, name, role). Tap a row to open that person's bio; tap again to close.
-   Long lists show the first few and a "Show all" button. Tablets and desktops keep the photo cards. */
-function TeamAvatar({ member, index }) {
-    const [imgError, setImgError] = useState(false);
-    const [from, to] = GRADIENTS[index % GRADIENTS.length];
-    const photoSrc = member.photo || toPhotoPath(member.name);
-    return (
-        <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full" style={imgError ? { background: `linear-gradient(145deg, ${from}, ${to})` } : undefined}>
-            {!imgError ? (
-                <img loading="lazy" decoding="async" src={photoSrc} alt="" className="h-full w-full object-cover object-top" onError={() => setImgError(true)} />
-            ) : (
-                <span className="select-none text-xl font-extrabold text-white/90">{getInitials(member.name)}</span>
-            )}
-        </span>
-    );
-}
-
-function MobileTeamList({ members, startIndex = 0, variant = "light", onOpen, initialCount }) {
-    const dark = variant === "dark";
-    const [openName, setOpenName] = useState(null);
-    const [showAll, setShowAll] = useState(!initialCount || members.length <= initialCount);
-    const visible = showAll ? members : members.slice(0, initialCount);
-
-    return (
-        <div className="sm:hidden">
-            <ul className="space-y-3">
-                {visible.map((m, i) => {
-                    const isOpen = openName === m.name;
-                    const panelId = `team-bio-${startIndex + i}`;
-                    return (
-                        <li key={m.name} className={`overflow-hidden rounded-2xl border ${dark ? "border-white/10 bg-white/5" : "border-gray-200 bg-white"}`}>
-                            <button
-                                type="button"
-                                onClick={() => setOpenName(isOpen ? null : m.name)}
-                                aria-expanded={isOpen}
-                                aria-controls={panelId}
-                                className="flex w-full items-center gap-4 p-4 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-brand-yellow"
-                            >
-                                <TeamAvatar member={m} index={startIndex + i} />
-                                <span className="min-w-0 flex-1">
-                                    <span className={`block text-lg font-bold leading-snug ${dark ? "text-white" : "text-[#1A1A1A]"}`}>{m.name}</span>
-                                    <span className={`mt-0.5 block text-base font-semibold leading-snug ${dark ? "text-brand-yellow" : "text-brand-red"}`}>{m.role}</span>
-                                </span>
-                                <ChevronDown className={`h-6 w-6 shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180" : ""} ${dark ? "text-white/70" : "text-[#1A1A1A]/60"}`} aria-hidden="true" />
-                            </button>
-                            <AnimatePresence initial={false}>
-                                {isOpen && (
-                                    <motion.div
-                                        id={panelId}
-                                        initial={{ height: 0, opacity: 0 }}
-                                        animate={{ height: "auto", opacity: 1 }}
-                                        exit={{ height: 0, opacity: 0 }}
-                                        transition={{ duration: 0.3, ease: EASE }}
-                                        className="overflow-hidden"
-                                    >
-                                        <div className={`border-t px-4 pb-4 pt-3 ${dark ? "border-white/10" : "border-gray-100"}`}>
-                                            {m.bio && <p className={`text-base leading-relaxed ${dark ? "text-white/80" : "text-[#1A1A1A]/80"}`}>{m.bio}</p>}
-                                            {m.fullBio && onOpen && <ReadMoreButton onClick={() => onOpen(m)} className="mt-4" />}
-                                        </div>
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
-                        </li>
-                    );
-                })}
-            </ul>
-
-            {!showAll && (
-                <button
-                    type="button"
-                    onClick={() => setShowAll(true)}
-                    className="mt-4 flex w-full items-center justify-center gap-2 rounded-full border-2 border-brand-red bg-white px-6 py-3 text-base font-bold text-brand-red transition hover:bg-brand-red hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-yellow"
-                >
-                    Show all {members.length} leaders
-                    <ChevronDown className="h-5 w-5" aria-hidden="true" />
-                </button>
-            )}
-        </div>
-    );
-}
 
 /* ─────────────────────────── DATA ─────────────────────────── */
 const internationalTeam = {
@@ -257,41 +175,33 @@ const internationalTeam = {
             name: "Tijana Milosevic",
             role: "Executive Director – Magic Bus UK",
             location: "United Kingdom",
+            photo: "/team/tijana-milosevic.jpg",
             bio: "Brings nearly two decades of experience across corporate and non-profit sectors, including fundraising leadership, organisational strategy, donor engagement, and building high-performing teams.",
-        },
-        {
-            name: "Caroline Gellatly",
-            role: "Executive Director – Magic Bus UK",
-            location: "United Kingdom",
-            bio: "Background in philanthropy with previous roles at the University of Cambridge, London Business School, Prostate Cancer UK, and London's Air Ambulance Charity.",
         },
     ],
     usa: [
         {
-            name: "Sarah Currid",
-            role: "Executive Director – Magic Bus USA",
+            name: "Marc Nicholson",
+            role: "Chief Executive Officer – Magic Bus USA",
             location: "United States",
-            bio: "Purpose-driven leader with over 10 years of experience in the social impact sector, focused on partnerships addressing education inequity, workforce development, and youth achievement.",
+            photo: "/team/marc-nicholson.png",
+            bio: "Marc Nicholson is the CEO of Magic Bus USA, where he leads the organization's work across the United States. Magic Bus helps millions of young people in India move from childhood to livelihood by equipping them with the education, life skills and confidence to build meaningful careers. Before joining Magic Bus, Marc spent a decade founding and building 1880, the acclaimed private members' club in Singapore, which became one of Asia's most influential communities, bringing together entrepreneurs, investors, creatives, policymakers and changemakers through hundreds of conversations and events exploring the ideas shaping our world. Originally from Montreal, Marc holds degrees in International Relations, International Law, and Social Justice and Human Rights, and an MBA from London Business School. His career has spanned international development, entrepreneurship and social impact, including work in Indonesia and Cyprus, before spending twenty-five years building businesses and communities in Singapore. Marc believes that the most transformative ideas emerge when people from different worlds come together with curiosity, generosity and a shared sense of purpose.",
         },
     ],
     singapore: [
         {
-            name: "Sakaya Johns Rani",
-            role: "Senior Leader – Singapore",
+            name: "Shubhra Jyotsna Sarma",
+            role: "Executive Director – Magic Bus Limited",
             location: "Singapore",
-            bio: "Seasoned corporate leader with over 25 years of strategic leadership experience across diverse sectors.",
+            photo: "/team/shubhra-jyotsna-sarma.png",
+            bio: "Shubhra brings 15+ years of non-profit leadership across fundraising, partnerships, programmes, and advocacy in India and Singapore. Most recently, she led Fundraising & Partnerships at the Breast Cancer Foundation, Singapore, driving multi-channel campaigns and flagship events, while concurrently heading Programmes & Services for the organisation. Earlier, she built strategic partnerships at United Women Singapore and contributed to education advocacy and marketing communications at the Azim Premji Foundation, India. Shubhra's career began in brand communications with leading advertising agencies in India, including work on the country's first national AIDS awareness campaign — an early grounding in using storytelling for social impact that continues to shape her approach today. A committed and passionate advocate for women's empowerment, children's education, and health equity, Shubhra has also volunteered extensively with organisations supporting migrant workers, underprivileged women, and children affected by cancer. Shubhra holds a Bachelor's (Honours) in Economics from Lady Shri Ram College, Delhi University, and is certified in Philanthropy & Social Impact.",
         },
         {
             name: "Shweta Vaidya",
-            role: "Senior Leader – Singapore",
+            role: "",
             location: "Singapore",
-            bio: "Brings 18 years of corporate experience, including extensive work with DuPont across Asia Pacific.",
-        },
-        {
-            name: "Purnima Kamath",
-            role: "Head – Partnerships & Fund Raising (Singapore)",
-            location: "Singapore",
-            bio: "Over 25 years of experience in marketing, sales, media, e-commerce, integrated communications, and event management across Asia Pacific.",
+            photo: "/team/shweta-vaidya.webp",
+            bio: "Shweta brings 18 years of corporate experience, most of it with DuPont, where she focused on customer engagement, stakeholder management, and building trusted relationships across global teams. Her strength lies in creating connections that drive lasting value and collaboration. Since her days at DuPont, Shweta has been an advocate for girl child education, supporting initiatives that promote equal opportunities for girls to learn and thrive. At Magic Bus Singapore, she volunteers her time to strengthen donor engagement, streamline CRM and data systems, and support the broader vision of empowering young people with the skills and opportunities to break the cycle of poverty.",
         },
     ],
 };
@@ -547,9 +457,7 @@ function IndiaTeamSection({ onOpen }) {
                     </p>
                 </FadeUp>
 
-                {/* Phones: a short tap-to-open list. Tablet and desktop: the photo cards. */}
-                <MobileTeamList members={indiaTeam} variant="light" onOpen={onOpen} initialCount={6} />
-                <div className="hidden sm:grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     {indiaTeam.map((member, i) => (
                         <TeamCard key={member.name} member={member} index={i} variant="light" onOpen={onOpen} />
                     ))}
@@ -576,8 +484,7 @@ function RegionBlock({ code, country, members, startIndex }) {
                 </div>
             </FadeUp>
 
-            <MobileTeamList members={members} startIndex={startIndex} variant="dark" />
-            <div className="hidden sm:grid grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {members.map((member, i) => (
                     <TeamCard
                         key={member.name}

@@ -59,7 +59,7 @@ export const boardMembers = {
     "Kalpana Morparia": {
         name: "Kalpana Morparia",
         role: "",
-        photo: "/board-of-directors/kalpana-morparia.jpg",
+        photo: "/board-of-directors/kalpana-morparia.png",
         bio: [
             "Kalpana was Former Chairman of JPMorgan, South and Southeast Asia. Kalpana was also a member of JPMorgan’s Asia Pacific Management Committee.",
             "Kalpana serves as an Independent Director on the Boards of HSBC Holdings PLC, Philip Morris International Inc, Cult.Fit Limited and The Great Eastern Shipping Co. Ltd.",
@@ -80,7 +80,7 @@ export const boardMembers = {
     "Rajeev Dubey": {
         name: "Rajeev Dubey",
         role: "",
-        photo: "/board-of-directors/rajeev-dubey.jpg",
+        photo: "/board-of-directors/rajeev-dubey.webp",
         bio: [
             "Rajeev Dubey has recently retired from the Chairmanship of three Mahindra Companies (Mahindra First Choice Wheels, Mahindra Insurance Brokers and Mahindra Steel Service Centre) and from the Governing Body of the International Labour Organization (ILO), Geneva where he was also the Employers’ Vice President of the Asia Region.",
             "He was earlier the Group President (HR & Corporate Services) & CEO (After-Market Sector), Member of the Group Executive Board, Mahindra & Mahindra Ltd. till 1st April, 2020.",
@@ -157,7 +157,7 @@ export const boardMembers = {
     "Matthew Spacie": {
         name: "Matthew Spacie",
         role: "",
-        photo: "/board-of-directors/matthew-spacie.jpg",
+        photo: "/board-of-directors/matthew-spacie.png",
         bio: [
             "Formerly Chief Operating Officer of Cox and Kings and Founder of Cleartrip.com, Matthew comes with an extensive experience in senior positions in the corporate sector and an intuitive understanding of the needs of children and youth in India.",
             "In 1999, Matthew established Magic Bus, and he has grown the organization from an informal, volunteer-led activity for disadvantaged children, into a leading organization working in the area of mentoring some of India’s poorest children and young people from education to livelihood.",

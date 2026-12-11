@@ -42,6 +42,7 @@ export const indiaTeam = [
     },
     {
         name: "Karam Hussain Rizvi (Aashiq Rizvi)",
+        photo: "/team/karam-hussain-rizvi.jpg",
         role: "Director, Government Partnerships",
         bio: "With over 23 years of experience in the development sector, Aashiq's journey began as a rugby player and volunteer during the early years of Magic Bus before joining the organisation as a Youth Mentor.",
         fullBio: [
@@ -64,6 +65,7 @@ export const indiaTeam = [
     },
     {
         name: "Kedarprasad Lathkar",
+        photo: "/team/kedarprasad-lathkar.webp",
         role: "Chief Financial Officer",
         bio: "A rank-holder Chartered Accountant, Kedarprasad brings over 25 years of experience in finance, compliance, and business leadership, including more than 18 years in senior leadership roles.",
         fullBio: [
@@ -92,20 +94,12 @@ export const indiaTeam = [
     },
     {
         name: "Pratyush Das",
+        photo: "/team/pratyush-das.webp",
         role: "Regional Director - North",
         bio: "Pratyush has more than 25 years of experience of working across domains of Corporate Social Responsibility, Humanitarian and Development Programs in national/ international, and multi-context program environment. He has expertise in program management, operations (large-scale), planning and strategy, knowledge management and governance. He has previously worked in various roles/profiles with American India Foundation, Coca Cola India Pvt Ltd, World Vision and a USAID supported project GLOWs.",
         fullBio: [
             "Pratyush has more than 25 years of experience of working across domains of Corporate Social Responsibility, Humanitarian and Development Programs in national/ international, and multi-context program environment. He has expertise in program management, operations (large-scale), planning and strategy, knowledge management and governance. He has previously worked in various roles/profiles with American India Foundation, Coca Cola India Pvt Ltd, World Vision and a USAID supported project GLOWs.",
             "He is a B. Com Graduate from Utkal University, MA from Barkatulla University and has a Certificate in 'Program in Humanitarian Services' from Melbourne University",
-        ],
-    },
-    {
-        name: "Preetha Bhakta",
-        role: "Director – Programme Development",
-        bio: "Preetha is Ph.D. in Educational Psychology, Bangalore University. Other than this she has done her PG diploma in Child Rights School and Classroom Management from Lund University, Sweden. She has more than 30 years of rich experience in curriculum & content development, designing large scale sustainable remedial program, large scale training plan, modules and material , teaching and learning aids, tablet based learning plans and content and development of M&E tools.",
-        fullBio: [
-            "Preetha is Ph.D. in Educational Psychology, Bangalore University. Other than this she has done her PG diploma in Child Rights School and Classroom Management from Lund University, Sweden. She has more than 30 years of rich experience in curriculum & content development, designing large scale sustainable remedial program, large scale training plan, modules and material , teaching and learning aids, tablet based learning plans and content and development of M&E tools.",
-            "Preetha's recent employment was with Janyaa Foundation, as CEO. She has worked with organizations like Center for Science of Student Learning and Naandi Foundation where she conceptualized and strategized Naandi's educational portfolio. Under her assignment with Nanhi Kali she strategized multi grade and mono grade remedial learning methodology and Liaison and finalized technology based learning program. Prior to these, she worked with National institute of Public Cooperation and Child Development, The Concerned for Working Children (CWC), Dr. Reddy Foundation for Human and Social Development etc.",
         ],
     },
     {
@@ -129,6 +123,7 @@ export const indiaTeam = [
     },
     {
         name: "Rajesh Sunder Srinivas",
+        photo: "/team/rajesh-sunder-srinivas.webp",
         role: "Chief Sustainability Officer",
         bio: "Rajesh holds a Bachelor of Engineering in Electrical & Electronics from Madurai Kamaraj University & Diploma in Management. With nearly 30 years of professional experience, Rajesh brings a deep understanding of both the social and corporate sectors. Over the past six years, he has concentrated on social sector fundraising across diverse streams, driving impactful partnerships and initiatives.",
         fullBio: [
@@ -146,6 +141,7 @@ export const indiaTeam = [
     },
     {
         name: "Dr. Subhomoy Bhaduri",
+        photo: "/team/dr-subhomoy-bhaduri.jpg",
         role: "Director – Capacity building and Collaboration",
         bio: "Dr. Subhomoy Bhaduri holds a PhD in Physical Education and Sport Science from the University of Mumbai. His academic grounding in Sports Sociology shapes his perspective and work in Magic Bus at the intersection of Sport for Development, life skills education, youth development, government systems and institutional capacity building. He is a Certified Trainer by Dale Carnegie.",
         fullBio: [
