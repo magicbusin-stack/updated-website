@@ -2,9 +2,6 @@ import { useState } from "react";
 import { Instagram, Linkedin, Youtube, Facebook, Twitter, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const HQ_MAP_SRC =
-  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3768.5856320276266!2d72.9996302!3d19.169607199999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7ce8cb8205a6d%3A0x3ecdf1de6f56b8c2!2sMagic%20Bus%20India%20Foundation!5e0!3m2!1sen!2sin!4v1796985211318!5m2!1sen!2sin";
-
 const SOCIALS = [
   { label: "Instagram", href: "https://www.instagram.com/magic.bus/", Icon: Instagram },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/magic-bus", Icon: Linkedin },
@@ -189,18 +186,6 @@ export default function Footer() {
 
             <p className="mb-1">Phone: 022 62434848</p>
             <p className="mb-3">Email: info@magicbusindia.org</p>
-
-            <iframe
-              title="Magic Bus India Foundation headquarters map"
-              src={HQ_MAP_SRC}
-              width="100%"
-              height="200"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="mb-4 rounded-lg"
-            />
 
             <div className="flex flex-wrap gap-4 mb-5">
               {SOCIALS.map(({ label, href, Icon }) => (

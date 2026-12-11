@@ -5,7 +5,7 @@ import Layout from "../components/Layout";
 import FAQSection from "../components/Home/FAQSectiom";
 import { contactFAQ } from "../components/Home/faqItems";
 import FaqSchema from "../components/seo/FaqSchema";
-import { Users, Briefcase, HelpCircle, Mail, Phone, MapPin, Building2 } from "lucide-react";
+import { Users, Briefcase, HelpCircle, Mail, Phone, MapPin, Building2, ChevronRight, Globe, Send } from "lucide-react";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -206,61 +206,68 @@ function ContactForm({ onSuccess }) {
   };
 
   return (
-    <div className="max-w-5xl mx-auto">
-      <div className="text-center mb-8">
-        <h3 className="text-2xl font-bold text-ink mb-2">Send us a Message</h3>
-        <p className="text-slate-600">Fill out the form below and we'll get back to you as soon as possible</p>
+    <div className="mx-auto max-w-5xl overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-black/5">
+      <div className="relative overflow-hidden bg-gradient-to-r from-brand-red via-brand-red to-ink px-6 py-8 md:px-10 md:py-10">
+        <span className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand-yellow/20" />
+        <div className="relative flex items-start gap-4">
+          <div className="shrink-0 rounded-2xl bg-brand-yellow p-3.5 text-ink shadow-lg">
+            <Send className="h-6 w-6" />
+          </div>
+          <div>
+            <h3 className="text-2xl md:text-3xl font-extrabold text-white">Send us a Message</h3>
+            <p className="mt-2 text-base md:text-lg text-white">
+              Fill out the form below and we'll get back to you as soon as possible.
+            </p>
+          </div>
+        </div>
       </div>
 
-      <form
-        className="bg-white border border-slate-200 rounded-2xl p-8 shadow-lg"
-        onSubmit={handleSubmit}
-      >
-
+      <form className="p-6 md:p-10" onSubmit={handleSubmit}>
+        <h4 className="mb-4 text-sm font-bold uppercase tracking-widest text-brand-red">Your details</h4>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <label className="block">
-            <span className="text-sm font-medium">Full Name *</span>
+            <span className="text-base font-semibold text-ink">Full Name *</span>
             <input
               value={values.fullName}
               onChange={handleChange("fullName")}
-              className={`mt-2 block w-full rounded-md border px-3 py-2 ${errors.fullName ? "border-red-500" : "border-gray-200"
+              className={`mt-2 block w-full rounded-xl border-2 bg-slate-50 px-4 py-3 text-base text-ink placeholder:text-ink/50 transition-all duration-200 hover:border-brand-yellow focus:border-brand-red focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-yellow/40 ${errors.fullName ? "border-red-500 bg-red-50" : "border-slate-200"
                 }`}
               placeholder="Your full name"
             />
-            {errors.fullName && <p className="text-xs text-red-600 mt-1">{errors.fullName}</p>}
+            {errors.fullName && <p className="mt-1.5 text-sm font-medium text-red-600">{errors.fullName}</p>}
           </label>
 
           <label className="block">
-            <span className="text-sm font-medium">Email Address *</span>
+            <span className="text-base font-semibold text-ink">Email Address *</span>
             <input
               value={values.email}
               onChange={handleChange("email")}
               type="email"
-              className={`mt-2 block w-full rounded-md border px-3 py-2 ${errors.email ? "border-red-500" : "border-gray-200"
+              className={`mt-2 block w-full rounded-xl border-2 bg-slate-50 px-4 py-3 text-base text-ink placeholder:text-ink/50 transition-all duration-200 hover:border-brand-yellow focus:border-brand-red focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-yellow/40 ${errors.email ? "border-red-500 bg-red-50" : "border-slate-200"
                 }`}
               placeholder="name@domain.com"
             />
-            {errors.email && <p className="text-xs text-red-600 mt-1">{errors.email}</p>}
+            {errors.email && <p className="mt-1.5 text-sm font-medium text-red-600">{errors.email}</p>}
           </label>
 
           <label className="block">
-            <span className="text-sm font-medium">Mobile Number *</span>
+            <span className="text-base font-semibold text-ink">Mobile Number *</span>
             <input
               value={values.mobile}
               onChange={handleChange("mobile")}
-              className={`mt-2 block w-full rounded-md border px-3 py-2 ${errors.mobile ? "border-red-500" : "border-gray-200"
+              className={`mt-2 block w-full rounded-xl border-2 bg-slate-50 px-4 py-3 text-base text-ink placeholder:text-ink/50 transition-all duration-200 hover:border-brand-yellow focus:border-brand-red focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-yellow/40 ${errors.mobile ? "border-red-500 bg-red-50" : "border-slate-200"
                 }`}
               placeholder="+91 98765 43210"
             />
-            {errors.mobile && <p className="text-xs text-red-600 mt-1">{errors.mobile}</p>}
+            {errors.mobile && <p className="mt-1.5 text-sm font-medium text-red-600">{errors.mobile}</p>}
           </label>
 
           <label className="block">
-            <span className="text-sm font-medium">City / Location</span>
+            <span className="text-base font-semibold text-ink">City / Location</span>
             <input
               value={values.city}
               onChange={handleChange("city")}
-              className="mt-2 block w-full rounded-md border border-gray-200 px-3 py-2"
+              className="mt-2 block w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-3 text-base text-ink placeholder:text-ink/50 transition-all duration-200 hover:border-brand-yellow focus:border-brand-red focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-yellow/40"
               placeholder="City"
             />
           </label>
@@ -268,11 +275,11 @@ function ContactForm({ onSuccess }) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
           <label>
-            <span className="text-sm font-medium">Organisation Type</span>
+            <span className="text-base font-semibold text-ink">Organisation Type</span>
             <select
               value={values.orgType}
               onChange={handleChange("orgType")}
-              className="mt-2 block w-full rounded-md border border-gray-200 px-3 py-2"
+              className="mt-2 block w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-3 text-base text-ink placeholder:text-ink/50 transition-all duration-200 hover:border-brand-yellow focus:border-brand-red focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-yellow/40"
             >
               <option value="">Select</option>
               <option value="corporate">Corporate</option>
@@ -287,11 +294,11 @@ function ContactForm({ onSuccess }) {
           </label>
 
           <label>
-            <span className="text-sm font-medium">Type of Enquiry *</span>
+            <span className="text-base font-semibold text-ink">Type of Enquiry *</span>
             <select
               value={values.enquiryType}
               onChange={handleChange("enquiryType")}
-              className={`mt-2 block w-full rounded-md border px-3 py-2 ${errors.enquiryType ? "border-red-500" : "border-gray-200"
+              className={`mt-2 block w-full rounded-xl border-2 bg-slate-50 px-4 py-3 text-base text-ink placeholder:text-ink/50 transition-all duration-200 hover:border-brand-yellow focus:border-brand-red focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-yellow/40 ${errors.enquiryType ? "border-red-500 bg-red-50" : "border-slate-200"
                 }`}
             >
               <option value="">Choose</option>
@@ -302,7 +309,7 @@ function ContactForm({ onSuccess }) {
               <option value="careers">Career Opportunities</option>
               <option value="general">General / Other</option>
             </select>
-            {errors.enquiryType && <p className="text-xs text-red-600 mt-1">{errors.enquiryType}</p>}
+            {errors.enquiryType && <p className="mt-1.5 text-sm font-medium text-red-600">{errors.enquiryType}</p>}
           </label>
         </div>
 
@@ -310,32 +317,32 @@ function ContactForm({ onSuccess }) {
         {enquiryType === "partnership" && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
             <label>
-              <span className="text-sm font-medium">Company name *</span>
+              <span className="text-base font-semibold text-ink">Company name *</span>
               <input
                 value={values.companyName}
                 onChange={handleChange("companyName")}
-                className={`mt-2 block w-full rounded-md border px-3 py-2 ${errors.companyName ? "border-red-500" : "border-gray-200"
+                className={`mt-2 block w-full rounded-xl border-2 bg-slate-50 px-4 py-3 text-base text-ink placeholder:text-ink/50 transition-all duration-200 hover:border-brand-yellow focus:border-brand-red focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-yellow/40 ${errors.companyName ? "border-red-500 bg-red-50" : "border-slate-200"
                   }`}
               />
-              {errors.companyName && <p className="text-xs text-red-600 mt-1">{errors.companyName}</p>}
+              {errors.companyName && <p className="mt-1.5 text-sm font-medium text-red-600">{errors.companyName}</p>}
             </label>
             <label>
-              <span className="text-sm font-medium">Employee size *</span>
+              <span className="text-base font-semibold text-ink">Employee size *</span>
               <input
                 value={values.employeeSize}
                 onChange={handleChange("employeeSize")}
-                className={`mt-2 block w-full rounded-md border px-3 py-2 ${errors.employeeSize ? "border-red-500" : "border-gray-200"
+                className={`mt-2 block w-full rounded-xl border-2 bg-slate-50 px-4 py-3 text-base text-ink placeholder:text-ink/50 transition-all duration-200 hover:border-brand-yellow focus:border-brand-red focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-yellow/40 ${errors.employeeSize ? "border-red-500 bg-red-50" : "border-slate-200"
                   }`}
                 placeholder="eg. 50, 250"
               />
-              {errors.employeeSize && <p className="text-xs text-red-600 mt-1">{errors.employeeSize}</p>}
+              {errors.employeeSize && <p className="mt-1.5 text-sm font-medium text-red-600">{errors.employeeSize}</p>}
             </label>
             <label>
-              <span className="text-sm font-medium">Partnership focus areas</span>
+              <span className="text-base font-semibold text-ink">Partnership focus areas</span>
               <input
                 value={values.partnershipFocus}
                 onChange={handleChange("partnershipFocus")}
-                className="mt-2 block w-full rounded-md border border-gray-200 px-3 py-2"
+                className="mt-2 block w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-3 text-base text-ink placeholder:text-ink/50 transition-all duration-200 hover:border-brand-yellow focus:border-brand-red focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-yellow/40"
                 placeholder="Education, Health, Skills..."
               />
             </label>
@@ -346,56 +353,70 @@ function ContactForm({ onSuccess }) {
         {enquiryType === "volunteering" && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <label>
-              <span className="text-sm font-medium">Preferred activity *</span>
+              <span className="text-base font-semibold text-ink">Preferred activity *</span>
               <input
                 value={values.preferredActivity}
                 onChange={handleChange("preferredActivity")}
-                className={`mt-2 block w-full rounded-md border px-3 py-2 ${errors.preferredActivity ? "border-red-500" : "border-gray-200"
+                className={`mt-2 block w-full rounded-xl border-2 bg-slate-50 px-4 py-3 text-base text-ink placeholder:text-ink/50 transition-all duration-200 hover:border-brand-yellow focus:border-brand-red focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-yellow/40 ${errors.preferredActivity ? "border-red-500 bg-red-50" : "border-slate-200"
                   }`}
                 placeholder="eg. mentoring, teaching, events"
               />
               {errors.preferredActivity && (
-                <p className="text-xs text-red-600 mt-1">{errors.preferredActivity}</p>
+                <p className="mt-1.5 text-sm font-medium text-red-600">{errors.preferredActivity}</p>
               )}
             </label>
             <label>
-              <span className="text-sm font-medium">No. of volunteers *</span>
+              <span className="text-base font-semibold text-ink">No. of volunteers *</span>
               <input
                 value={values.volunteersCount}
                 onChange={handleChange("volunteersCount")}
-                className={`mt-2 block w-full rounded-md border px-3 py-2 ${errors.volunteersCount ? "border-red-500" : "border-gray-200"
+                className={`mt-2 block w-full rounded-xl border-2 bg-slate-50 px-4 py-3 text-base text-ink placeholder:text-ink/50 transition-all duration-200 hover:border-brand-yellow focus:border-brand-red focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-yellow/40 ${errors.volunteersCount ? "border-red-500 bg-red-50" : "border-slate-200"
                   }`}
                 placeholder="e.g. 5"
               />
-              {errors.volunteersCount && <p className="text-xs text-red-600 mt-1">{errors.volunteersCount}</p>}
+              {errors.volunteersCount && <p className="mt-1.5 text-sm font-medium text-red-600">{errors.volunteersCount}</p>}
             </label>
           </div>
         )}
 
         <label className="block mt-4">
-          <span className="text-sm font-medium">Message</span>
+          <span className="text-base font-semibold text-ink">Message</span>
           <textarea
             value={values.message}
             onChange={handleChange("message")}
             rows={5}
-            className="mt-2 block w-full rounded-md border border-gray-200 px-3 py-2"
+            className="mt-2 block w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-3 text-base text-ink placeholder:text-ink/50 transition-all duration-200 hover:border-brand-yellow focus:border-brand-red focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-yellow/40"
             placeholder="Describe your query..."
           />
         </label>
 
-        <div className="flex flex-col md:flex-row items-start md:items-center gap-4 mt-4">
-          <label className="inline-flex items-center gap-2">
-            <input type="checkbox" checked={values.consentContact} onChange={handleChange("consentContact")} />
-            <span className="text-sm">I agree to be contacted by Magic Bus India Foundation.</span>
+        <h4 className="mb-4 mt-8 text-sm font-bold uppercase tracking-widest text-brand-red">Preferences</h4>
+        <div className="flex flex-col md:flex-row items-start md:items-center gap-4 rounded-2xl bg-slate-50 p-5">
+          <label className="inline-flex cursor-pointer items-center gap-3">
+            <input
+              type="checkbox"
+              className="h-5 w-5 accent-brand-red"
+              checked={values.consentContact}
+              onChange={handleChange("consentContact")}
+            />
+            <span className="text-base text-ink">I agree to be contacted by Magic Bus India Foundation.</span>
           </label>
-          <label className="inline-flex items-center gap-2">
-            <input type="checkbox" checked={values.consentNewsletter} onChange={handleChange("consentNewsletter")} />
-            <span className="text-sm">I want to receive newsletters.</span>
+          <label className="inline-flex cursor-pointer items-center gap-3">
+            <input
+              type="checkbox"
+              className="h-5 w-5 accent-brand-red"
+              checked={values.consentNewsletter}
+              onChange={handleChange("consentNewsletter")}
+            />
+            <span className="text-base text-ink">I want to receive newsletters.</span>
           </label>
         </div>
 
-        <div className="mt-6 flex items-center gap-4">
-          <button type="submit" className="px-6 py-3 bg-brand-red text-white rounded-full font-semibold shadow">
+        <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+          <button
+            type="submit"
+            className="rounded-full bg-brand-red px-8 py-4 text-lg font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink hover:shadow-xl focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-yellow/60"
+          >
             Submit
           </button>
           <button
@@ -418,7 +439,7 @@ function ContactForm({ onSuccess }) {
                 consentNewsletter: false,
               })
             }
-            className="px-4 py-2 border rounded-md"
+            className="rounded-full border-2 border-slate-300 px-6 py-4 text-base font-semibold text-ink transition-colors hover:border-brand-red hover:text-brand-red"
           >
             Reset
           </button>
@@ -437,64 +458,87 @@ function BranchLocator() {
   return (
     <div className="mt-10 grid lg:grid-cols-7 gap-8 items-stretch">
       {/* Info / Office list */}
-      <div className="lg:col-span-3 p-6 bg-white rounded-2xl shadow-lg border border-slate-200">
-        <div className="flex items-start gap-4 mb-6">
-          <div className="p-3 bg-brand-yellow/20 rounded-xl shadow-sm">
-            <MapPin className="w-6 h-6 text-brand-red" />
+      <div className="lg:col-span-3 rounded-3xl bg-white p-6 md:p-8 shadow-xl ring-1 ring-black/5">
+        <div className="mb-6 flex items-start gap-4">
+          <div className="rounded-2xl bg-brand-red p-3.5 text-white shadow-md">
+            <MapPin className="h-6 w-6" />
           </div>
           <div>
-            <h3 className="text-2xl font-bold text-ink mb-1">Visit Us</h3>
-            <p className="text-ink/70">Branch locator — click a location to view details on the map</p>
+            <h3 className="mb-1 text-2xl md:text-3xl font-extrabold text-ink">Visit Us</h3>
+            <p className="text-base md:text-lg text-ink">Click a location to see its details on the map.</p>
           </div>
         </div>
 
         <div className="space-y-3">
-          {OFFICES.map((office) => (
-            <button
-              key={office.id}
-              onClick={() => setActive(office.id)}
-              className={`w-full text-left p-3 rounded-lg transition-all ${active === office.id
-                ? "bg-brand-red/5 shadow-sm"
-                : "hover:bg-ink/5"
-                }`}
-            >
-              <div className="flex justify-between items-start">
-                <div>
-                  <div className="font-semibold text-ink">{office.title}</div>
-                  <div className="text-sm text-ink/70">{office.address.split("\n")[0]}</div>
+          {OFFICES.map((office) => {
+            const isActive = active === office.id;
+            return (
+              <button
+                key={office.id}
+                type="button"
+                onClick={() => setActive(office.id)}
+                aria-pressed={isActive}
+                className={`group flex w-full items-center justify-between gap-3 rounded-2xl border-2 p-4 text-left transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-yellow/60 ${isActive
+                  ? "border-brand-red bg-brand-red text-white shadow-lg"
+                  : "border-slate-200 bg-slate-50 text-ink hover:border-brand-yellow hover:shadow-md"
+                  }`}
+              >
+                <div className="min-w-0">
+                  <div className="text-lg font-bold leading-snug">{office.title}</div>
+                  <div className={`mt-1 text-base ${isActive ? "text-white" : "text-ink"}`}>
+                    {office.address.split("\n")[0]}
+                  </div>
+                  <div className={`mt-2 text-base font-semibold ${isActive ? "text-brand-yellow" : "text-brand-red"}`}>
+                    {office.phones.join(" · ")}
+                  </div>
                 </div>
-              </div>
-              <div className="text-sm text-ink/80 mt-2">{office.phones.join(" · ")}</div>
-            </button>
-          ))}
+                <ChevronRight
+                  className={`h-6 w-6 shrink-0 transition-transform duration-300 ${isActive ? "text-white" : "text-ink group-hover:translate-x-1"}`}
+                />
+              </button>
+            );
+          })}
         </div>
 
         {/* active office details */}
-        <div className="mt-6 pt-4 text-sm text-ink/80">
-          <div className="font-semibold">{activeOffice.title}</div>
-          <pre className="whitespace-pre-wrap text-sm mt-2">{activeOffice.address}</pre>
-          <div className="mt-2">
-            Phone: {activeOffice.phones.map((p, i) => (
-              <span key={p}>
-                {i > 0 && " · "}
-                <a href={`tel:${p.replace(/\s/g, "")}`} className="text-brand-red">{p}</a>
-              </span>
+        <div className="mt-6 rounded-2xl bg-ink p-5 md:p-6 text-white">
+          <div className="text-xl font-bold text-brand-yellow">{activeOffice.title}</div>
+          <div className="mt-2 whitespace-pre-line text-base leading-relaxed text-white">{activeOffice.address}</div>
+
+          <div className="mt-4 flex flex-col gap-2">
+            {activeOffice.phones.map((p) => (
+              <a
+                key={p}
+                href={`tel:${p.replace(/\s/g, "")}`}
+                className="inline-flex w-fit items-center gap-2.5 rounded-full bg-white/10 px-4 py-2 text-base font-semibold text-white transition-colors hover:bg-brand-yellow hover:text-ink"
+              >
+                <Phone className="h-4 w-4 shrink-0" />
+                {p}
+              </a>
             ))}
+            <a
+              href={`mailto:${activeOffice.email}`}
+              className="inline-flex max-w-full w-fit items-center gap-2.5 rounded-full bg-white/10 px-4 py-2 text-base font-semibold text-white transition-colors hover:bg-brand-yellow hover:text-ink"
+            >
+              <Mail className="h-4 w-4 shrink-0" />
+              <span className="break-all">{activeOffice.email}</span>
+            </a>
           </div>
-          <div className="mt-1">Email: <a href={`mailto:${activeOffice.email}`} className="text-brand-red">{activeOffice.email}</a></div>
+
           <a
             href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(activeOffice.title + " " + activeOffice.address)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block mt-3 text-sm text-brand-red font-medium"
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand-yellow px-5 py-3 text-base font-bold text-ink transition-colors hover:bg-white"
           >
-            Open in Google Maps →
+            Open in Google Maps
+            <ChevronRight className="h-5 w-5" />
           </a>
         </div>
       </div>
 
       {/* Map iframe */}
-      <div className="lg:col-span-4 rounded-2xl overflow-hidden shadow-lg border border-slate-200">
+      <div className="lg:col-span-4 min-h-[420px] overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/5">
         <iframe
           title="Magic Bus offices map"
           src={buildMapSrc(activeOffice.mapQuery)}
@@ -550,21 +594,53 @@ const GLOBAL_ENTITIES = [
 ];
 
 function GlobalEntities() {
+  const linkCls =
+    "inline-flex max-w-full items-center gap-2 rounded-full bg-slate-100 px-3.5 py-2 text-base font-semibold text-ink transition-colors duration-200 hover:bg-brand-red hover:text-white";
+
   return (
-    <div className="mt-12">
-      <h3 className="text-2xl font-bold text-ink mb-6">Magic Bus Global Entities</h3>
+    <div className="mt-14">
+      <div className="mb-8 flex items-center gap-4">
+        <div className="rounded-2xl bg-brand-yellow p-3.5 text-ink shadow-md">
+          <Globe className="h-6 w-6" />
+        </div>
+        <h3 className="text-2xl md:text-3xl font-extrabold text-ink">Magic Bus Global Entities</h3>
+      </div>
+
       <div className="grid gap-6 md:grid-cols-2">
         {GLOBAL_ENTITIES.map((g) => (
-          <div key={g.title} className="rounded-2xl bg-white p-6 shadow-md border border-slate-200">
-            <div className="font-semibold text-ink">{g.title}</div>
-            {g.note && <p className="mt-2 text-sm text-ink/70">{g.note}</p>}
-            <p className="mt-3 text-sm text-ink/80">{g.address}</p>
-            <div className="mt-3 space-y-1 text-sm">
-              {g.phone && <div>Phone: {g.phone}</div>}
-              <div>Email: <a href={`mailto:${g.email}`} className="text-brand-red">{g.email}</a></div>
-              {g.web && <div>Web: <a href={`http://${g.web}`} target="_blank" rel="noopener noreferrer" className="text-brand-red">{g.web}</a></div>}
+          <article
+            key={g.title}
+            className="group relative overflow-hidden rounded-3xl bg-white p-6 md:p-7 shadow-lg ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:ring-brand-yellow"
+          >
+            <span className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-brand-red to-brand-yellow" />
+            <h4 className="text-xl font-bold text-ink">{g.title}</h4>
+            {g.note && <p className="mt-2 text-base leading-relaxed text-ink">{g.note}</p>}
+            <p className="mt-3 text-base leading-relaxed text-ink">{g.address}</p>
+
+            <div className="mt-4 flex flex-col items-start gap-2">
+              {g.phone && (
+                <span className="inline-flex items-center gap-2 text-base font-semibold text-ink">
+                  <Phone className="h-4 w-4 text-brand-red" />
+                  {g.phone}
+                </span>
+              )}
+              <a href={`mailto:${g.email}`} className={linkCls}>
+                <Mail className="h-4 w-4 shrink-0" />
+                <span className="break-all">{g.email}</span>
+              </a>
+              {g.web && (
+                <a
+                  href={`http://${g.web}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkCls}
+                >
+                  <Globe className="h-4 w-4 shrink-0" />
+                  {g.web}
+                </a>
+              )}
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </div>
@@ -708,32 +784,33 @@ function ContactYellowStripe() {
           {items.map((it, i) => (
             <article
               key={i}
-              className="group rounded-2xl bg-white/80 backdrop-blur p-6 md:p-7 shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all"
+              className="group relative overflow-hidden rounded-3xl bg-white p-6 md:p-7 shadow-lg ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:ring-brand-yellow"
             >
+              <span className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand-red via-brand-yellow to-brand-red" />
               <div className="flex items-start gap-4">
-                <div className="shrink-0 p-3 rounded-xl bg-brand-yellow/20 text-ink">
+                <div className="shrink-0 rounded-2xl bg-brand-red p-3.5 text-white shadow-md transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
                   {it.icon}
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-lg font-semibold tracking-tight">{it.title}</h3>
-                  <p className="mt-1 text-sm text-ink/70">{it.subtitle}</p>
+                  <h3 className="text-xl md:text-2xl font-bold tracking-tight text-ink">{it.title}</h3>
+                  <p className="mt-1 text-base leading-relaxed text-ink">{it.subtitle}</p>
 
-                  <div className="mt-4 space-y-1.5 text-sm">
+                  <div className="mt-5 flex flex-col gap-2.5">
                     {it.email && (
                       <a
                         href={it.email.href}
-                        className="inline-flex items-center gap-2 text-ink/90 hover:text-brand-red"
+                        className="inline-flex max-w-full items-center gap-2.5 rounded-full bg-brand-yellow/25 px-4 py-2.5 text-base font-semibold text-ink transition-colors duration-200 hover:bg-brand-red hover:text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-yellow/60"
                       >
-                        <Mail className="w-4 h-4 shrink-0" />
+                        <Mail className="h-5 w-5 shrink-0" />
                         <span className="break-all">{it.email.label}</span>
                       </a>
                     )}
                     {it.phone && (
                       <a
                         href={it.phone.href}
-                        className="inline-flex items-center gap-2 text-ink/90 hover:text-brand-red"
+                        className="inline-flex w-fit items-center gap-2.5 rounded-full bg-brand-yellow/25 px-4 py-2.5 text-base font-semibold text-ink transition-colors duration-200 hover:bg-brand-red hover:text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-yellow/60"
                       >
-                        <Phone className="w-4 h-4" />
+                        <Phone className="h-5 w-5 shrink-0" />
                         <span>{it.phone.label}</span>
                       </a>
                     )}
