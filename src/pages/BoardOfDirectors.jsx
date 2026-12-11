@@ -198,7 +198,7 @@ function BoardsSection({ onOpen }) {
                                 <span className="rounded-full bg-brand-yellow/40 px-3 py-1 text-sm font-bold text-brand-black">{t.members.length} members</span>
                             </div>
                         </FadeUp>
-                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                        <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                             {t.members.map((n, i) => {
                                 const m = boardMembers[n];
                                 return m ? <MemberCard key={`${t.key}-${n}`} member={m} index={i} onOpen={onOpen} /> : null;

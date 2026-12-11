@@ -457,7 +457,7 @@ function IndiaTeamSection({ onOpen }) {
                     </p>
                 </FadeUp>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="mx-auto grid max-w-[1100px] grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     {indiaTeam.map((member, i) => (
                         <TeamCard key={member.name} member={member} index={i} variant="light" onOpen={onOpen} />
                     ))}
@@ -484,7 +484,7 @@ function RegionBlock({ code, country, members, startIndex }) {
                 </div>
             </FadeUp>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="mx-auto grid max-w-[1100px] grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {members.map((member, i) => (
                     <TeamCard
                         key={member.name}
